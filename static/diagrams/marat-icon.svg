@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：马拉之死的构图骨架，空的上半部、横躺的身体和垂直的木箱">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">马拉之死：把谋杀案画成圣像</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">David removes the chaos and keeps the evidence: an empty sky, a horizontal body, a vertical block.</text>
+  </g>
+
+  <!-- left: simplified painting -->
+  <g>
+    <rect x="60" y="120" width="500" height="360" fill="#2a2622" stroke="#3d372f" stroke-width="1.6"/>
+
+    <!-- light pool -->
+    <path d="M80 140L330 140L300 440L80 440Z" fill="#f2d27a" opacity="0.08"/>
+
+    <!-- bathtub -->
+    <path d="M90 340H330V456H90Z" fill="#e8dfd0" stroke="#c9bfae" stroke-width="1.4"/>
+    <path d="M110 340V456M310 340V456" stroke="#c9bfae" stroke-width="1.2"/>
+    <path d="M100 360H320V420H100Z" fill="#cfdde2" opacity="0.5"/>
+    <!-- white cloth -->
+    <path d="M110 340C130 380 130 420 120 456H190C180 410 190 370 210 340Z" fill="#fffdf8" opacity="0.9"/>
+
+    <!-- body: head, torso, arm -->
+    <circle cx="190" cy="300" r="26" fill="#e8c9a2" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M168 280C176 262 204 262 212 280L206 302H174Z" fill="#fffdf8" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M212 306C250 316 280 330 300 340H340V370H280C250 366 220 356 200 344Z" fill="#e8c9a2" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M300 340C330 350 360 352 386 348" stroke="#e8c9a2" stroke-width="10" fill="none"/>
+    <!-- wound -->
+    <path d="M236 326L244 338" stroke="#b23a2e" stroke-width="3"/>
+    <circle cx="240" cy="332" r="4" fill="#b23a2e"/>
+
+    <!-- letter -->
+    <path d="M330 300L430 292L436 336L336 344Z" fill="#fffdf8" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M344 312H420M344 322H414" stroke="#8d8378" stroke-width="1"/>
+
+    <!-- wooden block -->
+    <rect x="390" y="342" width="110" height="118" fill="#a8794f" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="445" y="392" text-anchor="middle" font-size="11" fill="#2a2622">À MARAT</text>
+    <text x="445" y="410" text-anchor="middle" font-size="11" fill="#2a2622">DAVID</text>
+
+    <!-- knife -->
+    <path d="M120 470L180 464" stroke="#c9bfae" stroke-width="4"/>
+    <path d="M180 464L190 462" stroke="#8a6b2f" stroke-width="2"/>
+
+    <!-- labels -->
+    <g font-size="12" fill="#f6dfb0" stroke="#2a2622" stroke-width="3" paint-order="stroke">
+      <text x="230" y="284">脸：最亮的一块</text>
+      <text x="250" y="322">伤口在胸口</text>
+      <text x="300" y="408">手还握着笔</text>
+      <text x="438" y="330" fill="#e8c46a">信</text>
+      <text x="200" y="456" fill="#e8c46a">刀</text>
+    </g>
+  </g>
+
+  <!-- right: skeleton -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="120" width="520" height="360" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="650" y="152" font-size="17" fill="#2a2622">构图骨架</text>
+
+    <!-- empty top -->
+    <rect x="650" y="170" width="460" height="120" fill="#2a2622" opacity="0.08"/>
+    <text x="665" y="200" font-size="13" fill="#6b6258">上半部：空</text>
+    <text x="665" y="222" font-size="12" fill="#8d8378">没有风景，没有天空，只有暗</text>
+
+    <!-- body horizontal -->
+    <path d="M670 330H940" stroke="#b23a2e" stroke-width="5"/>
+    <circle cx="690" cy="330" r="12" fill="#b23a2e"/>
+    <text x="670" y="312" font-size="13" fill="#b23a2e">身体：一条横线</text>
+
+    <!-- block vertical -->
+    <rect x="960" y="280" width="70" height="120" fill="#a8794f" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="950" y="266" font-size="13" fill="#2a2622">木箱：一条竖线</text>
+
+    <!-- sight line -->
+    <path d="M700 330C760 330 800 320 850 310" stroke="#8a6b2f" stroke-width="1.4" stroke-dasharray="5 5" fill="none"/>
+    <text x="700" y="424" font-size="13" fill="#6b6258">视线：脸 → 手臂 → 信</text>
+  </g>
+
+  <text x="60" y="522" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">去掉混乱，留下证据和光：一桩谋杀案就这样变成了圣像。</text>
+  <text x="60" y="546" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

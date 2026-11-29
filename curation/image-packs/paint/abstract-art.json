@@ -1,0 +1,21 @@
+{
+  "article": "paint/history/movements/abstract-art",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "kandinsky-composition-vii-1913", "kind": "record", "record": "kandinsky-composition-vii-1913", "role": "hero"},
+    {"id": "colour-to-zero", "kind": "diagram", "src": "/assets/diagrams/colour-to-zero.svg"},
+    {"id": "delaunay-eiffel-tower-1911", "kind": "record", "record": "delaunay-eiffel-tower-1911"},
+    {"id": "kandinsky-composition-viii-1923", "kind": "record", "record": "kandinsky-composition-viii-1923"},
+    {"id": "malevich-black-square-1915", "kind": "record", "record": "malevich-black-square-1915"},
+    {"id": "mondrian-composition-ii-1930", "kind": "record", "record": "mondrian-composition-ii-1930"},
+    {"id": "mondrian-broadway-boogie-woogie-1943", "kind": "record", "record": "mondrian-broadway-boogie-woogie-1943"},
+    {"id": "klee-twittering-machine-1922", "kind": "record", "record": "klee-twittering-machine-1922"}
+  ],
+  "gaps": [
+    "缺库普卡（Kupka）与阿尔普（Arp）的站内记录图；两条路线在正文只用文字提及。",
+    "缺塔特林、罗德琴科等构成主义作品；后续可补 1–2 张以覆盖几何抽象的俄国分支。"
+  ],
+  "notes": "8 张图：7 张站内记录 + 1 张本站示意图；新增 4 条记录（蒙德里安两件、马列维奇《黑方块》、克利《叽叽喳喳的机器》），康定斯基、德劳内记录沿用旧库。"
+}

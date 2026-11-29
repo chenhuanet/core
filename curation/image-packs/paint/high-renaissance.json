@@ -1,0 +1,21 @@
+{
+  "article": "paint/history/movements/high-renaissance",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "raphael-school-of-athens-1511", "kind": "record", "record": "raphael-school-of-athens-1511", "role": "hero"},
+    {"id": "leonardo-last-supper-1495", "kind": "record", "record": "leonardo-last-supper-1495"},
+    {"id": "leonardo-mona-lisa-1503", "kind": "record", "record": "leonardo-mona-lisa-1503"},
+    {"id": "leonardo-virgin-rocks-1486", "kind": "record", "record": "leonardo-virgin-rocks-1486"},
+    {"id": "michelangelo-creation-of-adam-1511", "kind": "record", "record": "michelangelo-creation-of-adam-1511"},
+    {"id": "giorgione-tempest-1508", "kind": "record", "record": "giorgione-tempest-1508"},
+    {"id": "titian-venus-urbino-1538", "kind": "record", "record": "titian-venus-urbino-1538"},
+    {"id": "titian-adoration-magi-1520", "kind": "record", "record": "titian-adoration-magi-1520"}
+  ],
+  "gaps": [
+    "缺米开朗基罗《最后的审判》与拉斐尔《加拉atea》；后续可补 1–2 张。",
+    "缺威尼斯画派底子与画布工艺的示意图；如需要可另做。"
+  ],
+  "notes": "8 张图：全部为站内记录；新增 3 条记录（岩间圣母、暴风雨、乌尔比诺的维纳斯）。"
+}

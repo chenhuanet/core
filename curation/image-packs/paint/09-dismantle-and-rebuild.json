@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/chapters/09-dismantle-and-rebuild",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "seurat-grande-jatte-1886", "kind": "record", "record": "seurat-grande-jatte-1886", "role": "hero"},
+    {"id": "pointillism-dots", "kind": "diagram", "src": "/assets/diagrams/pointillism-dots.svg"},
+    {"id": "van-gogh-sunflowers-1888", "kind": "record", "record": "van-gogh-sunflowers-1888"},
+    {"id": "van-gogh-starry-night-over-rhone-1888", "kind": "record", "record": "van-gogh-starry-night-over-rhone-1888"},
+    {"id": "gauguin-where-do-we-come-from-1898", "kind": "record", "record": "gauguin-where-do-we-come-from-1898"},
+    {"id": "cezanne-mont-sainte-victoire-1904", "kind": "record", "record": "cezanne-mont-sainte-victoire-1904"},
+    {"id": "cezanne-the-brook-1898", "kind": "record", "record": "cezanne-the-brook-1898"},
+    {"id": "cezanne-passage", "kind": "diagram", "src": "/assets/diagrams/cezanne-passage.svg"},
+    {"id": "moreau-jupiter-semele-1895", "kind": "record", "record": "moreau-jupiter-semele-1895"},
+    {"id": "redon-vase-flowers-1905", "kind": "record", "record": "redon-vase-flowers-1905"},
+    {"id": "pissarro-boulevard-montmartre-night-1897", "kind": "record", "record": "pissarro-boulevard-montmartre-night-1897"},
+    {"id": "four-answers", "kind": "diagram", "src": "/assets/diagrams/four-answers.svg"}
+  ],
+  "gaps": [],
+  "notes": "12 张图：9 张站内记录 + 3 张本站示意图；全部有中英题注与许可信息。为修正旧记录《星月夜》图像与著录不一致，另入库《罗讷河上的星夜》记录。"
+}

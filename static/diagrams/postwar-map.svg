@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：战后与当代收藏的两条轨道，有收藏与没有收藏">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">收藏的地图：有的与没有的</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">What this collection holds, and what it does not.</text>
+  </g>
+
+  <!-- top lane -->
+  <text x="60" y="126" font-size="13" fill="#b23a2e">有收藏</text>
+  <path d="M140 120H1120" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="140" y="140" width="200" height="100" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="140" y="140" width="6" height="100" fill="#b23a2e"/>
+    <text x="158" y="168" font-size="12" fill="#b23a2e">1945</text>
+    <text x="158" y="192" font-size="14">戈尔基《风景》</text>
+    <text x="158" y="214" font-size="11" fill="#6b6258">具象与抽象之间</text>
+
+    <rect x="400" y="140" width="200" height="100" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="400" y="140" width="6" height="100" fill="#b23a2e"/>
+    <text x="418" y="168" font-size="12" fill="#b23a2e">1946</text>
+    <text x="418" y="192" font-size="14">博恩《胜利日》</text>
+    <text x="418" y="214" font-size="11" fill="#6b6258">日常重新变得可辨认</text>
+
+    <rect x="660" y="140" width="200" height="100" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="660" y="140" width="6" height="100" fill="#b23a2e"/>
+    <text x="678" y="168" font-size="12" fill="#b23a2e">1949</text>
+    <text x="678" y="192" font-size="14">贝克曼《珀耳修斯》</text>
+    <text x="678" y="214" font-size="11" fill="#6b6258">神话作为控诉</text>
+
+    <rect x="920" y="140" width="200" height="100" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="920" y="140" width="6" height="100" fill="#b23a2e"/>
+    <text x="938" y="168" font-size="12" fill="#b23a2e">1984–2004</text>
+    <text x="938" y="192" font-size="14">海恩斯布鲁克</text>
+    <text x="938" y="214" font-size="11" fill="#6b6258">六件绘画，从风景到图像</text>
+  </g>
+
+  <!-- gap -->
+  <path d="M140 286H1120" stroke="#8a6a2a" stroke-width="1.2" stroke-dasharray="3 6"/>
+  <text x="600" y="278" text-anchor="middle" font-size="12" fill="#8a6a2a">收藏缺口</text>
+
+  <!-- bottom lane -->
+  <text x="60" y="326" font-size="13" fill="#6b6258">没有收藏</text>
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <g fill="#f6f2ea" stroke="#8a8064" stroke-width="1" stroke-dasharray="4 3">
+      <rect x="80" y="340" width="130" height="80"/>
+      <rect x="230" y="340" width="130" height="80"/>
+      <rect x="380" y="340" width="130" height="80"/>
+      <rect x="530" y="340" width="130" height="80"/>
+      <rect x="680" y="340" width="130" height="80"/>
+      <rect x="830" y="340" width="130" height="80"/>
+      <rect x="980" y="340" width="130" height="80"/>
+    </g>
+    <g text-anchor="middle" fill="#6b6258">
+      <text x="145" y="366" font-size="11">1947</text><text x="145" y="388" font-size="12">抽象表现主义</text>
+      <text x="295" y="366" font-size="11">1962</text><text x="295" y="388" font-size="12">波普</text>
+      <text x="445" y="366" font-size="11">1965</text><text x="445" y="388" font-size="12">极简主义</text>
+      <text x="595" y="366" font-size="11">1968</text><text x="595" y="388" font-size="12">观念艺术</text>
+      <text x="745" y="366" font-size="11">1970</text><text x="745" y="388" font-size="12">女性主义</text>
+      <text x="895" y="366" font-size="11">1989</text><text x="895" y="388" font-size="12">后殖民</text>
+      <text x="1045" y="366" font-size="11">2000</text><text x="1045" y="388" font-size="12">全球双年展</text>
+    </g>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="470" font-size="14" fill="#2a2622">收藏不是中立的；它决定了这一章能写什么、不能写什么。</text>
+    <text x="60" y="494" font-size="11" fill="#6b6258">A collection is not neutral; it decides what this chapter can show and what it must leave out.</text>
+    <text x="1140" y="470" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

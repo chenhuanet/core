@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：呐喊的构图，声音如何变成波浪">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">一声尖叫，怎样变成波浪</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">How a scream becomes a wave.</text>
+  </g>
+
+  <!-- sky -->
+  <rect x="80" y="120" width="1040" height="160" fill="#d97a3a"/>
+  <g fill="none" stroke-width="14" opacity="0.75">
+    <path d="M80 145C260 120 420 170 600 145C780 120 940 165 1120 140" stroke="#b23a2e"/>
+    <path d="M80 180C260 155 420 205 600 180C780 155 940 200 1120 175" stroke="#e8c46a"/>
+    <path d="M80 215C260 190 420 240 600 215C780 190 940 235 1120 210" stroke="#b23a2e"/>
+    <path d="M80 250C260 225 420 275 600 250C780 225 940 270 1120 245" stroke="#4f7186"/>
+  </g>
+
+  <!-- water -->
+  <rect x="80" y="280" width="1040" height="140" fill="#2f3d5c"/>
+  <g fill="none" stroke-width="4" opacity="0.75">
+    <path d="M80 320C220 300 360 340 520 320C680 300 820 340 980 320C1030 314 1080 316 1120 320" stroke="#8a9bb0"/>
+    <path d="M80 360C220 340 360 380 520 360C680 340 820 380 980 360C1030 354 1080 356 1120 360" stroke="#e8c46a"/>
+    <path d="M80 400C220 380 360 420 520 400C680 380 820 420 980 400C1030 394 1080 396 1120 400" stroke="#8a9bb0"/>
+  </g>
+
+  <!-- bridge -->
+  <path d="M80 470L720 320L790 352L150 510Z" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.6"/>
+  <path d="M80 448L720 300" stroke="#b23a2e" stroke-width="4"/>
+  <g stroke="#2a2622" stroke-width="3">
+    <path d="M120 456V438"/><path d="M220 432V414"/><path d="M320 408V390"/><path d="M420 384V366"/>
+    <path d="M520 360V342"/><path d="M620 336V318"/><path d="M700 320V304"/>
+  </g>
+
+  <!-- two walkers -->
+  <g fill="#2a2622">
+    <circle cx="300" cy="400" r="8"/>
+    <path d="M292 410H308L312 450H288Z"/>
+    <circle cx="340" cy="405" r="8"/>
+    <path d="M332 415H348L352 455H328Z"/>
+  </g>
+  <text x="220" y="390" font-size="12" fill="#2a2622">两个走远的人</text>
+
+  <!-- figure -->
+  <g>
+    <ellipse cx="640" cy="330" rx="24" ry="30" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <ellipse cx="630" cy="322" rx="5" ry="7" fill="#2a2622"/>
+    <ellipse cx="650" cy="322" rx="5" ry="7" fill="#2a2622"/>
+    <ellipse cx="640" cy="344" rx="7" ry="10" fill="#2a2622"/>
+    <path d="M620 356H660L676 450H604Z" fill="#2a2622" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M620 366L596 338M660 366L684 338" stroke="#2a2622" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="700" y="372" font-size="12" fill="#2a2622">捂耳，张嘴</text>
+
+  <!-- waves -->
+  <g fill="none" stroke-width="2" stroke-dasharray="7 5">
+    <path d="M640 330C540 300 440 300 360 330" stroke="#f6f2ea"/>
+    <path d="M640 330C520 280 380 280 280 320" stroke="#e8c46a"/>
+    <path d="M640 330C500 250 320 250 180 300" stroke="#f6f2ea"/>
+    <path d="M640 330C760 300 880 300 980 330" stroke="#f6f2ea"/>
+    <path d="M640 330C800 270 960 270 1080 310" stroke="#e8c46a"/>
+    <path d="M640 330C820 240 1000 240 1140 290" stroke="#f6f2ea"/>
+  </g>
+  <g fill="#b23a2e">
+    <path d="M176 294L160 300L176 306Z"/>
+    <path d="M1144 284L1160 290L1144 296Z"/>
+  </g>
+  <text x="920" y="250" font-size="12" fill="#f6f2ea">声音向外</text>
+  <text x="900" y="140" font-size="12" fill="#2a2622">天空：红橙条带</text>
+  <text x="900" y="302" font-size="12" fill="#e8dfd0">水面：蓝黑漩涡</text>
+
+  <!-- bridge label -->
+  <text x="420" y="470" font-size="12" fill="#2a2622">桥栏：斜线把画面推开</text>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="520" font-size="14" fill="#2a2622">蒙克画的不是一个人在喊，是声音穿过整个空间，把天空、水面和桥都推弯。</text>
+    <text x="60" y="542" font-size="11" fill="#6b6258">Munch does not paint a person screaming; he paints sound passing through space, bending sky, water and bridge.</text>
+    <text x="1140" y="520" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

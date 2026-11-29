@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：学院构图与德加式裁切的比较">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">画框切开了什么</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">What the frame cuts: the centre is not the only place for a subject.</text>
+  </g>
+
+  <!-- left: academic composition -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="118" font-size="17">学院构图 / academic</text>
+    <rect x="60" y="140" width="420" height="280" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="85" y="165" width="370" height="230" fill="none" stroke="#8a6b2f" stroke-width="1" stroke-dasharray="5 4"/>
+    <!-- centred figure -->
+    <circle cx="270" cy="225" r="16" fill="#d9b99a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M255 245H285L295 320H245Z" fill="#3f4a63" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M255 252L215 300M285 252L325 300" stroke="#3d372f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M260 320L250 385M280 320L290 385" stroke="#3d372f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M240 387H260M280 387H300" stroke="#3d372f" stroke-width="4" stroke-linecap="round"/>
+    <text x="270" y="440" text-anchor="middle" font-size="13" fill="#6b6258">留白均匀，人物完整</text>
+    <text x="60" y="462" font-size="16">人放在中间：完整、对称、可被一眼读完</text>
+    <text x="60" y="484" font-size="12" fill="#6b6258">the figure centred: complete, symmetrical, read at a glance</text>
+  </g>
+
+  <!-- right: Degas composition -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="680" y="118" font-size="17">德加的构图 / Degas</text>
+    <rect x="680" y="140" width="460" height="280" fill="#dfe8dc" stroke="#3d372f" stroke-width="3"/>
+    <!-- wall / floor -->
+    <rect x="680" y="140" width="460" height="50" fill="#c9d6c4"/>
+    <rect x="680" y="340" width="460" height="80" fill="#d9cbb4"/>
+    <path d="M680 360H1140M680 380H1140M680 400H1140" stroke="#b9a98e" stroke-width="1"/>
+    <path d="M680 330H840" stroke="#8a6b2f" stroke-width="3"/>
+    <!-- piano cut by left edge -->
+    <rect x="680" y="280" width="55" height="70" fill="#2a2622"/>
+    <!-- posing dancer, centre -->
+    <circle cx="870" cy="220" r="8" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M862 230H878L884 285H856Z" fill="#fffdf8" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M848 285H892L900 340H840Z" fill="#fffdf8" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M856 285H884" stroke="#4f7a5a" stroke-width="6"/>
+    <path d="M862 240L820 270M878 240L920 270" stroke="#3d372f" stroke-width="4" stroke-linecap="round"/>
+    <!-- master cut by right edge -->
+    <circle cx="1102" cy="210" r="10" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M1090 220H1114L1122 320H1082Z" fill="#6b6258" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M1120 250L1130 400" stroke="#3d372f" stroke-width="3"/>
+    <!-- seated dancer cut by bottom edge -->
+    <circle cx="1010" cy="398" r="8" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M1000 408H1020V420H1000Z" fill="#fffdf8" stroke="#3d372f" stroke-width="1.2"/>
+    <!-- empty floor note -->
+    <text x="750" y="306" font-size="13" fill="#6b6258">空地</text>
+    <text x="750" y="324" font-size="12" fill="#6b6258">empty floor</text>
+    <!-- cut marks -->
+    <path d="M680 150V410M1140 150V410M690 420H1130" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <path d="M680 300H620" stroke="#b23a2e" stroke-width="2"/>
+    <path d="M628 294L616 300L628 306" fill="none" stroke="#b23a2e" stroke-width="2"/>
+    <path d="M1140 300H1180" stroke="#b23a2e" stroke-width="2"/>
+    <path d="M1172 294L1184 300L1172 306" fill="none" stroke="#b23a2e" stroke-width="2"/>
+    <path d="M1010 420V455" stroke="#b23a2e" stroke-width="2"/>
+    <path d="M1004 447L1010 459L1016 447" fill="none" stroke="#b23a2e" stroke-width="2"/>
+    <text x="1118" y="178" text-anchor="end" font-size="12" fill="#b23a2e">老师靠边 / at the edge</text>
+    <text x="616" y="270" text-anchor="end" font-size="12" fill="#b23a2e">钢琴被切 / cut</text>
+    <text x="1010" y="475" text-anchor="middle" font-size="12" fill="#b23a2e">脚被切 / feet cut</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="520" font-size="14" fill="#2a2622">德加把主体放在边上，让画框像照片一样切下去：你看不到整个房间，所以你知道房间还在继续。</text>
+    <text x="60" y="542" font-size="12" fill="#6b6258">Degas puts the subject at the edge and lets the frame cut like a photograph: you cannot see the whole room, so you know it continues.</text>
+    <text x="1140" y="520" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

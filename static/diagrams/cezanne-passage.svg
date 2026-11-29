@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="示意图：传统透视与塞尚的过渡笔触">
+  <rect width="1200" height="540" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">轮廓断开，色块咬合</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Passage: broken contours, interlocking planes.</text>
+  </g>
+
+  <!-- left: perspective -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="116" font-size="17">传统透视 / perspective</text>
+    <rect x="60" y="128" width="430" height="300" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M60 280H490" stroke="#8a6b2f" stroke-width="1.4"/>
+    <path d="M95 428L275 280L455 428" fill="none" stroke="#3d372f" stroke-width="1.8"/>
+    <path d="M135 384H415M185 344H365M235 312H315" stroke="#8a6b2f" stroke-width="1.2"/>
+    <circle cx="275" cy="280" r="4" fill="#b23a2e"/>
+    <text x="286" y="272" font-size="12" fill="#b23a2e">消失点</text>
+    <!-- house with continuous outline -->
+    <path d="M110 340V300H170V340M110 300L140 278L170 300" fill="#cfdde2" stroke="#3d372f" stroke-width="1.8"/>
+    <rect x="128" y="315" width="18" height="25" fill="#8a6b2f"/>
+    <!-- tree -->
+    <path d="M420 340V300" stroke="#3d372f" stroke-width="3"/>
+    <circle cx="420" cy="288" r="22" fill="#7d8a6a" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="60" y="456" font-size="16">一个消失点，轮廓连续</text>
+    <text x="60" y="478" font-size="12" fill="#6b6258">one vanishing point, continuous contour</text>
+  </g>
+
+  <!-- right: Cezanne -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="660" y="116" font-size="17">塞尚 / Cézanne</text>
+    <rect x="660" y="128" width="480" height="300" fill="#dfe8dc" stroke="#3d372f" stroke-width="3"/>
+    <!-- mountain -->
+    <path d="M700 272L820 176L948 272Z" fill="#8a9bb0"/>
+    <path d="M700 272L820 176L948 272" fill="none" stroke="#3d372f" stroke-width="1.2" stroke-dasharray="7 5"/>
+    <path d="M748 236L820 196L884 236" fill="none" stroke="#d9b3a8" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="700" y="168" font-size="12" fill="#b23a2e">轮廓断开</text>
+    <!-- fields, overlapping patches -->
+    <path d="M680 300H820V356H680Z" fill="#7d8a6a" opacity="0.85"/>
+    <path d="M780 292H980V350H780Z" fill="#d9c3a0" opacity="0.9"/>
+    <path d="M900 282H1120V342H900Z" fill="#c9763c" opacity="0.75"/>
+    <path d="M680 356H860V410H680Z" fill="#b9c6a0" opacity="0.9"/>
+    <path d="M820 350H1040V410H820Z" fill="#8a6b2f" opacity="0.65"/>
+    <path d="M1000 344H1120V404H1000Z" fill="#7d8a6a" opacity="0.8"/>
+    <!-- broken edges and white gaps -->
+    <g stroke="#3d372f" stroke-width="1" stroke-dasharray="4 4" fill="none">
+      <path d="M680 300H820M780 292H980M900 282H1120"/>
+      <path d="M680 356H860M820 350H1040M1000 344H1120"/>
+    </g>
+    <path d="M760 330L790 320L780 342Z" fill="#f6f2ea"/>
+    <path d="M960 370L990 360L982 384Z" fill="#f6f2ea"/>
+    <text x="905" y="330" font-size="12" fill="#2a2622">色块咬合</text>
+    <text x="1000" y="392" font-size="12" fill="#b23a2e">留白</text>
+    <!-- eye path -->
+    <path d="M700 392C760 370 820 300 900 280" fill="none" stroke="#b23a2e" stroke-width="1.6"/>
+    <path d="M894 274L906 280L894 286" fill="none" stroke="#b23a2e" stroke-width="1.6"/>
+    <text x="660" y="456" font-size="16">轮廓断开，色块互相咬合</text>
+    <text x="660" y="478" font-size="12" fill="#6b6258">broken contour, interlocking patches</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="512" font-size="14" fill="#2a2622">同一套笔触画山、树、房子和空气；空间不是退远，而是被颜色一块块搭起来。</text>
+    <text x="60" y="534" font-size="11" fill="#6b6258">The same strokes build mountain, tree, house and air; space is not receding but pieced together in colour.</text>
+    <text x="1140" y="512" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

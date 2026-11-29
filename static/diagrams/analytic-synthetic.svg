@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="示意图：分析立体主义与综合立体主义的比较">
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">分析，然后综合</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Analyse, then synthesise.</text>
+  </g>
+
+  <!-- analytic -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="118" font-size="17">分析立体主义 / analytic</text>
+    <rect x="60" y="132" width="500" height="280" fill="#d9d3c4" stroke="#3d372f" stroke-width="1.6"/>
+    <!-- bottle -->
+    <path d="M170 196H220V254L244 278V392H146V278L170 254Z" fill="#b9b3a6" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M170 254H220M170 300H244M190 300V392M214 300V392" stroke="#6b6258" stroke-width="1"/>
+    <!-- glass -->
+    <path d="M286 300H342L332 382H296Z" fill="#cfd6da" stroke="#3d372f" stroke-width="1.4"/>
+    <ellipse cx="314" cy="300" rx="28" ry="8" fill="none" stroke="#3d372f" stroke-width="1.2"/>
+    <!-- guitar -->
+    <ellipse cx="404" cy="330" rx="58" ry="76" fill="#c9b18a" stroke="#3d372f" stroke-width="1.6"/>
+    <circle cx="404" cy="320" r="14" fill="#6b6258"/>
+    <path d="M404 244V190H418V244" fill="#8a6b2f" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M360 300H448M372 340H436M368 370H440" stroke="#6b6258" stroke-width="1"/>
+    <!-- facets -->
+    <path d="M60 230L170 260M244 200L340 260M244 360L380 250" stroke="#8a6b2f" stroke-width="0.8" opacity="0.7"/>
+    <text x="60" y="440" font-size="13" fill="#6b6258">拆开：形体变成面，颜色退到灰褐</text>
+    <text x="60" y="460" font-size="11" fill="#6b6258">break the object into facets; colour withdraws into grey-brown</text>
+  </g>
+
+  <!-- synthetic -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="640" y="118" font-size="17">综合立体主义 / synthetic</text>
+    <rect x="640" y="132" width="500" height="280" fill="#efe6d6" stroke="#3d372f" stroke-width="1.6"/>
+    <!-- wood-grain -->
+    <rect x="660" y="330" width="96" height="64" fill="#8a5a3a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M666 346C690 336 714 356 750 344M666 362C690 352 714 372 750 360M666 378C690 368 714 388 750 376" fill="none" stroke="#5a3a26" stroke-width="1.2"/>
+    <!-- guitar -->
+    <ellipse cx="820" cy="296" rx="76" ry="92" fill="#d9a05a" stroke="#3d372f" stroke-width="2"/>
+    <circle cx="820" cy="286" r="18" fill="#6b3a26"/>
+    <path d="M820 204V150H838V204" fill="#8a6b2f" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M820 228V360" stroke="#f6f2ea" stroke-width="1.2"/>
+    <!-- journal -->
+    <rect x="920" y="190" width="120" height="150" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="936" y="230" font-size="18" fill="#2a2622">JOU</text>
+    <text x="936" y="254" font-size="12" fill="#2a2622">Le Journal</text>
+    <path d="M936 274H1024M936 290H1010M936 306H1020" stroke="#8a6b2f" stroke-width="1"/>
+    <!-- red circle and blue band -->
+    <circle cx="980" cy="370" r="26" fill="#b23a2e"/>
+    <rect x="660" y="180" width="70" height="24" fill="#4f7186"/>
+    <text x="640" y="440" font-size="13" fill="#6b6258">拼回：面变成符号，颜色回来做标记</text>
+    <text x="640" y="460" font-size="11" fill="#6b6258">put it back: facets become signs; colour returns as a marker</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="496" font-size="14" fill="#2a2622">1910–1914：从拆开到拼贴；颜色回来了，但它是标记，不是光。</text>
+    <text x="60" y="518" font-size="11" fill="#6b6258">1910–14: from analysis to collage; colour returns as a sign, not as light.</text>
+    <text x="1140" y="496" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

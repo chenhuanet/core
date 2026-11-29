@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/chapters/11-cubism-and-abstraction",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "gris-portrait-of-picasso-1912", "kind": "record", "record": "gris-portrait-of-picasso-1912", "role": "hero"},
+    {"id": "cezanne-mont-sainte-victoire-1904", "kind": "record", "record": "cezanne-mont-sainte-victoire-1904"},
+    {"id": "cezanne-the-brook-1898", "kind": "record", "record": "cezanne-the-brook-1898"},
+    {"id": "cubist-viewpoints", "kind": "diagram", "src": "/assets/diagrams/cubist-viewpoints.svg"},
+    {"id": "analytic-synthetic", "kind": "diagram", "src": "/assets/diagrams/analytic-synthetic.svg"},
+    {"id": "delaunay-eiffel-tower-1911", "kind": "record", "record": "delaunay-eiffel-tower-1911"},
+    {"id": "kandinsky-composition-vii-1913", "kind": "record", "record": "kandinsky-composition-vii-1913"},
+    {"id": "malevich-black-square-1915", "kind": "record", "record": "malevich-black-square-1915"},
+    {"id": "mondrian-composition-red-yellow-blue-1927", "kind": "record", "record": "mondrian-composition-red-yellow-blue-1927"},
+    {"id": "mondrian-composition-red-blue-yellow-1930", "kind": "record", "record": "mondrian-composition-red-blue-yellow-1930"},
+    {"id": "sheeler-church-street-el-1920", "kind": "record", "record": "sheeler-church-street-el-1920"},
+    {"id": "colour-to-zero", "kind": "diagram", "src": "/assets/diagrams/colour-to-zero.svg"}
+  ],
+  "gaps": [],
+  "notes": "12 张图：9 张站内记录 + 3 张本站示意图。站内缺少毕加索、布拉克等核心记录，正文以格里斯、塞尚、德劳内、康定斯基、马列维奇、蒙德里安、希勒为骨架，毕加索与布拉克在文字中交代；示意图补足视点、分析与综合、颜色到网格的结构。"
+}

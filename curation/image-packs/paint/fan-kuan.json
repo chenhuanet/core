@@ -1,0 +1,20 @@
+{
+  "article": "paint/history/artists/fan-kuan",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "fan-kuan-travelers-1025", "kind": "record", "record": "fan-kuan-travelers-1025", "role": "hero"},
+    {"id": "three-distances", "kind": "diagram", "src": "/assets/diagrams/three-distances.svg"},
+    {"id": "fan-kuan-snow-forest-1025", "kind": "record", "record": "fan-kuan-snow-forest-1025"},
+    {"id": "fan-kuan-sitting-alone-1025", "kind": "record", "record": "fan-kuan-sitting-alone-1025"},
+    {"id": "fan-kuan-autumn-waterfall-1025", "kind": "record", "record": "fan-kuan-autumn-waterfall-1025"},
+    {"id": "fan-shaped-album-painting-1368", "kind": "record", "record": "fan-shaped-album-painting-1368"}
+  ],
+  "gaps": [
+    "缺《溪山行旅图》的瀑布、驮队、树阴签名等局部图；正文只用文字指出。",
+    "《临流独坐图》《秋林飞瀑图》的公版图分别为 968×1417、919×1633，长边够用但细节有限；后续可从台北故宫数字典藏补局部。",
+    "缺一件可确证的范宽款作品之外的第二件真迹；这是研究现状，不是本页可补的缺口。"
+  ],
+  "notes": "6 张图：5 张站内记录 + 1 张本站示意图；新增 3 条记录（雪景寒林图、临流独坐图、秋林飞瀑图），《溪山行旅图》沿用旧记录并把材质校正为绢本浅设色。"
+}

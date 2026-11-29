@@ -185,6 +185,12 @@ def build_assets(site_key):
     leaf_dst.mkdir(parents=True, exist_ok=True)
     for p in leaf_src.glob("*.svg"):
         shutil.copy2(p, leaf_dst / p.name)
+    diag_src = CORE / "static" / "diagrams"
+    if diag_src.exists():
+        diag_dst = base / "diagrams"
+        diag_dst.mkdir(parents=True, exist_ok=True)
+        for p in diag_src.glob("*.svg"):
+            shutil.copy2(p, diag_dst / p.name)
     if (CORE / "assets" / "hero-venus.jpg").exists():
         shutil.copy2(CORE / "assets" / "hero-venus.jpg", base / "hero-venus.jpg")
 
@@ -453,8 +459,138 @@ EN_LABELS = {
 }
 
 
+RECORD_INDEX = {}
+
+
+def figure_html(fig, lang):
+    fig_id = str(fig.get("id") or "")
+    kind = fig.get("kind") or "record"
+    if kind == "diagram":
+        src = fig.get("src") or ""
+        caption = fig.get("caption_" + lang) or fig.get("caption_zh") or ""
+        tag = "示意图" if lang == "zh" else "Diagram"
+        for sep in ("：", ": "):
+            if caption.startswith(tag + sep):
+                caption = caption[len(tag) + len(sep):].lstrip()
+                break
+        return ('<figure class="k-figure k-diagram" id="fig-%s"><img src="%s" alt="%s" loading="lazy" decoding="async">'
+                '<figcaption><span class="k-diagram-tag">%s</span> %s</figcaption></figure>'
+                % (K.esc(fig_id), K.esc(src), K.esc(caption), tag, K.esc(caption)))
+    rec = RECORD_INDEX.get(str(fig.get("record") or ""))
+    if not rec:
+        return ""
+    image, thumb = image_url(rec, century_of(rec["meta"]))
+    if not image:
+        return ""
+    caption = fig.get("caption_" + lang) or fig.get("caption_zh") or ""
+    credit = fig.get("credit_" + lang) or fig.get("credit") or ""
+    record_url = K.origin(century_of(rec["meta"])) + K.lang_path(record_path(rec), lang)
+    return ('<figure class="k-figure" id="fig-%s"><a href="%s"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
+            '<figcaption>%s%s<a class="k-record-link" href="%s">%s</a></figcaption></figure>'
+            % (K.esc(fig_id), K.esc(image), K.esc(thumb or image), K.esc(caption), K.esc(caption),
+               (" · " + K.esc(credit)) if credit else "", K.esc(record_url),
+               "查看记录 ↗" if lang == "zh" else "Record ↗"))
+
+
+def slugify(text):
+    text = re.sub(r"<[^>]+>", "", str(text)).strip().lower()
+    text = re.sub(r"[^\w\u4e00-\u9fff]+", "-", text)
+    return text.strip("-")[:60] or "section"
+
+
+def article_page_v33(site_key, lang, section, type_key, item, all_items):
+    meta = item["meta"]
+    title = item_title(meta, lang)
+    body_text = K.lang_section(item["body"], lang)
+    figures = {str(f.get("id")): f for f in (meta.get("figures") or [])}
+
+    def token_repl(match):
+        return "@@FIG_%s@@" % match.group(1)
+
+    body_text = re.sub(r"\{\{figure:([^}]+)\}\}", token_repl, body_text)
+    html_body = K.md_to_html(body_text)
+    for fid, fig in figures.items():
+        html_body = html_body.replace("@@FIG_%s@@" % fid, figure_html(fig, lang))
+
+    toc = []
+    def h2_repl(match):
+        tag = match.group(1)
+        text = re.sub(r"<[^>]+>", "", match.group(2)).strip()
+        anchor = slugify(text)
+        toc.append((anchor, text))
+        return '<h%s id="%s">%s</h%s>' % (tag, anchor, match.group(2), tag)
+    html_body = re.sub(r"<h([23])>(.*?)</h\1>", h2_repl, html_body, flags=re.S)
+
+    facts = meta.get("key_facts") or []
+    facts_html = ""
+    if facts:
+        items = "".join("<li>%s</li>" % K.esc((f.get(lang) or f.get("zh") or "")) for f in facts if isinstance(f, dict))
+        facts_html = '<section class="k-facts"><h2>%s</h2><ul>%s</ul></section>' % (
+            "关键事实" if lang == "zh" else "Key facts", items)
+
+    toc_html = ""
+    if toc:
+        toc_html = '<nav class="k-toc" aria-label="%s"><b>%s</b><ol>%s</ol></nav>' % (
+            "目录" if lang == "zh" else "Contents", "目录" if lang == "zh" else "Contents",
+            "".join('<li><a href="#%s">%s</a></li>' % (K.esc(a), K.esc(t)) for a, t in toc))
+
+    sources = meta.get("sources") or []
+    sources_html = ""
+    if sources:
+        rows = []
+        for s in sources:
+            label = s.get("title") or s.get("url") or ""
+            url = s.get("url") or ""
+            rows.append('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (K.esc(url), K.esc(label)))
+        sources_html = '<section class="k-sources"><h2>%s</h2><ol>%s</ol></section>' % (
+            "来源" if lang == "zh" else "Sources", "".join(rows))
+
+    related = meta.get("related") or []
+    related_html = ""
+    if related:
+        links = []
+        for r in related:
+            rid = r.get("id")
+            rtype = r.get("type")
+            if rtype == "record":
+                rec = RECORD_INDEX.get(rid)
+                if not rec:
+                    continue
+                href = K.origin(century_of(rec["meta"])) + K.lang_path(record_path(rec), lang)
+                label = K.pick(rec["meta"], "title", lang, rid)
+            else:
+                href = K.lang_path("/%s/%s/%s.html" % (section, rtype, rid), lang)
+                label = r.get("title") or rid
+            links.append('<a class="s-card" href="%s"><div class="c"><b>%s</b></div></a>' % (K.esc(href), K.esc(label)))
+        if links:
+            related_html = '<section class="k-related"><h2>%s</h2><div class="s-grid">%s</div></section>' % (
+                "相关阅读" if lang == "zh" else "Related", "".join(links))
+
+    path = "/%s/%s/%s.html" % (section, type_key, meta.get("id"))
+    type_label = TYPE_LABELS.get(type_key, (type_key, type_key))[0 if lang == "zh" else 1]
+    section_label = ("历史" if lang == "zh" else "History") if section == "history" else ("技艺" if lang == "zh" else "Craft")
+    dek = meta.get("dek_" + lang) or meta.get("dek_zh") or ""
+    hero = ""
+    hero_id = meta.get("hero")
+    if hero_id and hero_id in RECORD_INDEX:
+        hero = figure_html({"id": "hero", "record": hero_id,
+                            "caption_zh": meta.get("hero_caption_zh", ""),
+                            "caption_en": meta.get("hero_caption_en", ""),
+                            "credit": meta.get("hero_credit_" + lang) or meta.get("hero_credit", "")}, lang)
+    body = ('<main class="s-main k-article">'
+            '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
+            '<p class="k-dek">%s</p>%s'
+            '<div class="k-layout">%s<div class="k-body">%s%s%s%s</div></div></main>'
+            % (section_label, K.esc(type_label), K.esc(title), K.esc(dek), hero,
+               toc_html, facts_html, html_body, sources_html, related_html))
+    desc = meta.get("dek_" + lang) or meta.get("dek_zh") or first_para(item["body"], lang) or title
+    return K.page(site_key, lang, path, title, desc, body)
+
+
 def article_page(site_key, lang, section, type_key, item, all_items):
     meta = item["meta"]
+    if meta.get("tier") and meta.get("figures"):
+        return article_page_v33(site_key, lang, section, type_key, item, all_items)
     title = item_title(meta, lang)
     body_text = K.lang_section(item["body"], lang)
     if lang == "en":
@@ -640,6 +776,8 @@ def build_stories(records):
 
 def main():
     records = load_records()
+    RECORD_INDEX.clear()
+    RECORD_INDEX.update({r["meta"]["id"]: r for r in records if r.get("meta", {}).get("id")})
     counts, by_site = build_records(records)
     print("record sites", counts)
 

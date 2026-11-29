@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：一张小画从纸面到屏幕的四个阶段">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">从一张小画到一块屏幕</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">From a small gouache to a screen image: size, light and edge change.</text>
+  </g>
+
+  <!-- stage 1 -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="104" width="240" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="80" y="132" font-size="14">1 原作</text>
+    <rect x="80" y="150" width="200" height="180" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M110 300C100 260 110 210 140 190C170 170 200 190 210 220C220 250 210 280 190 300Z" fill="none" stroke="#2a2622" stroke-width="10"/>
+    <path d="M220 210C250 200 270 220 260 250C250 280 230 290 210 280" fill="#f0d89a" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="80" y="360" font-size="11" fill="#6b6258">纸本水粉，36.4 × 29.5 厘米</text>
+    <text x="80" y="382" font-size="11" fill="#6b6258">手能拿起，眼睛能贴近</text>
+  </g>
+
+  <!-- stage 2 -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="340" y="104" width="240" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="360" y="132" font-size="14">2 翻拍</text>
+    <rect x="360" y="150" width="200" height="180" fill="#e8dfd0" stroke="#3d372f" stroke-width="1"/>
+    <path d="M390 300C380 260 390 210 420 190C450 170 480 190 490 220C500 250 490 280 470 300Z" fill="none" stroke="#6b6258" stroke-width="10"/>
+    <path d="M500 210C530 200 550 220 540 250C530 280 510 290 490 280" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.4"/>
+    <circle cx="460" cy="170" r="12" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <text x="360" y="360" font-size="11" fill="#6b6258">光被均匀，颜色被压平</text>
+    <text x="360" y="382" font-size="11" fill="#6b6258">纸的纹理变成噪点</text>
+  </g>
+
+  <!-- stage 3 -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="104" width="240" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="640" y="132" font-size="14">3 文件</text>
+    <rect x="640" y="150" width="200" height="180" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M670 300C660 260 670 210 700 190C730 170 760 190 770 220C780 250 770 280 750 300Z" fill="none" stroke="#2a2622" stroke-width="10"/>
+    <path d="M780 210C810 200 830 220 820 250C810 280 790 290 770 280" fill="#f0d89a" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="640" y="360" font-size="11" fill="#6b6258">可缩放，可复制，可上传</text>
+    <text x="640" y="382" font-size="11" fill="#6b6258">每一次复制都少一点纸</text>
+  </g>
+
+  <!-- stage 4 -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="900" y="104" width="240" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="920" y="132" font-size="14">4 屏幕</text>
+    <rect x="920" y="150" width="200" height="180" fill="#fffdf8" stroke="#3d372f" stroke-width="1"/>
+    <path d="M950 300C940 260 950 210 980 190C1010 170 1040 190 1050 220C1060 250 1050 280 1030 300Z" fill="none" stroke="#000000" stroke-width="10"/>
+    <path d="M1060 210C1090 200 1110 220 1100 250C1090 280 1070 290 1050 280" fill="#ffd84a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M1090 300L1102 316L1094 318L1098 330L1092 332L1088 320L1080 328Z" fill="#3d372f"/>
+    <text x="920" y="360" font-size="11" fill="#6b6258">白底发光，边缘变硬</text>
+    <text x="920" y="382" font-size="11" fill="#6b6258">原作的大小消失了</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+    <path d="M304 254H334"/><path d="M336 254L328 250V258Z"/>
+    <path d="M584 254H614"/><path d="M616 254L608 250V258Z"/>
+    <path d="M864 254H894"/><path d="M896 254L888 250V258Z"/>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="450" font-size="14" fill="#2a2622">屏幕不是原作的敌人；它改变了原作的尺寸、光和边缘。</text>
+    <text x="60" y="474" font-size="11" fill="#6b6258">The screen is not the enemy of the original; it changes its size, light and edge.</text>
+    <text x="60" y="514" font-size="13" fill="#b23a2e">于是“绘画”变成“图像”，但画笔的痕迹还在。</text>
+    <text x="1140" y="450" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

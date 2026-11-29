@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：崇高感的尺度，小人物站在悬崖前面对巨大的雾海与远山">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfdde2"/>
+      <stop offset="0.55" stop-color="#e8e2d5"/>
+      <stop offset="1" stop-color="#f2d27a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">崇高：人很小，世界很大，而且看不完</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">The sublime is not a pretty view: it is the moment a small figure faces something it cannot measure.</text>
+  </g>
+
+  <!-- landscape frame -->
+  <rect x="60" y="110" width="1080" height="320" fill="url(#sky)" stroke="#3d372f" stroke-width="1.6"/>
+
+  <!-- distant mountains -->
+  <path d="M560 340L700 190L820 340Z" fill="#8a9aa0" opacity="0.8"/>
+  <path d="M740 340L900 160L1060 340Z" fill="#6b7d84" opacity="0.85"/>
+  <path d="M900 340L1020 230L1140 340Z" fill="#a8b6b8" opacity="0.9"/>
+
+  <!-- fog sea -->
+  <path d="M60 330C180 300 260 350 380 330C500 310 560 350 680 330C800 310 900 350 1020 330C1080 320 1110 330 1140 326V380H60Z" fill="#f6f2ea" opacity="0.92"/>
+  <path d="M60 360C200 340 300 380 440 360C580 340 680 380 820 360C960 340 1060 372 1140 356V400H60Z" fill="#dfe8ec" opacity="0.8"/>
+
+  <!-- cliff -->
+  <path d="M60 430V250L140 240L210 270L260 300L300 360L320 430Z" fill="#3d372f"/>
+  <path d="M60 430V300L120 290L180 320L220 370L240 430Z" fill="#2a2622"/>
+
+  <!-- figure: back to us, coat, cane -->
+  <g>
+    <circle cx="222" cy="210" r="6" fill="#1b1815"/>
+    <path d="M214 218C210 230 210 244 212 256H232C234 244 234 230 230 218Z" fill="#1b1815"/>
+    <path d="M216 256L214 276M228 256L230 276" stroke="#1b1815" stroke-width="4"/>
+    <path d="M234 234L248 272" stroke="#1b1815" stroke-width="2.4"/>
+    <path d="M212 230L200 248" stroke="#1b1815" stroke-width="3"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="13">
+    <text x="80" y="180" fill="#b23a2e">人物：小，背对我们</text>
+    <path d="M170 188C190 196 206 202 214 206" stroke="#b23a2e" stroke-width="1.2" fill="none"/>
+    <text x="96" y="410" fill="#f6f2ea">悬崖</text>
+    <text x="470" y="346" fill="#6b6258">雾海：看不到底</text>
+    <text x="830" y="214" fill="#f6f2ea">远山</text>
+    <text x="760" y="148" fill="#6b6258">天空：没有边界</text>
+  </g>
+
+  <!-- scale bar -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <line x1="60" y1="468" x2="720" y2="468" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M60 460V476M720 460V476" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="60" y="496" font-size="12" fill="#2a2622">人 1.8 m</text>
+    <text x="650" y="496" font-size="12" fill="#2a2622">山 3000 m</text>
+    <text x="300" y="496" font-size="12" fill="#6b6258">比例被压扁了，感觉没有</text>
+  </g>
+
+  <text x="60" y="534" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">崇高不是风景漂亮，而是人意识到自己很小，却还能看。</text>
+  <text x="60" y="556" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

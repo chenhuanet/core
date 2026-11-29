@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="示意图：湿壁画与木板油画的截面比较，一个与墙一起干燥，一个靠透明油层叠出深度">
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">湿壁画与木板油画：两种干燥时间</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Fresco dries with the wall. Oil dries slowly, in transparent layers.</text>
+  </g>
+
+  <!-- left: fresco -->
+  <text x="60" y="124" font-size="18" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">湿壁画 / fresco</text>
+
+  <!-- bricks -->
+  <rect x="180" y="334" width="380" height="92" fill="#c9b393" stroke="#a8946f" stroke-width="1.5"/>
+  <g stroke="#a8946f" stroke-width="1.2">
+    <path d="M180 365H560M180 396H560"/>
+    <path d="M240 334V365M320 334V365M400 334V365M480 334V365"/>
+    <path d="M210 365V396M290 365V396M370 365V396M450 365V396M530 365V396"/>
+    <path d="M240 396V426M320 396V426M400 396V426M480 396V426"/>
+  </g>
+
+  <!-- plaster layers -->
+  <rect x="180" y="290" width="380" height="44" fill="#d9c9a8" stroke="#b7a785" stroke-width="1.5"/>
+  <rect x="180" y="246" width="380" height="44" fill="#efe6d2" stroke="#cbbfa6" stroke-width="1.5"/>
+
+  <!-- pigment embedded -->
+  <rect x="180" y="236" width="380" height="10" fill="#e6d8bd" stroke="#b9a888" stroke-width="1.2"/>
+  <g fill="#b23a2e" opacity="0.85">
+    <circle cx="210" cy="241" r="2.2"/><circle cx="248" cy="240" r="1.8"/><circle cx="286" cy="242" r="2"/>
+    <circle cx="324" cy="240" r="1.7"/><circle cx="362" cy="242" r="2.1"/><circle cx="400" cy="240" r="1.8"/>
+    <circle cx="438" cy="241" r="2"/><circle cx="476" cy="240" r="1.7"/><circle cx="514" cy="242" r="2"/>
+  </g>
+  <g fill="#3f5f6b" opacity="0.9">
+    <circle cx="229" cy="242" r="1.6"/><circle cx="267" cy="240" r="1.8"/><circle cx="305" cy="241" r="1.5"/>
+    <circle cx="343" cy="240" r="1.7"/><circle cx="381" cy="242" r="1.6"/><circle cx="419" cy="240" r="1.8"/>
+    <circle cx="457" cy="241" r="1.5"/><circle cx="495" cy="240" r="1.7"/><circle cx="533" cy="242" r="1.6"/>
+  </g>
+  <line x1="180" y1="236" x2="560" y2="236" stroke="#3d372f" stroke-width="2"/>
+
+  <!-- labels -->
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="14" fill="#2a2622" text-anchor="end">
+    <text x="170" y="244">颜料层</text>
+    <text x="170" y="270">细灰泥</text>
+    <text x="170" y="313">粗灰泥</text>
+    <text x="170" y="382">砖墙</text>
+  </g>
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="11" fill="#6b6258" text-anchor="end">
+    <text x="170" y="259">intonaco</text>
+    <text x="170" y="320">arriccio</text>
+  </g>
+
+  <!-- light and matte reflection -->
+  <defs>
+    <marker id="farrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#b23a2e"/>
+    </marker>
+  </defs>
+  <g stroke="#b23a2e" stroke-width="1.8" fill="none" marker-end="url(#farrow)">
+    <path d="M96 166L168 230"/>
+    <path d="M318 232L292 196"/>
+    <path d="M344 232L370 198"/>
+    <path d="M370 232L398 204"/>
+  </g>
+  <text x="60" y="158" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">入射光</text>
+  <text x="300" y="188" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">漫反射：表面哑光</text>
+
+  <text x="60" y="456" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">趁湿画，一天只能画一块；干后颜色变浅，几乎不能改。</text>
+  <text x="60" y="480" font-size="12" fill="#6b6258" font-family="'Noto Serif SC','Songti SC',serif">颜料渗进石灰，墙就是画；错误只能铲掉重来。</text>
+
+  <!-- divider -->
+  <line x1="600" y1="110" x2="600" y2="490" stroke="#c9bfae" stroke-width="1.2" stroke-dasharray="6 6"/>
+  <circle cx="600" cy="300" r="21" fill="#f6f2ea" stroke="#c9bfae" stroke-width="1.4"/>
+  <text x="600" y="306" text-anchor="middle" font-size="17" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">vs</text>
+
+  <!-- right: oil -->
+  <text x="630" y="124" font-size="18" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">木板油画 / oil on panel</text>
+
+  <!-- wood -->
+  <rect x="760" y="322" width="360" height="104" fill="#b98d5f" stroke="#946b42" stroke-width="1.5"/>
+  <g stroke="#946b42" stroke-width="1" fill="none" opacity="0.7">
+    <path d="M760 344C840 338 900 350 980 344C1040 339 1080 347 1120 342"/>
+    <path d="M760 372C830 366 910 378 990 372C1050 367 1090 375 1120 370"/>
+    <path d="M760 400C850 394 920 406 1000 400C1060 395 1090 403 1120 398"/>
+  </g>
+
+  <!-- gesso and underpainting -->
+  <rect x="760" y="300" width="360" height="22" fill="#f3ecdc" stroke="#d5c9b2" stroke-width="1.2"/>
+  <rect x="760" y="282" width="360" height="18" fill="#c9a06a" stroke="#a9824f" stroke-width="1.2"/>
+
+  <!-- glazes -->
+  <rect x="760" y="274" width="360" height="8" fill="#8c3f2c" opacity="0.55"/>
+  <rect x="760" y="266" width="360" height="8" fill="#a35a36" opacity="0.5"/>
+  <rect x="760" y="258" width="360" height="8" fill="#5a6d74" opacity="0.45"/>
+  <rect x="760" y="253" width="360" height="5" fill="#e8d9b8" stroke="#cbb98f" stroke-width="1"/>
+  <line x1="760" y1="253" x2="1120" y2="253" stroke="#3d372f" stroke-width="2"/>
+
+  <!-- labels -->
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="14" fill="#2a2622" text-anchor="end">
+    <text x="750" y="261">光油</text>
+    <text x="750" y="279">透明罩染</text>
+    <text x="750" y="297">底色层</text>
+    <text x="750" y="316">石膏底</text>
+    <text x="750" y="378">木板</text>
+  </g>
+
+  <!-- light and specular reflection -->
+  <g stroke="#b23a2e" stroke-width="1.8" fill="none" marker-end="url(#farrow)">
+    <path d="M1160 168L1052 246"/>
+    <path d="M1040 250L1064 214"/>
+    <path d="M1090 250L1114 216"/>
+  </g>
+  <text x="1090" y="160" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">入射光</text>
+  <text x="978" y="202" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">镜面反光</text>
+
+  <text x="630" y="456" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">慢干，可以改；颜色靠透明层叠出深度。</text>
+  <text x="630" y="480" font-size="12" fill="#6b6258" font-family="'Noto Serif SC','Songti SC',serif">油膜让边缘变软，也让颜色发光。</text>
+
+  <text x="60" y="508" font-size="13" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

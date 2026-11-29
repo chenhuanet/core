@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="示意图：高远、深远、平远">
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">三远</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Three distances: high, deep, level.</text>
+  </g>
+
+  <!-- high distance -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="118" font-size="17">高远 / high</text>
+    <rect x="60" y="130" width="320" height="230" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M90 340L190 150L290 340Z" fill="#8a9bb0" opacity="0.85"/>
+    <path d="M150 340L220 210L300 340Z" fill="#5f6f7a" opacity="0.75"/>
+    <path d="M120 340L190 240L260 340Z" fill="#b9c6cf" opacity="0.9"/>
+    <path d="M60 340H380" stroke="#3d372f" stroke-width="1.2"/>
+    <g fill="#2a2622">
+      <circle cx="200" cy="350" r="4"/><path d="M196 356H204L206 370H194Z"/>
+    </g>
+    <path d="M200 346V300" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="60" y="390" font-size="13">自下而上看山</text>
+    <text x="60" y="410" font-size="11" fill="#6b6258">looking up from below</text>
+  </g>
+
+  <!-- deep distance -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="440" y="118" font-size="17">深远 / deep</text>
+    <rect x="440" y="130" width="320" height="230" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M460 340L540 220L620 340Z" fill="#8a9bb0" opacity="0.7"/>
+    <path d="M520 340L610 190L700 340Z" fill="#5f6f7a" opacity="0.65"/>
+    <path d="M600 340L680 240L760 340Z" fill="#b9c6cf" opacity="0.8"/>
+    <path d="M460 340H760" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M480 340C520 310 540 290 570 270C600 250 620 230 650 210" fill="none" stroke="#b23a2e" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="440" y="390" font-size="13">从前向后看山</text>
+    <text x="440" y="410" font-size="11" fill="#6b6258">looking from front to back</text>
+  </g>
+
+  <!-- level distance -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="820" y="118" font-size="17">平远 / level</text>
+    <rect x="820" y="130" width="320" height="230" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M820 300H1140" stroke="#8a9bb0" stroke-width="2"/>
+    <path d="M850 300C900 280 940 290 980 280C1020 270 1070 280 1110 270" fill="none" stroke="#5f6f7a" stroke-width="3"/>
+    <path d="M860 320C920 310 980 320 1040 310C1080 304 1110 308 1140 302" fill="none" stroke="#8a9bb0" stroke-width="2"/>
+    <path d="M840 340H1120" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M860 340L910 320L960 330L1010 315L1060 325L1110 310" fill="none" stroke="#b23a2e" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="820" y="390" font-size="13">从近处向远处看</text>
+    <text x="820" y="410" font-size="11" fill="#6b6258">looking from near to far</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="470" font-size="14" fill="#2a2622">郭熙在《林泉高致》里提出三远；同一座山，可以用三种看法。</text>
+    <text x="60" y="492" font-size="11" fill="#6b6258">Guo Xi's three distances: the same mountain can be seen in three ways.</text>
+    <text x="1140" y="470" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="示意图：凸面镜如何把房间和门口的人压缩进一块小圆镜">
+  <rect width="1200" height="580" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">凸面镜：把一整个房间折进一块小圆镜</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">A convex mirror gathers a wide slice of the room and compresses it into a small disc.</text>
+  </g>
+
+  <!-- plan: room -->
+  <g>
+    <rect x="110" y="120" width="560" height="300" fill="#fffdf8" stroke="#3d372f" stroke-width="2"/>
+    <!-- window on left wall -->
+    <line x1="110" y1="200" x2="110" y2="330" stroke="#f6f2ea" stroke-width="8"/>
+    <g stroke="#3d372f" stroke-width="2">
+      <path d="M104 200H116"/>
+      <path d="M104 330H116"/>
+      <path d="M110 200V330"/>
+    </g>
+    <text x="88" y="190" font-size="13" fill="#6b6258">窗</text>
+    <!-- bed at right -->
+    <rect x="560" y="150" width="90" height="120" fill="#e8d3cb" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="560" y="150" width="90" height="22" fill="#b23a2e" opacity="0.7"/>
+    <text x="572" y="292" font-size="13" fill="#6b6258">床</text>
+    <!-- mirror on back wall (convex, bulging into room) -->
+    <path d="M340 120 Q380 148 420 120" fill="#e7edf0" stroke="#3d372f" stroke-width="2.4"/>
+    <circle cx="380" cy="126" r="4" fill="#b23a2e"/>
+    <text x="348" y="106" font-size="14" fill="#b23a2e">凸面镜</text>
+    <!-- couple -->
+    <g>
+      <circle cx="470" cy="268" r="14" fill="#3f4a63" stroke="#2a2622" stroke-width="1.4"/>
+      <path d="M470 282V340" stroke="#3f4a63" stroke-width="9"/>
+      <circle cx="512" cy="276" r="13" fill="#5f7a4a" stroke="#2a2622" stroke-width="1.4"/>
+      <path d="M512 289V348" stroke="#5f7a4a" stroke-width="11"/>
+    </g>
+    <text x="452" y="372" font-size="13" fill="#6b6258">夫妇</text>
+    <!-- viewer at doorway, bottom -->
+    <circle cx="330" cy="470" r="11" fill="#b23a2e"/>
+    <path d="M330 481V520" stroke="#b23a2e" stroke-width="8"/>
+    <text x="286" y="548" font-size="13" fill="#b23a2e">观看者 / 门口</text>
+
+    <!-- rays: window, couple, bed to mirror, then to eye -->
+    <g stroke="#b23a2e" stroke-width="1.4" fill="none" opacity="0.85">
+      <path d="M120 250L352 133"/>
+      <path d="M352 133L330 470"/>
+      <path d="M470 260L390 137"/>
+      <path d="M390 137L330 470"/>
+      <path d="M560 240L414 130"/>
+      <path d="M414 130L330 470"/>
+    </g>
+    <!-- normals -->
+    <g stroke="#8d8378" stroke-width="1" stroke-dasharray="4 4" fill="none">
+      <path d="M352 133L361 116"/>
+      <path d="M390 137L390 118"/>
+      <path d="M414 130L407 112"/>
+    </g>
+    <text x="110" y="452" font-size="13" fill="#6b6258">平面图：镜面微微向外鼓，反射的视野比平面镜更宽。</text>
+  </g>
+
+  <!-- zoom to mirror face -->
+  <line x1="690" y1="300" x2="760" y2="300" stroke="#c9bfae" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <path d="M752 294L762 300L752 306" fill="none" stroke="#c9bfae" stroke-width="1.4"/>
+  <text x="686" y="288" font-size="12" fill="#6b6258">放大镜面</text>
+
+  <!-- mirror disc -->
+  <g>
+    <circle cx="950" cy="300" r="170" fill="#e7edf0" stroke="#3d372f" stroke-width="3"/>
+    <circle cx="950" cy="300" r="150" fill="#dfe8ec" stroke="#c9bfae" stroke-width="1.4"/>
+    <!-- reflected room: window left, couple backs centre, doorway bottom -->
+    <rect x="820" y="200" width="240" height="180" fill="#cfdde2" opacity="0.7"/>
+    <!-- window -->
+    <rect x="828" y="222" width="20" height="80" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M838 222V302" stroke="#3d372f" stroke-width="1"/>
+    <!-- bed -->
+    <rect x="990" y="214" width="58" height="62" fill="#d9b3a8" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="990" y="214" width="58" height="10" fill="#b23a2e" opacity="0.7"/>
+    <!-- couple from behind -->
+    <g>
+      <circle cx="904" cy="290" r="12" fill="#3f4a63" stroke="#2a2622" stroke-width="1.2"/>
+      <path d="M904 302V350" stroke="#3f4a63" stroke-width="8"/>
+      <circle cx="940" cy="296" r="11" fill="#5f7a4a" stroke="#2a2622" stroke-width="1.2"/>
+      <path d="M940 307V354" stroke="#5f7a4a" stroke-width="9"/>
+    </g>
+    <!-- doorway with two witnesses, bottom of mirror -->
+    <path d="M890 380V352Q910 342 930 352V380" fill="#b9a888" stroke="#3d372f" stroke-width="1.4"/>
+    <circle cx="902" cy="360" r="5" fill="#2a2622"/>
+    <circle cx="917" cy="362" r="5" fill="#2a2622"/>
+    <!-- chandelier reflected top -->
+    <g stroke="#8d6b2f" stroke-width="2" fill="none">
+      <path d="M950 228V248"/>
+      <path d="M930 248H970"/>
+      <path d="M936 248V260M964 248V260"/>
+    </g>
+    <!-- convex distortion rings -->
+    <g fill="none" stroke="#ffffff" stroke-width="1" opacity="0.5">
+      <circle cx="950" cy="300" r="120"/>
+      <circle cx="950" cy="300" r="86"/>
+      <circle cx="950" cy="300" r="52"/>
+    </g>
+    <text x="950" y="118" text-anchor="middle" font-size="14" fill="#2a2622">镜中所见</text>
+    <text x="950" y="492" text-anchor="middle" font-size="13" fill="#6b6258">夫妇的背面、床、窗，以及门口的两个见证人</text>
+    <text x="950" y="514" text-anchor="middle" font-size="12" fill="#6b6258">The couple from behind, the room, and two figures in the doorway</text>
+  </g>
+
+  <!-- note -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="600" font-size="14" fill="#2a2622">镜子把“谁在看”也画了进去：站在画前的人，和门口的人，共享同一个反射面。</text>
+    <text x="60" y="626" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

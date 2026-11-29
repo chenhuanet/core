@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="示意图：浮世绘的生产链">
+  <rect width="1200" height="500" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">一张版画的生产链</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">How a woodblock print is made: publisher, artist, carver, printer, viewer.</text>
+  </g>
+
+  <!-- five boxes -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="150" width="190" height="120" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="155" y="185" text-anchor="middle" font-size="17">出版商</text>
+    <text x="155" y="208" text-anchor="middle" font-size="11" fill="#6b6258">publisher</text>
+    <text x="155" y="236" text-anchor="middle" font-size="11">出钱、选题、定印数</text>
+
+    <rect x="290" y="150" width="190" height="120" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="385" y="185" text-anchor="middle" font-size="17">画师</text>
+    <text x="385" y="208" text-anchor="middle" font-size="11" fill="#6b6258">artist</text>
+    <text x="385" y="236" text-anchor="middle" font-size="11">起稿、画线</text>
+
+    <rect x="520" y="150" width="190" height="120" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="615" y="185" text-anchor="middle" font-size="17">雕版师</text>
+    <text x="615" y="208" text-anchor="middle" font-size="11" fill="#6b6258">carver</text>
+    <text x="615" y="236" text-anchor="middle" font-size="11">刻主版和色版</text>
+
+    <rect x="750" y="150" width="190" height="120" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="845" y="185" text-anchor="middle" font-size="17">印刷师</text>
+    <text x="845" y="208" text-anchor="middle" font-size="11" fill="#6b6258">printer</text>
+    <text x="845" y="236" text-anchor="middle" font-size="11">套色、压印</text>
+
+    <rect x="980" y="150" width="160" height="120" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="1060" y="185" text-anchor="middle" font-size="17">读者</text>
+    <text x="1060" y="208" text-anchor="middle" font-size="11" fill="#6b6258">viewer</text>
+    <text x="1060" y="236" text-anchor="middle" font-size="11">买、看、收藏</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#b23a2e" stroke-width="2" fill="none">
+    <path d="M250 210H280"/><path d="M274 204L286 210L274 216"/>
+    <path d="M480 210H510"/><path d="M504 204L516 210L504 216"/>
+    <path d="M710 210H740"/><path d="M734 204L746 210L734 216"/>
+    <path d="M940 210H970"/><path d="M964 204L976 210L964 216"/>
+  </g>
+
+  <!-- bottom note -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="340" font-size="14" fill="#2a2622">浮世绘不是一个人的作品，是一条生产线；名气属于画师，作品属于出版商和读者。</text>
+    <text x="60" y="362" font-size="11" fill="#6b6258">A print is not one person's work but a production line; fame belongs to the artist, the work to publisher and viewer.</text>
+    <text x="60" y="400" font-size="13" fill="#6b6258">出版商定题 → 画师起稿 → 雕版师刻版 → 印刷师套色 → 读者购买</text>
+    <text x="1140" y="400" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

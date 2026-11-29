@@ -1,0 +1,20 @@
+{
+  "article": "paint/history/artists/gu-kaizhi",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "gu-kaizhi-admonitions-scroll-400", "kind": "record", "record": "gu-kaizhi-admonitions-scroll-400", "role": "hero"},
+    {"id": "gu-kaizhi-luo-river-400", "kind": "record", "record": "gu-kaizhi-luo-river-400"},
+    {"id": "gu-kaizhi-lie-nv-renzhi-400", "kind": "record", "record": "gu-kaizhi-lie-nv-renzhi-400"},
+    {"id": "gu-kaizhi-qin-making-400", "kind": "record", "record": "gu-kaizhi-qin-making-400"},
+    {"id": "handscroll-reading", "kind": "diagram", "src": "/assets/diagrams/handscroll-reading.svg"}
+  ],
+  "gaps": [
+    "缺《女史箴图》其他段落（班姬辞辇、梳妆）的独立记录图；正文只用文字提及。",
+    "《列女仁智图》现有公版图为 676×422 的两段拼合，分辨率偏低；后续可从故宫数字文物库获取更高分辨率局部替换。",
+    "《斫琴图》现有公版图为整卷缩略（1280×163），细节偏小；后续可补 1–2 张局部。",
+    "缺六朝墓室壁画或北魏屏风漆画等同期人物画记录，无法把顾恺之放回更宽的六朝视觉环境。"
+  ],
+  "notes": "5 张图：4 张站内记录 + 1 张本站示意图；新增 3 条记录（洛神赋图、列女仁智图、斫琴图），《女史箴图》沿用旧记录并校正尺寸为 24.37 × 343.75 厘米。"
+}

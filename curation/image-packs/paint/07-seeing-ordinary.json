@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/chapters/07-seeing-ordinary",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "courbet-painters-studio-1855", "kind": "record", "record": "courbet-painters-studio-1855", "role": "hero"},
+    {"id": "studio-map", "kind": "diagram", "src": "/assets/diagrams/studio-map.svg"},
+    {"id": "millet-the-gleaners-1857", "kind": "record", "record": "millet-the-gleaners-1857"},
+    {"id": "manet-olympia-1863", "kind": "record", "record": "manet-olympia-1863"},
+    {"id": "olympia-gaze", "kind": "diagram", "src": "/assets/diagrams/olympia-gaze.svg"},
+    {"id": "manet-dejeuner-sur-herbe-1863", "kind": "record", "record": "manet-dejeuner-sur-herbe-1863"},
+    {"id": "salon-refuses", "kind": "diagram", "src": "/assets/diagrams/salon-refuses.svg"},
+    {"id": "manet-bar-folies-bergere-1882", "kind": "record", "record": "manet-bar-folies-bergere-1882"},
+    {"id": "repin-barge-haulers-1873", "kind": "record", "record": "repin-barge-haulers-1873"},
+    {"id": "degas-dance-class-1874", "kind": "record", "record": "degas-dance-class-1874"},
+    {"id": "auto-9afb2e56", "kind": "record", "record": "auto-9afb2e56"},
+    {"id": "whistler-arrangement-grey-black-1871", "kind": "record", "record": "whistler-arrangement-grey-black-1871"}
+  ],
+  "gaps": [],
+  "notes": "12 张图：9 张站内记录 + 3 张本站示意图；全部有中英题注与许可信息，无外部采集。"
+}

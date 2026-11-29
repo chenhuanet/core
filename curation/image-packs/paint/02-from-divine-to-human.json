@@ -1,0 +1,27 @@
+{
+  "article": "paint/history/chapters/02-from-divine-to-human",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "duccio-maesta-1308", "kind": "record", "record": "duccio-maesta-1308", "role": "hero"},
+    {"id": "giotto-lamentation-1305", "kind": "record", "record": "giotto-lamentation-1305"},
+    {"id": "masaccio-expulsion-1427", "kind": "record", "record": "masaccio-expulsion-1427"},
+    {"id": "one-point-perspective", "kind": "diagram", "src": "/assets/diagrams/one-point-perspective.svg"},
+    {"id": "botticelli-primavera-1480", "kind": "record", "record": "botticelli-primavera-1480"},
+    {"id": "botticelli-birth-of-venus-1485", "kind": "record", "record": "botticelli-birth-of-venus-1485"},
+    {"id": "portrait-of-a-woman-possibly-a-novice-of-san-secondo-1485", "kind": "record", "record": "portrait-of-a-woman-possibly-a-novice-of-san-secondo-1485"},
+    {"id": "portrait-of-a-man-1510", "kind": "record", "record": "portrait-of-a-man-1510"},
+    {"id": "portrait-of-a-woman-1513", "kind": "record", "record": "portrait-of-a-woman-1513"},
+    {"id": "leonardo-last-supper-1495", "kind": "record", "record": "leonardo-last-supper-1495"},
+    {"id": "fresco-vs-oil", "kind": "diagram", "src": "/assets/diagrams/fresco-vs-oil.svg"},
+    {"id": "leonardo-mona-lisa-1503", "kind": "record", "record": "leonardo-mona-lisa-1503"},
+    {"id": "michelangelo-creation-of-adam-1511", "kind": "record", "record": "michelangelo-creation-of-adam-1511"},
+    {"id": "raphael-school-of-athens-1511", "kind": "record", "record": "raphael-school-of-athens-1511"},
+    {"id": "titian-adoration-magi-1520", "kind": "record", "record": "titian-adoration-magi-1520"},
+    {"id": "virgin-and-child-with-saints-and-donors-1510", "kind": "record", "record": "virgin-and-child-with-saints-and-donors-1510"},
+    {"id": "parmigianino-entombment-1529", "kind": "record", "record": "parmigianino-entombment-1529"}
+  ],
+  "gaps": [],
+  "notes": "17 张图：15 张站内记录 + 2 张本站示意图；全部有中英题注与许可信息，无外部采集。"
+}

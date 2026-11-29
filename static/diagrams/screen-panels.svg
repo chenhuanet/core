@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：六曲屏风的结构、金地与观看位置">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">屏风：画是墙，也是家具</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">A folding screen is architecture, furniture and painting at once.</text>
+  </g>
+
+  <!-- screen elevation -->
+  <g>
+    <g fill="#d9b96a" stroke="#3d372f" stroke-width="1.4">
+      <path d="M80 142H180V402H80Z"/>
+      <path d="M185 134H285V394H185Z"/>
+      <path d="M290 142H390V402H290Z"/>
+      <path d="M395 134H495V394H395Z"/>
+      <path d="M500 142H600V402H500Z"/>
+      <path d="M605 134H705V394H605Z"/>
+    </g>
+    <!-- gold clouds -->
+    <g fill="#f0d89a" opacity="0.85">
+      <ellipse cx="140" cy="210" rx="42" ry="16"/>
+      <ellipse cx="235" cy="250" rx="46" ry="15"/>
+      <ellipse cx="340" cy="200" rx="38" ry="13"/>
+      <ellipse cx="450" cy="250" rx="44" ry="14"/>
+      <ellipse cx="560" cy="205" rx="38" ry="13"/>
+      <ellipse cx="660" cy="255" rx="40" ry="14"/>
+    </g>
+    <!-- ink landscape across panels -->
+    <g fill="none" stroke="#3d372f">
+      <path d="M95 360Q140 320 185 350T275 340T365 350T455 336T545 352T635 340T690 356" stroke-width="1.6"/>
+      <path d="M115 360V300M115 320L100 308M115 332L132 318" stroke-width="2.4"/>
+      <path d="M250 340Q290 300 330 338" stroke-width="1.4"/>
+      <path d="M430 340V292M430 312L414 300M430 324L446 310" stroke-width="2.2"/>
+      <path d="M520 348Q560 318 600 346" stroke-width="1.4"/>
+      <path d="M640 344Q668 320 696 342" stroke-width="1.4"/>
+    </g>
+    <!-- seams -->
+    <g stroke="#3d372f" stroke-width="1.2" opacity="0.75">
+      <path d="M180 142V402M285 134V394M390 142V402M495 134V394M600 142V402"/>
+    </g>
+    <!-- labels -->
+    <g font-family="'Noto Serif SC','Songti SC',serif" font-size="12" fill="#b23a2e">
+      <path d="M80 430H705" stroke="#b23a2e" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="80" y="448">六块板：折起来站住，收起来是一叠</text>
+    </g>
+  </g>
+
+  <!-- plan view -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <path d="M780 244L820 204L860 244L900 204L940 244L980 204L1020 244" fill="none" stroke="#3d372f" stroke-width="3"/>
+    <path d="M780 244L820 204L860 244L900 204L940 244L980 204L1020 244" fill="none" stroke="#d9b96a" stroke-width="8" opacity="0.5"/>
+    <circle cx="900" cy="330" r="10" fill="#b23a2e"/>
+    <path d="M900 320L820 238M900 320L980 238" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="900" y="360" text-anchor="middle" font-size="12" fill="#b23a2e">观看者</text>
+    <text x="1020" y="200" font-size="12" fill="#6b6258">俯视</text>
+    <text x="780" y="390" font-size="12" fill="#6b6258">屏风折成锯齿，围出一个座位；画的边界由身体决定。</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="490" font-size="14" fill="#2a2622">屏风不是一张画；它是把一张画折起来，让它站在房间里。</text>
+    <text x="60" y="514" font-size="11" fill="#6b6258">A screen is not a picture; it is a picture folded so that it can stand in a room.</text>
+    <text x="1140" y="490" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

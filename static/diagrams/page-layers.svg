@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：手抄本一页的纸、线稿、设色、金、边框与文字">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">一页手抄本：文字、图像、边框</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">A manuscript page is built in layers: paper, drawing, colour, gold, text, border.</text>
+  </g>
+
+  <!-- finished page -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="110" width="360" height="320" fill="#d9b96a" stroke="#3d372f" stroke-width="1.4"/>
+    <rect x="78" y="128" width="324" height="284" fill="#5a6a8a" stroke="#3d372f" stroke-width="1"/>
+    <rect x="90" y="140" width="300" height="260" fill="#efe9dc" stroke="#3d372f" stroke-width="1"/>
+    <!-- text block -->
+    <g stroke="#3d372f" stroke-width="1.1" opacity="0.8">
+      <path d="M106 158H372M106 174H372M106 190H360M106 206H372"/>
+    </g>
+    <!-- image -->
+    <rect x="106" y="222" width="268" height="160" fill="#c9d3b0" stroke="#3d372f" stroke-width="1"/>
+    <path d="M106 350Q160 320 214 350T374 344V382H106Z" fill="#8a9a6a"/>
+    <circle cx="170" cy="300" r="12" fill="#e8c98a" stroke="#3d372f" stroke-width="1"/>
+    <circle cx="300" cy="310" r="10" fill="#d9a0a0" stroke="#3d372f" stroke-width="1"/>
+    <path d="M150 330L170 312L190 330M280 334L300 316L320 334" fill="none" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="240" y="452" text-anchor="middle" font-size="12" fill="#6b6258">完成的一页：文字在上，图像在下</text>
+  </g>
+
+  <!-- arrow -->
+  <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+    <path d="M462 390V160"/><path d="M462 158L454 170H470Z"/>
+  </g>
+  <text x="478" y="280" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">拆成层</text>
+
+  <!-- layers -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <!-- paper -->
+    <rect x="560" y="128" width="300" height="52" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="884" y="154" font-size="12">纸：先裁一张纸</text>
+    <!-- drawing -->
+    <rect x="560" y="198" width="300" height="52" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.2"/>
+    <g stroke="#3d372f" stroke-width="1" fill="none">
+      <path d="M580 238Q620 214 660 238T740 232T820 238"/>
+      <path d="M600 238V216M600 226L590 218M600 232L610 222"/>
+    </g>
+    <text x="884" y="224" font-size="12">线稿：师傅起稿，助手过稿</text>
+    <!-- colour -->
+    <rect x="560" y="268" width="300" height="52" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M570 316Q610 286 650 316T730 310T810 316V320H570Z" fill="#8a9a6a"/>
+    <circle cx="700" cy="296" r="10" fill="#d9a0a0"/>
+    <circle cx="760" cy="300" r="8" fill="#e8c98a"/>
+    <text x="884" y="294" font-size="12">设色：平涂，一层压一层</text>
+    <!-- gold -->
+    <rect x="560" y="338" width="300" height="52" fill="#d9b96a" stroke="#3d372f" stroke-width="1.2"/>
+    <g fill="#f0d89a">
+      <circle cx="600" cy="356" r="7"/><circle cx="640" cy="370" r="5"/><circle cx="690" cy="352" r="8"/>
+      <circle cx="740" cy="368" r="6"/><circle cx="790" cy="354" r="7"/><circle cx="830" cy="370" r="5"/>
+    </g>
+    <text x="884" y="364" font-size="12">金：金箔与描金，负责发光</text>
+    <!-- border -->
+    <rect x="560" y="408" width="300" height="52" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="566" y="414" width="288" height="40" fill="none" stroke="#5a6a8a" stroke-width="6"/>
+    <g stroke="#3d372f" stroke-width="1" opacity="0.7">
+      <path d="M590 428H830M590 440H810"/>
+    </g>
+    <text x="884" y="434" font-size="12">边框与文字：把画变成一页书</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="508" font-size="14" fill="#2a2622">一页不是一张画；它是几个工种叠起来的一个物体。</text>
+    <text x="60" y="532" font-size="11" fill="#6b6258">A page is not a picture; it is an object built by several trades, layer by layer.</text>
+    <text x="1140" y="508" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

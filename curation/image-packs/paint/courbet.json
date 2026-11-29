@@ -1,0 +1,18 @@
+{
+  "article": "paint/history/artists/courbet",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "courbet-painters-studio-1855", "kind": "record", "record": "courbet-painters-studio-1855", "role": "hero"},
+    {"id": "courbet-burial-ornans-1850", "kind": "record", "record": "courbet-burial-ornans-1850"},
+    {"id": "courbet-cliff-etretat-1872", "kind": "record", "record": "courbet-cliff-etretat-1872"},
+    {"id": "courbet-attributes-music-1863", "kind": "record", "record": "courbet-attributes-music-1863"},
+    {"id": "courbet-alps-dents-midi-1877", "kind": "record", "record": "courbet-alps-dents-midi-1877"}
+  ],
+  "gaps": [
+    "缺《碎石工》（1945 年被毁）与《世界的起源》等关键作品的可用图；正文只用文字提及前者。",
+    "缺库尔贝自画像与公社时期文献图；后续可补 1–2 张。"
+  ],
+  "notes": "5 张图：全部为站内记录；新增 3 条克利夫兰记录（埃特勒塔、音乐的属性、南齿峰）。"
+}

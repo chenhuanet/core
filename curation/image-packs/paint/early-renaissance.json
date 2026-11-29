@@ -1,0 +1,21 @@
+{
+  "article": "paint/history/movements/early-renaissance",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "botticelli-birth-of-venus-1485", "kind": "record", "record": "botticelli-birth-of-venus-1485", "role": "hero"},
+    {"id": "giotto-lamentation-1305", "kind": "record", "record": "giotto-lamentation-1305"},
+    {"id": "duccio-maesta-1308", "kind": "record", "record": "duccio-maesta-1308"},
+    {"id": "masaccio-expulsion-1427", "kind": "record", "record": "masaccio-expulsion-1427"},
+    {"id": "botticelli-primavera-1480", "kind": "record", "record": "botticelli-primavera-1480"},
+    {"id": "fra-angelico-annunciation-1440", "kind": "record", "record": "fra-angelico-annunciation-1440"},
+    {"id": "uccello-san-romano-1438", "kind": "record", "record": "uccello-san-romano-1438"},
+    {"id": "mantegna-dead-christ-1480", "kind": "record", "record": "mantegna-dead-christ-1480"}
+  ],
+  "gaps": [
+    "缺马萨乔《纳税银》与皮耶罗·德拉·弗朗切斯卡作品；后续可补 2 张。",
+    "缺布鲁内莱斯基透视实验的示意图；如需要可另做。"
+  ],
+  "notes": "8 张图：全部为站内记录；新增 3 条记录（安杰利科、乌切洛、曼特尼亚）。"
+}

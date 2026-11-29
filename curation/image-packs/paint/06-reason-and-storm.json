@@ -1,0 +1,26 @@
+{
+  "article": "paint/history/chapters/06-reason-and-storm",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "david-oath-of-horatii-1784", "kind": "record", "record": "david-oath-of-horatii-1784", "role": "hero"},
+    {"id": "meynier-apollo-urania-1798", "kind": "record", "record": "meynier-apollo-urania-1798"},
+    {"id": "david-death-of-marat-1793", "kind": "record", "record": "david-death-of-marat-1793"},
+    {"id": "marat-icon", "kind": "diagram", "src": "/assets/diagrams/marat-icon.svg"},
+    {"id": "david-cupid-psyche-1817", "kind": "record", "record": "david-cupid-psyche-1817"},
+    {"id": "goya-third-of-may-1814", "kind": "record", "record": "goya-third-of-may-1814"},
+    {"id": "goya-saturn-1820", "kind": "record", "record": "goya-saturn-1820"},
+    {"id": "friedrich-wanderer-1818", "kind": "record", "record": "friedrich-wanderer-1818"},
+    {"id": "sublime-scale", "kind": "diagram", "src": "/assets/diagrams/sublime-scale.svg"},
+    {"id": "turner-fighting-temeraire-1839", "kind": "record", "record": "turner-fighting-temeraire-1839"},
+    {"id": "turner-burning-houses-1835", "kind": "record", "record": "turner-burning-houses-1835"},
+    {"id": "aivazovsky-ninth-wave-1850", "kind": "record", "record": "aivazovsky-ninth-wave-1850"},
+    {"id": "delacroix-liberty-1830", "kind": "record", "record": "delacroix-liberty-1830"},
+    {"id": "ingres-grande-odalisque-1814", "kind": "record", "record": "ingres-grande-odalisque-1814"},
+    {"id": "ingres-antiochus-stratonice-1838", "kind": "record", "record": "ingres-antiochus-stratonice-1838"},
+    {"id": "constable-hay-wain-1821", "kind": "record", "record": "constable-hay-wain-1821"}
+  ],
+  "gaps": [],
+  "notes": "16 张图：14 张站内记录 + 2 张本站示意图；全部有中英题注与许可信息，无外部采集。"
+}

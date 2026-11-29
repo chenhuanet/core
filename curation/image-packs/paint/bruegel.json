@@ -1,0 +1,18 @@
+{
+  "article": "paint/history/artists/bruegel",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "bruegel-tower-of-babel-1563", "kind": "record", "record": "bruegel-tower-of-babel-1563", "role": "hero"},
+    {"id": "bruegel-hunters-in-snow-1565", "kind": "record", "record": "bruegel-hunters-in-snow-1565"},
+    {"id": "bruegel-rebel-angels-1562", "kind": "record", "record": "bruegel-rebel-angels-1562"},
+    {"id": "bruegel-peasant-wedding-1567", "kind": "record", "record": "bruegel-peasant-wedding-1567"},
+    {"id": "bruegel-blind-leading-blind-1568", "kind": "record", "record": "bruegel-blind-leading-blind-1568"}
+  ],
+  "gaps": [
+    "缺《孩子们的游戏》《尼德兰谚语》等早期群像作品；后续可补 1–2 张。",
+    "缺版画与素描记录，无法展示他作为印刷设计师的一面。"
+  ],
+  "notes": "5 张图：全部为站内记录；新增 3 条记录（农民婚礼、盲人的寓言、叛逆天使）。"
+}

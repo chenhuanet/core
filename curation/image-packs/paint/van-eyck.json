@@ -1,0 +1,18 @@
+{
+  "article": "paint/history/artists/van-eyck",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "van-eyck-ghent-altarpiece-1432", "kind": "record", "record": "van-eyck-ghent-altarpiece-1432", "role": "hero"},
+    {"id": "van-eyck-arnolfini-1434", "kind": "record", "record": "van-eyck-arnolfini-1434"},
+    {"id": "van-eyck-rolin-madonna-1435", "kind": "record", "record": "van-eyck-rolin-madonna-1435"},
+    {"id": "van-eyck-portrait-man-1433", "kind": "record", "record": "van-eyck-portrait-man-1433"},
+    {"id": "van-eyck-madonna-church-1437", "kind": "record", "record": "van-eyck-madonna-church-1437"}
+  ],
+  "gaps": [
+    "缺《根特祭坛画》关闭状态与局部细节图；后续可用 IIIF 裁切补 2 张。",
+    "缺凡·艾克手抄本插图与早期作品记录；正文只用文字交代。"
+  ],
+  "notes": "5 张图：全部为站内记录；新增 4 条记录（根特祭坛画、罗兰圣母、红头巾男子、教堂中的圣母）。"
+}

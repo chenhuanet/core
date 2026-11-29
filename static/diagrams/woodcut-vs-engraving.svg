@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：木刻凸版与铜版凹版的截面比较">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">木刻与铜版：一个留下凸面，一个刻出凹槽</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Woodcut prints from what is left standing; engraving prints from what is cut into the plate.</text>
+  </g>
+
+  <!-- divider -->
+  <line x1="600" y1="110" x2="600" y2="500" stroke="#c9bfae" stroke-width="1.2" stroke-dasharray="6 6"/>
+
+  <!-- LEFT: woodcut -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="120" font-size="19" fill="#2a2622">木刻 / woodcut · 凸版</text>
+
+    <!-- paper -->
+    <rect x="110" y="158" width="420" height="16" fill="#fffdf8" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="60" y="171" font-size="13" fill="#6b6258">纸</text>
+    <!-- press arrows -->
+    <g stroke="#b23a2e" stroke-width="1.8" fill="none">
+      <path d="M180 136V154"/><path d="M300 136V154"/><path d="M420 136V154"/>
+    </g>
+    <g fill="#b23a2e">
+      <path d="M180 158L175 148H185Z"/><path d="M300 158L295 148H305Z"/><path d="M420 158L415 148H425Z"/>
+    </g>
+    <text x="452" y="150" font-size="12" fill="#b23a2e">压印</text>
+
+    <!-- wood block with raised ridges -->
+    <rect x="110" y="214" width="420" height="52" fill="#d9c2a0" stroke="#3d372f" stroke-width="1.6"/>
+    <g fill="#c2a479" stroke="#3d372f" stroke-width="1.2">
+      <rect x="130" y="174" width="44" height="40"/>
+      <rect x="210" y="174" width="44" height="40"/>
+      <rect x="290" y="174" width="44" height="40"/>
+      <rect x="370" y="174" width="44" height="40"/>
+      <rect x="450" y="174" width="44" height="40"/>
+    </g>
+    <!-- ink on ridges -->
+    <g fill="#1f1c19">
+      <rect x="130" y="174" width="44" height="7"/>
+      <rect x="210" y="174" width="44" height="7"/>
+      <rect x="290" y="174" width="44" height="7"/>
+      <rect x="370" y="174" width="44" height="7"/>
+      <rect x="450" y="174" width="44" height="7"/>
+    </g>
+
+    <!-- labels -->
+    <g font-size="13">
+      <text x="110" y="292" fill="#6b6258">木板</text>
+      <text x="132" y="332" fill="#b23a2e">凸面吃墨 → 印出黑线</text>
+      <path d="M200 320C214 300 214 270 200 218" stroke="#b23a2e" stroke-width="1.1" fill="none"/>
+      <text x="306" y="332" fill="#6b6258">凹处刻掉 → 留白</text>
+      <path d="M342 320C348 292 350 250 352 214" stroke="#6b6258" stroke-width="1.1" fill="none"/>
+    </g>
+
+    <!-- sample: thick black lines, white gaps -->
+    <g>
+      <rect x="110" y="360" width="200" height="120" fill="#fffdf8" stroke="#3d372f" stroke-width="1.4"/>
+      <g fill="#1f1c19">
+        <rect x="126" y="378" width="16" height="84"/>
+        <rect x="158" y="378" width="16" height="84"/>
+        <rect x="190" y="378" width="16" height="84"/>
+        <rect x="222" y="378" width="16" height="84"/>
+        <rect x="254" y="378" width="16" height="84"/>
+        <rect x="286" y="378" width="12" height="84"/>
+      </g>
+      <path d="M140 462H292" stroke="#fffdf8" stroke-width="3"/>
+      <text x="326" y="392" font-size="13" fill="#2a2622">线较粗，边缘硬</text>
+      <text x="326" y="414" font-size="13" fill="#6b6258">白线靠刻掉，黑线靠留下</text>
+      <text x="326" y="440" font-size="12" fill="#6b6258">木纹会限制细线，断线难补</text>
+    </g>
+    <text x="110" y="510" font-size="13" fill="#2a2622">刻刀走过的地方成为空白，留下的凸面成为图像。</text>
+  </g>
+
+  <!-- RIGHT: engraving -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="640" y="120" font-size="19" fill="#2a2622">铜版 / engraving · 凹版</text>
+
+    <!-- paper -->
+    <rect x="680" y="158" width="420" height="16" fill="#fffdf8" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="630" y="171" font-size="13" fill="#6b6258">纸</text>
+    <g stroke="#b23a2e" stroke-width="1.8" fill="none">
+      <path d="M750 136V154"/><path d="M870 136V154"/><path d="M990 136V154"/>
+    </g>
+    <g fill="#b23a2e">
+      <path d="M750 158L745 148H755Z"/><path d="M870 158L865 148H875Z"/><path d="M990 158L985 148H995Z"/>
+    </g>
+    <text x="1022" y="150" font-size="12" fill="#b23a2e">压印</text>
+
+    <!-- copper plate with grooves -->
+    <rect x="680" y="204" width="420" height="42" fill="#c9a98a" stroke="#3d372f" stroke-width="1.6"/>
+    <g fill="#1f1c19">
+      <path d="M720 204l10 22 10-22Z"/>
+      <path d="M790 204l10 18 10-18Z"/>
+      <path d="M860 204l10 26 10-26Z"/>
+      <path d="M930 204l10 18 10-18Z"/>
+      <path d="M1000 204l10 24 10-24Z"/>
+    </g>
+    <!-- wiped surface highlight -->
+    <line x1="680" y1="204" x2="1100" y2="204" stroke="#f0dfc6" stroke-width="2"/>
+
+    <g font-size="13">
+      <text x="640" y="230" fill="#6b6258" text-anchor="end">铜板</text>
+      <text x="700" y="292" fill="#b23a2e">墨留在凹槽里</text>
+      <path d="M790 278C800 260 806 246 812 228" stroke="#b23a2e" stroke-width="1.1" fill="none"/>
+      <text x="930" y="292" fill="#6b6258">版面擦净，不沾墨</text>
+      <path d="M960 278C950 262 944 244 940 220" stroke="#6b6258" stroke-width="1.1" fill="none"/>
+    </g>
+
+    <!-- sample: fine hatching -->
+    <g>
+      <rect x="680" y="360" width="200" height="120" fill="#fffdf8" stroke="#3d372f" stroke-width="1.4"/>
+      <g stroke="#1f1c19" stroke-width="1.4">
+        <path d="M696 372L812 464"/><path d="M708 372L824 464"/><path d="M720 372L836 464"/>
+        <path d="M732 372L848 464"/><path d="M744 372L860 464"/><path d="M756 372L872 464"/>
+      </g>
+      <g stroke="#1f1c19" stroke-width="1.4">
+        <path d="M812 372L696 464"/><path d="M824 372L708 464"/><path d="M836 372L720 464"/>
+        <path d="M848 372L732 464"/><path d="M860 372L744 464"/><path d="M872 372L756 464"/>
+      </g>
+      <text x="896" y="392" font-size="13" fill="#2a2622">线更细，可以交叉</text>
+      <text x="896" y="414" font-size="13" fill="#6b6258">阴影靠排线的密度</text>
+      <text x="896" y="440" font-size="12" fill="#6b6258">铜面能承受极细的槽</text>
+    </g>
+    <text x="680" y="510" font-size="13" fill="#2a2622">刻针在铜面上犁出细槽，墨藏进去，纸被压进槽里取墨。</text>
+  </g>
+
+  <text x="60" y="544" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

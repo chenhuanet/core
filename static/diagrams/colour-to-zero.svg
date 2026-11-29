@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="示意图：从颜色到零，再到网格">
+  <rect width="1200" height="500" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">从颜色到零，再到网格</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">From colour to zero to grid.</text>
+  </g>
+
+  <!-- Delaunay -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="118" font-size="16">德劳内 / Delaunay</text>
+    <rect x="60" y="132" width="240" height="160" fill="#dfe4e8" stroke="#3d372f" stroke-width="1.6"/>
+    <circle cx="180" cy="212" r="58" fill="#b23a2e"/>
+    <circle cx="180" cy="212" r="44" fill="#4f7186"/>
+    <circle cx="180" cy="212" r="30" fill="#e8c46a"/>
+    <circle cx="180" cy="212" r="16" fill="#4f7a5a"/>
+    <path d="M180 270L150 160H210Z" fill="none" stroke="#2a2622" stroke-width="2"/>
+    <text x="60" y="322" font-size="16">颜色</text>
+    <text x="60" y="344" font-size="12" fill="#6b6258">colour</text>
+    <text x="60" y="374" font-size="12">奥尔甫斯 / Orphism</text>
+  </g>
+
+  <!-- Kandinsky -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="340" y="118" font-size="16">康定斯基 / Kandinsky</text>
+    <rect x="340" y="132" width="240" height="160" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M370 270C400 200 430 170 470 180C510 190 520 240 550 250" fill="none" stroke="#2a2622" stroke-width="3"/>
+    <path d="M380 180C430 210 460 260 520 270" fill="none" stroke="#2a2622" stroke-width="2"/>
+    <circle cx="410" cy="220" r="26" fill="#b23a2e" opacity="0.8"/>
+    <circle cx="500" cy="200" r="20" fill="#4f7186" opacity="0.8"/>
+    <path d="M440 160L470 220L430 250Z" fill="#e8c46a" opacity="0.85"/>
+    <path d="M520 180L560 220L530 260Z" fill="#4f7a5a" opacity="0.8"/>
+    <text x="340" y="322" font-size="16">声音</text>
+    <text x="340" y="344" font-size="12" fill="#6b6258">sound</text>
+    <text x="340" y="374" font-size="12">抽象 / abstraction</text>
+  </g>
+
+  <!-- Malevich -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="620" y="118" font-size="16">马列维奇 / Malevich</text>
+    <rect x="620" y="132" width="240" height="160" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="700" y="152" width="120" height="120" fill="#1f2a28" stroke="#3d372f" stroke-width="1"/>
+    <text x="620" y="322" font-size="16">零</text>
+    <text x="620" y="344" font-size="12" fill="#6b6258">zero</text>
+    <text x="620" y="374" font-size="12">至上主义 / Suprematism</text>
+  </g>
+
+  <!-- Mondrian -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="900" y="118" font-size="16">蒙德里安 / Mondrian</text>
+    <rect x="900" y="132" width="240" height="160" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="920" y="150" width="200" height="122" fill="#f6f2ea" stroke="#2a2622" stroke-width="7"/>
+    <path d="M1000 150V272M1080 150V272" stroke="#2a2622" stroke-width="7"/>
+    <path d="M920 210H1120" stroke="#2a2622" stroke-width="7"/>
+    <rect x="1080" y="150" width="40" height="60" fill="#b23a2e"/>
+    <rect x="920" y="210" width="80" height="62" fill="#4f7186"/>
+    <rect x="1000" y="240" width="80" height="32" fill="#e8c46a"/>
+    <text x="900" y="322" font-size="16">网格</text>
+    <text x="900" y="344" font-size="12" fill="#6b6258">grid</text>
+    <text x="900" y="374" font-size="12">风格派 / De Stijl</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="438" font-size="14" fill="#2a2622">四条路都离开了“画所见”，但方向不同：颜色、声音、零、秩序。</text>
+    <text x="60" y="460" font-size="11" fill="#6b6258">All four left 'painting what is seen', but in different directions: colour, sound, zero, order.</text>
+    <text x="1140" y="438" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

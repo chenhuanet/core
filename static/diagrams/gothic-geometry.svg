@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：《美国哥特式》里重复出现的竖向形状">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">《美国哥特式》的重复：叉齿、窗棂、围裙线</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">One shape, three sizes: the fork, the window, the seams on the overalls.</text>
+  </g>
+
+  <!-- card 1: pitchfork -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="120" width="150" height="190" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <path d="M135 290V230" stroke="#3d372f" stroke-width="5"/>
+    <path d="M117 230H153" stroke="#3d372f" stroke-width="5"/>
+    <path d="M122 230V180M135 230V176M148 230V180" stroke="#3d372f" stroke-width="4"/>
+    <path d="M122 180L118 172L126 172Z" fill="#3d372f"/>
+    <path d="M135 176L131 167L139 167Z" fill="#3d372f"/>
+    <path d="M148 180L144 172L152 172Z" fill="#3d372f"/>
+    <text x="135" y="340" text-anchor="middle" font-size="14">干草叉</text>
+    <text x="135" y="362" text-anchor="middle" font-size="12" fill="#6b6258">三根齿，等距</text>
+  </g>
+
+  <!-- card 2: window -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="230" y="120" width="150" height="190" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <path d="M270 285V228Q270 208 288 193L305 180L322 193Q340 208 340 228V285Z" fill="#e8dfd0" stroke="#3d372f" stroke-width="2"/>
+    <path d="M292 216V285M318 216V285" stroke="#3d372f" stroke-width="2"/>
+    <path d="M270 236H340" stroke="#3d372f" stroke-width="2"/>
+    <path d="M288 193L305 207L322 193" fill="none" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="305" y="340" text-anchor="middle" font-size="14">尖拱窗</text>
+    <text x="305" y="362" text-anchor="middle" font-size="12" fill="#6b6258">两道竖棂，一根横档</text>
+  </g>
+
+  <!-- card 3: overalls -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="400" y="120" width="150" height="190" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <path d="M452 206L446 180M498 206L504 180" stroke="#3d372f" stroke-width="3"/>
+    <rect x="445" y="206" width="60" height="74" fill="#e8dfd0" stroke="#3d372f" stroke-width="2"/>
+    <path d="M460 212V274M475 212V274M490 212V274" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M452 246H498" stroke="#3d372f" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="475" y="340" text-anchor="middle" font-size="14">围裙前襟</text>
+    <text x="475" y="362" text-anchor="middle" font-size="12" fill="#6b6258">三道竖缝，两个扣</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+    <path d="M212 215H226" />
+    <path d="M228 215L221 211V219Z"/>
+    <path d="M382 215H396" />
+    <path d="M398 215L391 211V219Z"/>
+  </g>
+
+  <!-- composite frame -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="650" y="112" width="490" height="290" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M792 380V215H978V380" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M778 215L885 155L992 215" fill="#ded2be" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M862 312V262L875 234L887 220L899 234L912 262V312Z" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M887 222V312M862 262H912" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M856 312H918V318H856Z" fill="#3d372f"/>
+    <!-- woman -->
+    <circle cx="825" cy="285" r="13" fill="#e8c9a8" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M812 285C812 270 838 270 838 285" fill="none" stroke="#3d372f" stroke-width="3"/>
+    <path d="M810 302H840L848 380H802Z" fill="#5a5148" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M817 308H833L837 380H813Z" fill="#efe9dc"/>
+    <path d="M810 302L825 312L840 302" fill="none" stroke="#f6f2ea" stroke-width="2"/>
+    <!-- man -->
+    <circle cx="952" cy="278" r="13" fill="#e8c9a8" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M939 278C939 264 965 264 965 278" fill="none" stroke="#3d372f" stroke-width="3"/>
+    <path d="M938 296H966L972 380H932Z" fill="#4a4238" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="941" y="308" width="22" height="36" fill="#6b6152" stroke="#3d372f" stroke-width="1"/>
+    <path d="M944 308L940 296M960 308L964 296" stroke="#e8dfd0" stroke-width="2"/>
+    <!-- pitchfork -->
+    <path d="M946 380V320" stroke="#3d372f" stroke-width="4"/>
+    <path d="M929 320H963" stroke="#3d372f" stroke-width="4"/>
+    <path d="M937 320V285M946 320V281M955 320V285" stroke="#3d372f" stroke-width="3"/>
+    <path d="M937 285L934 278L940 278Z" fill="#3d372f"/>
+    <path d="M946 281L943 273L949 273Z" fill="#3d372f"/>
+    <path d="M955 285L952 278L958 278Z" fill="#3d372f"/>
+    <!-- numbers -->
+    <path d="M991 300H958" stroke="#b23a2e" stroke-width="1.2"/>
+    <circle cx="1000" cy="300" r="9" fill="#b23a2e"/>
+    <text x="1000" y="304" text-anchor="middle" font-size="11" fill="#fffdf8">1</text>
+    <path d="M923 235L913 240" stroke="#b23a2e" stroke-width="1.2"/>
+    <circle cx="932" cy="235" r="9" fill="#b23a2e"/>
+    <text x="932" y="239" text-anchor="middle" font-size="11" fill="#fffdf8">2</text>
+    <path d="M991 340H973" stroke="#b23a2e" stroke-width="1.2"/>
+    <circle cx="1000" cy="340" r="9" fill="#b23a2e"/>
+    <text x="1000" y="344" text-anchor="middle" font-size="11" fill="#fffdf8">3</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="650" y="428" font-size="12.5" fill="#2a2622">1 干草叉的三根齿　2 尖拱窗的两道竖棂　3 围裙上的三道竖线</text>
+    <text x="650" y="450" font-size="12.5" fill="#6b6258">三个不同的尺度，同一个竖向节奏；两个人的身体也全是垂直的。</text>
+    <text x="60" y="500" font-size="14" fill="#2a2622">伍德把两个人画成一座建筑：脸是木板，衣服是墙，叉子是中轴。</text>
+    <text x="1140" y="532" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

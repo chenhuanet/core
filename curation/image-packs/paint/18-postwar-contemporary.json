@@ -1,0 +1,29 @@
+{
+  "article": "paint/history/chapters/18-postwar-contemporary",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "bone-weymouth-victory-day-1946", "kind": "record", "record": "bone-weymouth-victory-day-1946", "role": "hero"},
+    {"id": "beckmann-perseus-last-duty-1949", "kind": "record", "record": "beckmann-perseus-last-duty-1949"},
+    {"id": "gorky-paesaggio-1945", "kind": "record", "record": "gorky-paesaggio-1945"},
+    {"id": "heijnsbroek-winter-1984", "kind": "record", "record": "heijnsbroek-winter-1984"},
+    {"id": "heijnsbroek-sunday-1987", "kind": "record", "record": "heijnsbroek-sunday-1987"},
+    {"id": "heijnsbroek-sun-1990", "kind": "record", "record": "heijnsbroek-sun-1990"},
+    {"id": "heijnsbroek-horizontal-1993", "kind": "record", "record": "heijnsbroek-horizontal-1993"},
+    {"id": "heijnsbroek-frame-2003", "kind": "record", "record": "heijnsbroek-frame-2003"},
+    {"id": "heijnsbroek-crosslings-3-2004", "kind": "record", "record": "heijnsbroek-crosslings-3-2004"},
+    {"id": "screen-layers", "kind": "diagram", "src": "/assets/diagrams/screen-layers.svg"},
+    {"id": "postwar-map", "kind": "diagram", "src": "/assets/diagrams/postwar-map.svg"},
+    {"id": "testimony-grid", "kind": "diagram", "src": "/assets/diagrams/testimony-grid.svg"}
+  ],
+  "gaps": [
+    "抽象表现主义（波洛克、罗斯科、纽曼）",
+    "波普艺术",
+    "极简主义",
+    "观念艺术",
+    "女性主义艺术",
+    "后殖民艺术与全球双年展"
+  ],
+  "notes": "12 张图：9 张站内记录 + 3 张本站示意图。以博恩的胜利日、贝克曼的战后神话、戈尔基的具象/抽象之间与海恩斯布鲁克 1984–2004 的六件作品为入口；示意图把收藏的两条轨道、三种见证与一张小画到屏幕的过程画出来，缺口在正文与图注中明确说明。"
+}

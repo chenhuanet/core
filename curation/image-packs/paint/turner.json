@@ -1,0 +1,18 @@
+{
+  "article": "paint/history/artists/turner",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "turner-fighting-temeraire-1839", "kind": "record", "record": "turner-fighting-temeraire-1839", "role": "hero"},
+    {"id": "turner-burning-houses-1835", "kind": "record", "record": "turner-burning-houses-1835"},
+    {"id": "turner-slave-ship-1840", "kind": "record", "record": "turner-slave-ship-1840"},
+    {"id": "turner-rain-steam-speed-1844", "kind": "record", "record": "turner-rain-steam-speed-1844"},
+    {"id": "turner-snow-storm-1842", "kind": "record", "record": "turner-snow-storm-1842"}
+  ],
+  "gaps": [
+    "缺水彩与《研习之书》版画记录，技术部分只能文字交代；后续可补 2–3 张。",
+    "缺《无畏号》展出时的评论材料或对比图，暂以文字说明。"
+  ],
+  "notes": "5 张图：全部为站内记录；覆盖 1835、1839、1840、1842、1844 五个节点，新增 3 条记录。"
+}

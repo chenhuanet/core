@@ -1,0 +1,23 @@
+{
+  "article": "paint/history/chapters/13-waves-of-ukiyo-e",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "hokusai-great-wave-1831", "kind": "record", "record": "hokusai-great-wave-1831", "role": "hero"},
+    {"id": "cle-1916-1154-1740", "kind": "record", "record": "cle-1916-1154-1740"},
+    {"id": "ukiyo-e-production", "kind": "diagram", "src": "/assets/diagrams/ukiyo-e-production.svg"},
+    {"id": "utamaro-three-beauties-1793", "kind": "record", "record": "utamaro-three-beauties-1793"},
+    {"id": "cle-1921-345-1791", "kind": "record", "record": "cle-1921-345-1791"},
+    {"id": "print-layers", "kind": "diagram", "src": "/assets/diagrams/print-layers.svg"},
+    {"id": "cle-1921-336-1760", "kind": "record", "record": "cle-1921-336-1760"},
+    {"id": "cle-1916-1150-1790", "kind": "record", "record": "cle-1916-1150-1790"},
+    {"id": "cle-1921-322-1787", "kind": "record", "record": "cle-1921-322-1787"},
+    {"id": "hiroshige-shono-driving-rain-1833", "kind": "record", "record": "hiroshige-shono-driving-rain-1833"},
+    {"id": "hiroshige-sudden-shower-1857", "kind": "record", "record": "hiroshige-sudden-shower-1857"},
+    {"id": "hokusai-south-wind-clear-sky-1831", "kind": "record", "record": "hokusai-south-wind-clear-sky-1831"},
+    {"id": "wave-geometry", "kind": "diagram", "src": "/assets/diagrams/wave-geometry.svg"}
+  ],
+  "gaps": [],
+  "notes": "13 张图：10 张站内记录 + 3 张本站示意图。站内浮世绘记录集中在北斋、广重、歌麿三人，另用克利夫兰的政信、春信、荣之、春好补足剧场、锦绘、寺院与演员四条线；示意图补足生产链、分版套色与《神奈川冲浪里》的构图。"
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-label="示意图：蛋白印相的制作流程，从涂布蛋清到裱贴">
+  <rect width="1200" height="430" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="48" y="50" font-size="24">蛋白印相：一张纸要经过七道手</text>
+    <text x="48" y="78" font-size="15" fill="#6b6258">No development. The image appears in daylight, and you judge it by eye.</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <g>
+      <rect x="48" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="72" cy="144" r="13" fill="#b23a2e"/>
+      <text x="72" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">1</text>
+      <text x="118" y="182" text-anchor="middle" font-size="17" fill="#2a2622">涂布</text>
+      <text x="118" y="212" text-anchor="middle" font-size="13" fill="#6b6258">蛋清 + 盐</text>
+      <text x="118" y="236" text-anchor="middle" font-size="13" fill="#6b6258">涂满纸面</text>
+      <text x="118" y="260" text-anchor="middle" font-size="13" fill="#6b6258">晾干</text>
+    </g>
+    <g>
+      <rect x="204" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="228" cy="144" r="13" fill="#b23a2e"/>
+      <text x="228" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">2</text>
+      <text x="274" y="182" text-anchor="middle" font-size="17" fill="#2a2622">敏化</text>
+      <text x="274" y="212" text-anchor="middle" font-size="13" fill="#6b6258">浸硝酸银</text>
+      <text x="274" y="236" text-anchor="middle" font-size="13" fill="#6b6258">暗处晾干</text>
+      <text x="274" y="260" text-anchor="middle" font-size="13" fill="#6b6258">当日用完</text>
+    </g>
+    <g>
+      <rect x="360" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="384" cy="144" r="13" fill="#b23a2e"/>
+      <text x="384" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">3</text>
+      <text x="430" y="182" text-anchor="middle" font-size="17" fill="#2a2622">印相</text>
+      <text x="430" y="212" text-anchor="middle" font-size="13" fill="#6b6258">负片压紧</text>
+      <text x="430" y="236" text-anchor="middle" font-size="13" fill="#6b6258">日光曝光</text>
+      <text x="430" y="260" text-anchor="middle" font-size="13" fill="#6b6258">眼看颜色变深</text>
+    </g>
+    <g>
+      <rect x="516" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="540" cy="144" r="13" fill="#b23a2e"/>
+      <text x="540" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">4</text>
+      <text x="586" y="182" text-anchor="middle" font-size="17" fill="#2a2622">水洗</text>
+      <text x="586" y="212" text-anchor="middle" font-size="13" fill="#6b6258">洗掉多余</text>
+      <text x="586" y="236" text-anchor="middle" font-size="13" fill="#6b6258">硝酸银</text>
+      <text x="586" y="260" text-anchor="middle" font-size="13" fill="#6b6258">避免继续变深</text>
+    </g>
+    <g>
+      <rect x="672" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="696" cy="144" r="13" fill="#b23a2e"/>
+      <text x="696" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">5</text>
+      <text x="742" y="182" text-anchor="middle" font-size="17" fill="#2a2622">金调</text>
+      <text x="742" y="212" text-anchor="middle" font-size="13" fill="#6b6258">氯化金</text>
+      <text x="742" y="236" text-anchor="middle" font-size="13" fill="#6b6258">把色调拉向</text>
+      <text x="742" y="260" text-anchor="middle" font-size="13" fill="#6b6258">紫褐或暖褐</text>
+    </g>
+    <g>
+      <rect x="828" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="852" cy="144" r="13" fill="#b23a2e"/>
+      <text x="852" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">6</text>
+      <text x="898" y="182" text-anchor="middle" font-size="17" fill="#2a2622">定影</text>
+      <text x="898" y="212" text-anchor="middle" font-size="13" fill="#6b6258">硫代硫酸钠</text>
+      <text x="898" y="236" text-anchor="middle" font-size="13" fill="#6b6258">溶掉未感光</text>
+      <text x="898" y="260" text-anchor="middle" font-size="13" fill="#6b6258">的银盐</text>
+    </g>
+    <g>
+      <rect x="984" y="120" width="140" height="158" rx="10" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+      <circle cx="1008" cy="144" r="13" fill="#b23a2e"/>
+      <text x="1008" y="149" text-anchor="middle" font-size="14" fill="#fffdf8">7</text>
+      <text x="1054" y="182" text-anchor="middle" font-size="17" fill="#2a2622">水洗裱贴</text>
+      <text x="1054" y="212" text-anchor="middle" font-size="13" fill="#6b6258">充分水洗</text>
+      <text x="1054" y="236" text-anchor="middle" font-size="13" fill="#6b6258">晾干上光</text>
+      <text x="1054" y="260" text-anchor="middle" font-size="13" fill="#6b6258">裱到卡纸上</text>
+    </g>
+  </g>
+
+  <g stroke="#b23a2e" stroke-width="2" fill="none">
+    <path d="M190 199h10"/><path d="M346 199h10"/><path d="M502 199h10"/>
+    <path d="M658 199h10"/><path d="M814 199h10"/><path d="M970 199h10"/>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="13" fill="#6b6258">
+    <text x="48" y="322">曝光没有秒表：把相纸从晒框里抽出来看一眼，颜色到了就停。这一步靠经验，也靠当天的太阳。</text>
+    <text x="48" y="348">最容易被忽略的是第 4 步和第 7 步的水洗。银盐没洗干净，几十年后就会发黄、长斑。</text>
+    <text x="48" y="384" font-size="13" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

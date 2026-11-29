@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="示意图：同一个灰色在橙色与蓝灰底色上显得不同">
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">同一块灰，两个底色</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">One grey, two grounds: a colour is decided by its neighbours.</text>
+  </g>
+
+  <!-- left ground: warm orange -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="70" y="120" width="470" height="280" fill="#c9763c" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="235" y="195" width="140" height="140" fill="#8f8f88" stroke="#3d372f" stroke-width="1"/>
+    <text x="70" y="438" font-size="16" fill="#2a2622">在橙色上，这块灰偏冷</text>
+    <text x="70" y="462" font-size="13" fill="#6b6258">on orange, the grey turns cool</text>
+  </g>
+
+  <!-- right ground: cool blue-grey -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="660" y="120" width="470" height="280" fill="#4f7186" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="825" y="195" width="140" height="140" fill="#8f8f88" stroke="#3d372f" stroke-width="1"/>
+    <text x="660" y="438" font-size="16" fill="#2a2622">在蓝灰上，同一块灰偏暖</text>
+    <text x="660" y="462" font-size="13" fill="#6b6258">on blue-grey, the same grey turns warm</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="488" font-size="14" fill="#2a2622">两个方块是同一个色值 #8f8f88；改变的不是灰，是灰的邻居。</text>
+    <text x="60" y="510" font-size="12" fill="#6b6258">Both squares share one value; what changes is not the grey but its neighbours.</text>
+    <text x="1140" y="488" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+
+</svg>

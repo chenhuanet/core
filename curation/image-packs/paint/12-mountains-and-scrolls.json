@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/chapters/12-mountains-and-scrolls",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "huang-gongwang-fuchun-1350", "kind": "record", "record": "huang-gongwang-fuchun-1350", "role": "hero"},
+    {"id": "huang-gongwang-summer-mountains-1350", "kind": "record", "record": "huang-gongwang-summer-mountains-1350"},
+    {"id": "handscroll-reading", "kind": "diagram", "src": "/assets/diagrams/handscroll-reading.svg"},
+    {"id": "bamboo-rock-and-tall-tree-1300", "kind": "record", "record": "bamboo-rock-and-tall-tree-1300"},
+    {"id": "writing-books-under-the-pine-trees-1303", "kind": "record", "record": "writing-books-under-the-pine-trees-1303"},
+    {"id": "texture-strokes", "kind": "diagram", "src": "/assets/diagrams/texture-strokes.svg"},
+    {"id": "shen-zhou-loft-mount-lu-1467", "kind": "record", "record": "shen-zhou-loft-mount-lu-1467"},
+    {"id": "three-distances", "kind": "diagram", "src": "/assets/diagrams/three-distances.svg"},
+    {"id": "xu-wei-grapes-1580", "kind": "record", "record": "xu-wei-grapes-1580"},
+    {"id": "landscape-after-ni-zan-1707", "kind": "record", "record": "landscape-after-ni-zan-1707"},
+    {"id": "shitao-thirty-six-peaks-1705", "kind": "record", "record": "shitao-thirty-six-peaks-1705"},
+    {"id": "castiglione-hundred-horses-1728", "kind": "record", "record": "castiglione-hundred-horses-1728"}
+  ],
+  "gaps": [],
+  "notes": "12 张图：9 张站内记录 + 3 张本站示意图。倪瓒使用 canonical 记录 bamboo-rock-and-tall-tree-1300，避免使用题名与图像不一致的《渔庄秋霁图》记录；王蒙使用 canonical 记录 writing-books-under-the-pine-trees-1303。"
+}

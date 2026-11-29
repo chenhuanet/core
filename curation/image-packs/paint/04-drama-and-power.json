@@ -1,0 +1,28 @@
+{
+  "article": "paint/history/chapters/04-drama-and-power",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "caravaggio-calling-of-matthew-1600", "kind": "record", "record": "caravaggio-calling-of-matthew-1600", "role": "hero"},
+    {"id": "caravaggio-judith-1599", "kind": "record", "record": "caravaggio-judith-1599"},
+    {"id": "tenebrism", "kind": "diagram", "src": "/assets/diagrams/tenebrism.svg"},
+    {"id": "artemisia-judith-1620", "kind": "record", "record": "artemisia-judith-1620"},
+    {"id": "the-crucifixion-of-saint-andrew-1606", "kind": "record", "record": "the-crucifixion-of-saint-andrew-1606"},
+    {"id": "rubens-descent-from-cross-1614", "kind": "record", "record": "rubens-descent-from-cross-1614"},
+    {"id": "portrait-of-isabella-brant-1620", "kind": "record", "record": "portrait-of-isabella-brant-1620"},
+    {"id": "a-genoese-lady-with-her-child-1623", "kind": "record", "record": "a-genoese-lady-with-her-child-1623"},
+    {"id": "velazquez-las-meninas-1656", "kind": "record", "record": "velazquez-las-meninas-1656"},
+    {"id": "velazquez-jester-calabazas-1632", "kind": "record", "record": "velazquez-jester-calabazas-1632"},
+    {"id": "rembrandt-night-watch-1642", "kind": "record", "record": "rembrandt-night-watch-1642"},
+    {"id": "rembrandt-self-portrait-1669", "kind": "record", "record": "rembrandt-self-portrait-1669"},
+    {"id": "vermeer-girl-pearl-earring-1665", "kind": "record", "record": "vermeer-girl-pearl-earring-1665"},
+    {"id": "camera-obscura", "kind": "diagram", "src": "/assets/diagrams/camera-obscura.svg"},
+    {"id": "vermeer-view-of-delft-1660", "kind": "record", "record": "vermeer-view-of-delft-1660"},
+    {"id": "el-greco-view-of-toledo-1600", "kind": "record", "record": "el-greco-view-of-toledo-1600"},
+    {"id": "poussin-holy-family-steps-1648", "kind": "record", "record": "poussin-holy-family-steps-1648"},
+    {"id": "cle-1951-454-1645", "kind": "record", "record": "cle-1951-454-1645"}
+  ],
+  "gaps": [],
+  "notes": "18 张图：15 张站内记录 + 1 张主图 + 2 张本站示意图；全部有中英题注与许可信息，无外部采集。"
+}

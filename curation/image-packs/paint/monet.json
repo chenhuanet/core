@@ -1,0 +1,19 @@
+{
+  "article": "paint/history/artists/monet",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "monet-impression-sunrise-1872", "kind": "record", "record": "monet-impression-sunrise-1872", "role": "hero"},
+    {"id": "monet-red-kerchief-1870", "kind": "record", "record": "monet-red-kerchief-1870"},
+    {"id": "monet-gare-saint-lazare-1877", "kind": "record", "record": "monet-gare-saint-lazare-1877"},
+    {"id": "monet-rouen-cathedral-1894", "kind": "record", "record": "monet-rouen-cathedral-1894"},
+    {"id": "series-time", "kind": "diagram", "src": "/assets/diagrams/series-time.svg"},
+    {"id": "monet-water-lilies-1906", "kind": "record", "record": "monet-water-lilies-1906"}
+  ],
+  "gaps": [
+    "缺少莫奈早期沙龙作品与 1880 年代人物画的站内记录图；后续可补《绿衣女人》《撑阳伞的女人》。",
+    "缺少吉维尼花园与橘园展厅的现场照片；如采集需确认许可。"
+  ],
+  "notes": "6 张图：5 张站内记录 + 1 张本站示意图；覆盖 1870、1872、1877、1894、1906 五个年份。"
+}

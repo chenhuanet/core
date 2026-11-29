@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="示意图：一个视点与多个视点的脸">
+  <rect width="1200" height="540" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">一张脸，几个视点</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">One face, several viewpoints.</text>
+  </g>
+
+  <!-- traditional profile -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="118" font-size="17">传统肖像 / traditional</text>
+    <rect x="60" y="132" width="420" height="300" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M230 160C270 160 300 190 300 230C300 250 292 266 284 280L300 296L282 306L286 340C286 380 260 402 226 402C190 402 168 380 168 350L168 300L140 286L168 274L168 220C168 186 192 160 230 160Z" fill="#d9b99a" stroke="#3d372f" stroke-width="2"/>
+    <path d="M178 230C190 224 206 224 218 230" fill="none" stroke="#3d372f" stroke-width="2"/>
+    <path d="M192 250C198 244 208 244 214 250" fill="none" stroke="#3d372f" stroke-width="2"/>
+    <path d="M170 296C180 300 190 300 198 296" fill="none" stroke="#3d372f" stroke-width="2"/>
+    <path d="M226 160C250 150 280 160 292 184" fill="none" stroke="#2a2622" stroke-width="10"/>
+    <text x="60" y="456" font-size="13" fill="#6b6258">一个视点，一条连续的轮廓</text>
+    <text x="60" y="476" font-size="11" fill="#6b6258">one viewpoint, one continuous contour</text>
+  </g>
+
+  <!-- cubist face -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="660" y="118" font-size="17">立体主义的肖像 / cubist</text>
+    <rect x="660" y="132" width="480" height="300" fill="#dfe4e8" stroke="#3d372f" stroke-width="1.6"/>
+    <!-- facets -->
+    <path d="M700 200L820 160L860 250L760 300Z" fill="#cfd6da" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M760 300L860 250L920 340L800 400Z" fill="#d9cbb4" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M820 160L980 190L960 300L860 250Z" fill="#b9c6cf" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M920 340H1040V420H880Z" fill="#cfd6da" stroke="#3d372f" stroke-width="1.2"/>
+    <!-- profile nose -->
+    <path d="M760 300L720 250L700 300L740 310Z" fill="#d9b99a" stroke="#3d372f" stroke-width="2"/>
+    <text x="690" y="240" font-size="12" fill="#b23a2e">侧面 / profile</text>
+    <!-- frontal eye -->
+    <ellipse cx="900" cy="230" rx="26" ry="12" fill="#f6f2ea" stroke="#3d372f" stroke-width="2"/>
+    <circle cx="900" cy="230" r="6" fill="#2a2622"/>
+    <text x="930" y="220" font-size="12" fill="#b23a2e">正面 / frontal</text>
+    <!-- side eye -->
+    <path d="M780 250C790 242 804 242 814 250" fill="none" stroke="#3d372f" stroke-width="2"/>
+    <text x="700" y="330" font-size="12" fill="#b23a2e">另一个侧面</text>
+    <!-- mouth and chin -->
+    <path d="M800 350C820 342 846 342 864 350" fill="none" stroke="#3d372f" stroke-width="3"/>
+    <path d="M800 350L820 380L850 386L864 350" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="880" y="390" font-size="12" fill="#b23a2e">俯视 / from above</text>
+    <!-- axes -->
+    <path d="M940 160V140M940 140L934 150M940 140L946 150" stroke="#8a6b2f" stroke-width="1.2"/>
+    <path d="M1060 420H1080M1080 420L1070 414M1080 420L1070 426" stroke="#8a6b2f" stroke-width="1.2"/>
+    <text x="660" y="456" font-size="13" fill="#6b6258">几个视点，放进同一张画</text>
+    <text x="660" y="476" font-size="11" fill="#6b6258">several viewpoints inside one picture</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="512" font-size="14" fill="#2a2622">立体主义不是把东西画歪，而是把几个视点放进同一张画。</text>
+    <text x="60" y="534" font-size="11" fill="#6b6258">Cubism does not distort things; it puts several viewpoints into one picture.</text>
+    <text x="1140" y="512" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

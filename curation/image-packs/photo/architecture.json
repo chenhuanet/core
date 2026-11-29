@@ -1,0 +1,22 @@
+{
+  "article": "photo/history/chapters/architecture",
+  "site": "photo",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "cle-fd3e8dd1", "kind": "record", "record": "cle-fd3e8dd1", "role": "hero"},
+    {"id": "cle-6dfde0ae", "kind": "record", "record": "cle-6dfde0ae"},
+    {"id": "cle-7cde50d0", "kind": "record", "record": "cle-7cde50d0"},
+    {"id": "cle-81ae2334", "kind": "record", "record": "cle-81ae2334"},
+    {"id": "cle-09ea3bc0", "kind": "record", "record": "cle-09ea3bc0"},
+    {"id": "cle-28468245", "kind": "record", "record": "cle-28468245"},
+    {"id": "cle-117289d5", "kind": "record", "record": "cle-117289d5"},
+    {"id": "cle-35c7b966", "kind": "record", "record": "cle-35c7b966"},
+    {"id": "auto-f5c4b578", "kind": "record", "record": "auto-f5c4b578"},
+    {"id": "auto-12c0c20c", "kind": "record", "record": "auto-12c0c20c"},
+    {"id": "auto-c2096111", "kind": "record", "record": "auto-c2096111"},
+    {"id": "architecture-viewpoint", "kind": "diagram", "src": "/assets/diagrams/architecture-viewpoint.svg"}
+  ],
+  "gaps": [],
+  "notes": "第二篇试点：10 张站内建筑摄影 + 1 张视点示意图；全部为 CC0/PD，含 1846–1890 五个年代。"
+}

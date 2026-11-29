@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：画谱把花、叶、石、虫拆成单元再组合">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">画谱：把画拆成可以学的单元</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">The Mustard Garden Manual breaks a picture into lessons.</text>
+  </g>
+
+  <!-- manual page -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="110" width="360" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="80" y="140" font-size="16">一页：花、石、虫</text>
+    <text x="80" y="162" font-size="12" fill="#6b6258">a printed page, colours added block by block</text>
+    <rect x="80" y="180" width="320" height="210" fill="#f6f2ea" stroke="#c9bfae" stroke-width="1"/>
+    <!-- chrysanthemum -->
+    <g stroke="#8a6a4a" stroke-width="1.4" fill="none">
+      <circle cx="160" cy="250" r="16" fill="#e8c98a"/>
+      <g>
+        <path d="M160 234V214M160 266V286M144 250H124M176 250H196M149 239L135 225M171 261L185 275M171 239L185 225M149 261L135 275"/>
+        <path d="M160 220Q168 228 160 236Q152 228 160 220M186 250Q178 258 170 250Q178 242 186 250M160 280Q152 272 160 264Q168 272 160 280M134 250Q142 242 150 250Q142 258 134 250"/>
+      </g>
+      <path d="M160 286C150 300 140 310 132 318M160 286C168 300 178 308 188 314"/>
+      <path d="M132 318C120 312 112 316 108 324C118 330 128 326 132 318Z" fill="#8a9a6a"/>
+      <path d="M188 314C198 306 208 308 214 316C206 324 194 322 188 314Z" fill="#8a9a6a"/>
+    </g>
+    <!-- rock -->
+    <path d="M310 370V270L326 250L344 260L352 286L346 370Z" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M318 290L340 284M314 310L344 306M316 334L342 330M320 356L340 352" stroke="#8a6a4a" stroke-width="1" fill="none"/>
+    <!-- grasshopper -->
+    <g stroke="#3d372f" stroke-width="1.2" fill="none">
+      <path d="M236 344L254 336M236 344L230 354M242 340L238 352M248 338L246 350"/>
+      <path d="M230 344L222 340M254 336L262 330"/>
+    </g>
+    <!-- inscription -->
+    <g stroke="#3d372f" stroke-width="1" opacity="0.75">
+      <path d="M100 196V270M112 196V276M124 196V262"/>
+    </g>
+    <rect x="96" y="284" width="12" height="12" fill="#b23a2e"/>
+    <text x="240" y="410" text-anchor="middle" font-size="12" fill="#6b6258">一页课本：花、石、虫各有画法</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+    <path d="M424 260H446"/><path d="M448 260L440 256V264Z"/>
+    <path d="M714 260H796"/><path d="M798 260L790 256V264Z"/>
+  </g>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#b23a2e" font-size="12">
+    <text x="432" y="250">拆开</text>
+    <text x="724" y="250">组合</text>
+  </g>
+
+  <!-- units -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <g fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2">
+      <rect x="455" y="136" width="120" height="112"/>
+      <rect x="595" y="136" width="120" height="112"/>
+      <rect x="455" y="270" width="120" height="112"/>
+      <rect x="595" y="270" width="120" height="112"/>
+    </g>
+    <!-- flower unit -->
+    <g stroke="#8a6a4a" stroke-width="1.3" fill="none">
+      <circle cx="515" cy="186" r="14" fill="#e8c98a"/>
+      <path d="M515 172V156M515 200V216M501 186H485M529 186H545M505 176L493 164M525 196L537 208M525 176L537 164M505 196L493 208"/>
+      <path d="M515 162Q522 169 515 176Q508 169 515 162M538 186Q531 193 524 186Q531 179 538 186"/>
+    </g>
+    <!-- leaf unit -->
+    <g stroke="#3d372f" stroke-width="1.3" fill="#8a9a6a">
+      <path d="M620 186C636 168 672 172 676 186C660 200 636 202 620 186Z"/>
+      <path d="M628 186C644 184 660 184 672 186" fill="none" stroke="#3d372f"/>
+    </g>
+    <!-- rock unit -->
+    <path d="M500 360V300L514 286L532 296L538 320L534 360Z" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.3"/>
+    <path d="M506 314L528 308M504 332L532 328M508 348L530 344" stroke="#8a6a4a" stroke-width="0.9" fill="none"/>
+    <!-- insect unit -->
+    <g stroke="#3d372f" stroke-width="1.2" fill="none">
+      <path d="M644 344L662 336M644 344L638 354M650 340L646 352M656 338L654 350"/>
+      <path d="M638 344L630 340M662 336L670 330"/>
+    </g>
+    <g font-size="12" fill="#2a2622" text-anchor="middle">
+      <text x="515" y="232">花</text><text x="655" y="232">叶</text>
+      <text x="515" y="372">石</text><text x="655" y="372">虫</text>
+    </g>
+  </g>
+
+  <!-- composed leaf -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="800" y="130" width="300" height="260" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.2"/>
+    <!-- flower -->
+    <g stroke="#8a6a4a" stroke-width="1.4" fill="none">
+      <circle cx="870" cy="230" r="18" fill="#e8c98a"/>
+      <path d="M870 212V192M870 248V268M852 230H832M888 230H908M857 217L843 203M883 243L897 257M883 217L897 203M857 243L843 257"/>
+      <path d="M870 268C862 284 856 296 850 306M870 268C878 282 886 292 894 300"/>
+      <path d="M850 306C838 300 830 304 826 312C836 318 846 314 850 306Z" fill="#8a9a6a"/>
+      <path d="M894 300C904 292 914 294 920 302C912 310 900 308 894 300Z" fill="#8a9a6a"/>
+    </g>
+    <!-- rock -->
+    <path d="M1030 360V276L1046 258L1064 268L1070 292L1064 360Z" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.3"/>
+    <path d="M1038 294L1060 288M1036 316L1064 310M1038 338L1060 334" stroke="#8a6a4a" stroke-width="1" fill="none"/>
+    <!-- insect -->
+    <g stroke="#3d372f" stroke-width="1.2" fill="none">
+      <path d="M940 340L958 332M940 340L934 350M946 336L942 348M952 334L950 346"/>
+      <path d="M934 340L926 336M958 332L966 326"/>
+    </g>
+    <!-- inscription -->
+    <g stroke="#3d372f" stroke-width="1" opacity="0.75">
+      <path d="M1050 160V220M1062 160V214M1074 160V206"/>
+    </g>
+    <rect x="1084" y="222" width="12" height="12" fill="#b23a2e"/>
+    <text x="950" y="414" text-anchor="middle" font-size="12" fill="#6b6258">组合：同样的单元，换一个位置就是新画</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="462" font-size="14" fill="#2a2622">画谱让“怎么画”可以复制；程式不是束缚，是入门的语法。</text>
+    <text x="60" y="486" font-size="11" fill="#6b6258">The manual makes method reproducible; formula is not a cage but the grammar of entry.</text>
+    <text x="1140" y="462" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

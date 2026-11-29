@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：库尔贝画室的社会地图，左边是普通人，右边是朋友与赞助人，画家在中间">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">画室是一张社会地图</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Courbet puts himself in the middle, but the middle is not neutral: it is a choice.</text>
+  </g>
+
+  <!-- room -->
+  <rect x="60" y="120" width="1080" height="330" fill="#efe9dc" stroke="#3d372f" stroke-width="1.6"/>
+
+  <!-- left group -->
+  <g fill="#3d372f">
+    <circle cx="150" cy="300" r="11"/><path d="M139 312H161L166 370H134Z"/>
+    <circle cx="215" cy="314" r="10"/><path d="M205 325H225L230 378H200Z"/>
+    <circle cx="280" cy="300" r="12"/><path d="M268 313H292L297 380H263Z"/>
+    <circle cx="345" cy="318" r="10"/><path d="M335 329H355L360 382H330Z"/>
+    <circle cx="410" cy="306" r="11"/><path d="M399 318H421L426 382H394Z"/>
+  </g>
+  <text x="120" y="200" font-size="17" fill="#2a2622">左边：普通人</text>
+  <text x="120" y="226" font-size="13" fill="#6b6258">工人、农民、失业者、妓女</text>
+  <text x="120" y="418" font-size="12" fill="#b23a2e">他们不是寓言，是具体的人</text>
+
+  <!-- center: easel and painter -->
+  <g>
+    <rect x="540" y="210" width="120" height="150" fill="#cfdde2" stroke="#8a6b2f" stroke-width="3"/>
+    <path d="M548 330L600 260L652 330Z" fill="#7d8a6a" opacity="0.7"/>
+    <path d="M540 360L520 420M660 360L680 420" stroke="#3d372f" stroke-width="3"/>
+    <circle cx="600" cy="250" r="14" fill="#d9b99a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M582 266C576 292 574 320 576 350H624C626 320 624 292 618 266Z" fill="#5f6f7a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M618 300L650 280" stroke="#3d372f" stroke-width="3"/>
+    <text x="568" y="396" font-size="13" fill="#2a2622">画家</text>
+  </g>
+
+  <!-- model and child, abstract -->
+  <g>
+    <circle cx="700" cy="250" r="11" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M688 262C684 288 684 316 686 344H714C716 316 716 288 712 262Z" fill="#c9a98a" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="680" y="368" font-size="12" fill="#6b6258">模特</text>
+    <circle cx="676" cy="392" r="7" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M668 400C665 412 665 424 666 434H686C687 424 687 412 684 400Z" fill="#7d8a6a" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="660" y="446" font-size="12" fill="#6b6258">孩子</text>
+  </g>
+
+  <!-- right group -->
+  <g fill="#2a2622">
+    <circle cx="830" cy="300" r="11"/><path d="M819 312H841L846 372H814Z"/>
+    <circle cx="895" cy="314" r="10"/><path d="M885 325H905L910 378H880Z"/>
+    <circle cx="960" cy="300" r="12"/><path d="M948 313H972L977 380H943Z"/>
+    <circle cx="1025" cy="318" r="10"/><path d="M1015 329H1035L1040 382H1010Z"/>
+    <circle cx="1080" cy="306" r="11"/><path d="M1069 318H1091L1096 382H1064Z"/>
+  </g>
+  <text x="820" y="200" font-size="17" fill="#2a2622">右边：朋友与赞助人</text>
+  <text x="820" y="226" font-size="13" fill="#6b6258">作家、诗人、收藏家、知识分子</text>
+  <text x="820" y="418" font-size="12" fill="#b23a2e">他们不是群众，是同盟</text>
+
+  <!-- arrows from center -->
+  <path d="M520 230H460" stroke="#b23a2e" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M452 224L440 230L452 236" fill="none" stroke="#b23a2e" stroke-width="2"/>
+  <path d="M680 230H740" stroke="#b23a2e" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M748 224L760 230L748 236" fill="none" stroke="#b23a2e" stroke-width="2"/>
+
+  <text x="60" y="492" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">库尔贝把自己放在中间，但中间不是中立，是选择。</text>
+  <text x="60" y="516" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

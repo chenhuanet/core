@@ -1,0 +1,29 @@
+{
+  "article": "paint/history/chapters/05-pleasure-and-enlightenment",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "watteau-pilgrimage-cythera-1717", "kind": "record", "record": "watteau-pilgrimage-cythera-1717", "role": "hero"},
+    {"id": "watteau-romancer-study-1716", "kind": "record", "record": "watteau-romancer-study-1716"},
+    {"id": "fragonard-the-swing-1767", "kind": "record", "record": "fragonard-the-swing-1767"},
+    {"id": "boucher-music-dance-1740", "kind": "record", "record": "boucher-music-dance-1740"},
+    {"id": "cle-1929-96-1726", "kind": "record", "record": "cle-1929-96-1726"},
+    {"id": "chardin-the-ray-1728", "kind": "record", "record": "chardin-the-ray-1728"},
+    {"id": "still-life-surfaces", "kind": "diagram", "src": "/assets/diagrams/still-life-surfaces.svg"},
+    {"id": "chardin-kitchen-utensils-1734", "kind": "record", "record": "chardin-kitchen-utensils-1734"},
+    {"id": "cle-1974-39-1747", "kind": "record", "record": "cle-1974-39-1747"},
+    {"id": "cle-1925-1239-5-1735", "kind": "record", "record": "cle-1925-1239-5-1735"},
+    {"id": "cle-1959-310-1738", "kind": "record", "record": "cle-1959-310-1738"},
+    {"id": "cle-1996-210-1742", "kind": "record", "record": "cle-1996-210-1742"},
+    {"id": "salon-hanging", "kind": "diagram", "src": "/assets/diagrams/salon-hanging.svg"},
+    {"id": "castiglione-hundred-horses-1728", "kind": "record", "record": "castiglione-hundred-horses-1728"},
+    {"id": "cle-1989-52-1769", "kind": "record", "record": "cle-1989-52-1769"},
+    {"id": "cle-1984-59-1777", "kind": "record", "record": "cle-1984-59-1777"},
+    {"id": "david-oath-of-horatii-1784", "kind": "record", "record": "david-oath-of-horatii-1784"},
+    {"id": "david-young-woman-turban-1780", "kind": "record", "record": "david-young-woman-turban-1780"},
+    {"id": "fragonard-boy-red-cloak-1780", "kind": "record", "record": "fragonard-boy-red-cloak-1780"}
+  ],
+  "gaps": [],
+  "notes": "19 张图：17 张站内记录 + 2 张本站示意图；全部有中英题注与许可信息，无外部采集。"
+}

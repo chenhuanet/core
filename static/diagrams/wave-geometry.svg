@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-label="示意图：神奈川冲浪里的构图">
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">浪的几何</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">The geometry of The Great Wave: claw, boats, Fuji.</text>
+  </g>
+
+  <!-- wave -->
+  <path d="M80 420C120 320 190 210 310 185C370 172 430 190 470 232C430 214 390 232 372 262C430 252 470 282 480 322C430 302 390 322 372 352C410 362 430 392 408 424C368 404 328 414 306 444C246 434 160 444 80 420Z" fill="#2f3d5c"/>
+  <path d="M80 420C120 320 190 210 310 185C370 172 430 190 470 232" fill="none" stroke="#8a9bb0" stroke-width="3"/>
+  <!-- foam claws -->
+  <g fill="#f6f2ea">
+    <path d="M430 220C450 200 470 200 480 214C466 218 458 228 456 240Z"/>
+    <path d="M468 250C490 240 506 248 510 264C496 264 486 272 482 284Z"/>
+    <path d="M470 300C492 294 506 304 506 320C492 318 482 326 478 338Z"/>
+    <circle cx="360" cy="200" r="9"/><circle cx="400" cy="205" r="7"/><circle cx="330" cy="220" r="6"/>
+  </g>
+  <!-- guide arc -->
+  <path d="M100 430C180 250 300 160 460 180" fill="none" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="120" y="250" font-size="12" fill="#b23a2e">浪尖：爪形 / claw</text>
+
+  <!-- boats -->
+  <g fill="#d9cbb4" stroke="#3d372f" stroke-width="1.6">
+    <path d="M420 390C470 380 520 382 560 392C530 404 470 406 430 400Z"/>
+    <path d="M500 414C550 404 600 406 640 416C610 428 550 430 510 424Z"/>
+    <path d="M580 438C630 428 680 430 720 440C690 452 630 454 590 448Z"/>
+  </g>
+  <g fill="#2a2622">
+    <circle cx="455" cy="386" r="3"/><circle cx="485" cy="388" r="3"/><circle cx="515" cy="390" r="3"/>
+    <circle cx="535" cy="410" r="3"/><circle cx="565" cy="412" r="3"/><circle cx="595" cy="414" r="3"/>
+    <circle cx="615" cy="434" r="3"/><circle cx="645" cy="436" r="3"/><circle cx="675" cy="438" r="3"/>
+  </g>
+  <path d="M420 390L720 440" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="560" y="470" font-size="12" fill="#b23a2e">三条船：斜线 / three boats</text>
+
+  <!-- Fuji -->
+  <path d="M860 400L960 320L1060 400Z" fill="#8a9bb0" stroke="#3d372f" stroke-width="1.4"/>
+  <path d="M930 348L960 320L990 348L978 342L968 350L956 342L944 350Z" fill="#f6f2ea"/>
+  <path d="M860 400L960 320L1060 400" fill="none" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="900" y="430" font-size="12" fill="#b23a2e">富士：三角形 / Fuji</text>
+
+  <!-- viewpoint -->
+  <g fill="#2a2622">
+    <circle cx="100" cy="470" r="4"/><path d="M96 476H104L106 492H94Z"/>
+  </g>
+  <path d="M100 466V430" stroke="#8a6b2f" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="110" y="480" font-size="11" fill="#6b6258">低视点 / low viewpoint</text>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="504" font-size="14" fill="#2a2622">北斋把恐惧画成一张设计图：浪、船、山互相咬合，富士在浪的爪下保持不动。</text>
+    <text x="60" y="524" font-size="11" fill="#6b6258">Hokusai turns fear into a design: wave, boats and mountain interlock; Fuji stays still under the claw.</text>
+    <text x="1140" y="504" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

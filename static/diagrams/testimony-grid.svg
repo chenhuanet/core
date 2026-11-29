@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：战后绘画的三种见证方式——日常、神话、图像">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">三种见证：日常、神话、图像</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Three ways painting bears witness after 1945.</text>
+  </g>
+
+  <!-- everyday -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="104" width="360" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="80" y="132" font-size="16">日常 / 博恩</text>
+    <rect x="80" y="150" width="320" height="190" fill="#cfe0e8" stroke="#3d372f" stroke-width="1"/>
+    <rect x="80" y="220" width="320" height="60" fill="#e8dfd0"/>
+    <rect x="80" y="280" width="320" height="60" fill="#d9c3a0"/>
+    <g fill="#3d372f">
+      <circle cx="100" cy="296" r="2"/><circle cx="115" cy="302" r="2"/><circle cx="130" cy="292" r="2"/>
+      <circle cx="150" cy="300" r="2"/><circle cx="170" cy="294" r="2"/><circle cx="190" cy="304" r="2"/>
+      <circle cx="210" cy="296" r="2"/><circle cx="230" cy="302" r="2"/><circle cx="250" cy="292" r="2"/>
+      <circle cx="270" cy="300" r="2"/><circle cx="290" cy="294" r="2"/><circle cx="310" cy="304" r="2"/>
+      <circle cx="330" cy="296" r="2"/><circle cx="350" cy="302" r="2"/><circle cx="370" cy="294" r="2"/>
+    </g>
+    <path d="M110 282V240M110 240L120 248H100Z" fill="#b23a2e" stroke="#b23a2e"/>
+    <path d="M340 280V246M340 246L350 254H330Z" fill="#5a6a8a" stroke="#5a6a8a"/>
+    <text x="80" y="368" font-size="12" fill="#6b6258">港口、船、旗帜、人群：世界重新变得可辨认。</text>
+    <text x="80" y="390" font-size="12" fill="#b23a2e">问题：谁有资格站在岸上？</text>
+  </g>
+
+  <!-- myth -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="450" y="104" width="360" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="470" y="132" font-size="16">神话 / 贝克曼</text>
+    <rect x="470" y="150" width="320" height="190" fill="#3d3122" stroke="#3d372f" stroke-width="1"/>
+    <circle cx="630" cy="210" r="26" fill="#d9c3a0" stroke="#3d372f" stroke-width="1"/>
+    <path d="M600 300L615 240H645L660 300Z" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M615 240L600 220M645 240L660 220" stroke="#3d372f" stroke-width="3"/>
+    <g fill="#8a6a4a">
+      <ellipse cx="530" cy="310" rx="30" ry="10"/><ellipse cx="570" cy="320" rx="26" ry="9"/>
+      <ellipse cx="690" cy="316" rx="28" ry="9"/><ellipse cx="730" cy="306" rx="22" ry="8"/>
+    </g>
+    <text x="470" y="368" font-size="12" fill="#6b6258">英雄穿着女装，周围是神话里不存在的屠杀。</text>
+    <text x="470" y="390" font-size="12" fill="#b23a2e">问题：英雄，还是受害者？</text>
+  </g>
+
+  <!-- image -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="840" y="104" width="300" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="860" y="132" font-size="16">图像 / 海恩斯布鲁克</text>
+    <rect x="860" y="150" width="260" height="190" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M900 300C890 260 900 200 930 180C960 160 990 180 1000 210C1010 240 1000 280 980 300Z" fill="none" stroke="#2a2622" stroke-width="10"/>
+    <path d="M1010 200C1040 190 1060 210 1050 240C1040 270 1020 280 1000 270" fill="#f0d89a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M930 280C950 260 970 260 990 280" fill="none" stroke="#8a9a6a" stroke-width="8"/>
+    <path d="M1080 240L1096 260L1086 262L1092 276L1084 280L1078 266L1068 274Z" fill="#3d372f"/>
+    <text x="860" y="368" font-size="12" fill="#6b6258">厚边、平涂、白纸：像屏幕上的图标，却是手画的。</text>
+    <text x="860" y="390" font-size="12" fill="#b23a2e">问题：原作在哪里？</text>
+  </g>
+
+  <!-- gorky band -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <path d="M80 440H1120" stroke="#b23a2e" stroke-width="1.4"/>
+    <text x="80" y="466" font-size="13" fill="#b23a2e">戈尔基：在具象与抽象之间</text>
+    <text x="1120" y="466" text-anchor="end" font-size="11" fill="#6b6258">1945：地面还在，但正在融化</text>
+    <text x="60" y="510" font-size="14" fill="#2a2622">三种见证不是三个阶段；它们是战后绘画同时存在的三种态度。</text>
+    <text x="60" y="534" font-size="11" fill="#6b6258">Three modes of witness, not three stages; they coexist after 1945.</text>
+    <text x="1140" y="510" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

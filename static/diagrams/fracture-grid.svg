@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：现代主义裂解画面的四种方式——色、速、字、线">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">四种裂解：色、速、字、线</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Four ways modernism took the picture apart.</text>
+  </g>
+
+  <!-- colour -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="104" width="520" height="184" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <rect x="76" y="120" width="488" height="152" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M76 236Q160 180 240 226T400 210T564 236V272H76Z" fill="#f0a94e"/>
+    <path d="M76 250Q180 210 280 246T460 238T564 254V272H76Z" fill="#c96a8a"/>
+    <circle cx="170" cy="180" r="26" fill="#e8c98a" stroke="#3d372f" stroke-width="1"/>
+    <path d="M300 160Q340 130 380 160T460 156" fill="none" stroke="#5a6a8a" stroke-width="4"/>
+    <text x="86" y="140" font-size="14">色</text>
+    <text x="320" y="306" text-anchor="middle" font-size="12" fill="#6b6258">颜色不再描述对象；它自己结构画面。</text>
+  </g>
+
+  <!-- speed -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="104" width="520" height="184" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <rect x="636" y="120" width="488" height="152" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <g stroke="#3d372f" stroke-width="2" fill="none">
+      <path d="M660 250L760 150M700 256L800 156M740 260L840 160M780 264L880 164"/>
+      <path d="M860 250Q900 210 940 250T1020 250" stroke="#b23a2e"/>
+    </g>
+    <circle cx="900" cy="190" r="14" fill="none" stroke="#3d372f" stroke-width="2"/>
+    <path d="M880 210L920 170" stroke="#3d372f" stroke-width="2"/>
+    <text x="646" y="140" font-size="14">速</text>
+    <text x="880" y="306" text-anchor="middle" font-size="12" fill="#6b6258">速度不是题材；它把身体、街道和机器拉成斜线。</text>
+  </g>
+
+  <!-- word -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="310" width="520" height="184" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <rect x="76" y="326" width="488" height="152" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="420,340 540,410 420,480" fill="#b23a2e"/>
+    <circle cx="260" cy="410" r="52" fill="none" stroke="#3d372f" stroke-width="3"/>
+    <text x="96" y="378" font-size="18" fill="#3d372f">БЕЙ</text>
+    <text x="96" y="406" font-size="18" fill="#3d372f">БЕЛЫХ</text>
+    <text x="96" y="434" font-size="14" fill="#6b6258">КЛИНОМ</text>
+    <text x="86" y="346" font-size="14">字</text>
+    <text x="320" y="506" text-anchor="middle" font-size="12" fill="#6b6258">文字进入画面；标语、报纸、票根都成了构图。</text>
+  </g>
+
+  <!-- line -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="310" width="520" height="184" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <rect x="636" y="326" width="488" height="152" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M660 430Q740 320 820 430T980 420T1100 430" fill="none" stroke="#3d372f" stroke-width="2.4"/>
+    <circle cx="820" cy="378" r="8" fill="#b23a2e"/>
+    <ellipse cx="980" cy="380" rx="22" ry="34" fill="none" stroke="#3d372f" stroke-width="2"/>
+    <path d="M968 366H992M968 374H992M972 390H988" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="646" y="346" font-size="14">线</text>
+    <text x="880" y="506" text-anchor="middle" font-size="12" fill="#6b6258">线可以是一根绳、一张脸、一个念头；它不再只是轮廓。</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="536" font-size="14" fill="#2a2622">现代主义没有一种“正确”的裂法；它只有四种互相争吵的语言。</text>
+    <text x="1140" y="536" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

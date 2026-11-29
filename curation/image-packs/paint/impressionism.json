@@ -1,0 +1,21 @@
+{
+  "article": "paint/history/movements/impressionism",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "monet-impression-sunrise-1872", "kind": "record", "record": "monet-impression-sunrise-1872", "role": "hero"},
+    {"id": "monet-gare-saint-lazare-1877", "kind": "record", "record": "monet-gare-saint-lazare-1877"},
+    {"id": "caillebotte-paris-rainy-day-1877", "kind": "record", "record": "caillebotte-paris-rainy-day-1877"},
+    {"id": "colour-contrast", "kind": "diagram", "src": "/assets/diagrams/colour-contrast.svg"},
+    {"id": "morisot-the-cradle-1872", "kind": "record", "record": "morisot-the-cradle-1872"},
+    {"id": "degas-dance-class-1874", "kind": "record", "record": "degas-dance-class-1874"},
+    {"id": "renoir-bal-moulin-galette-1876", "kind": "record", "record": "renoir-bal-moulin-galette-1876"},
+    {"id": "pissarro-boulevard-montmartre-night-1897", "kind": "record", "record": "pissarro-boulevard-montmartre-night-1897"},
+    {"id": "monet-rouen-cathedral-1894", "kind": "record", "record": "monet-rouen-cathedral-1894"},
+    {"id": "series-time", "kind": "diagram", "src": "/assets/diagrams/series-time.svg"},
+    {"id": "monet-water-lilies-1906", "kind": "record", "record": "monet-water-lilies-1906"}
+  ],
+  "gaps": [],
+  "notes": "11 张图：9 张站内记录 + 2 张本站示意图；新增 4 条记录（鲁昂大教堂、圣拉扎尔车站、睡莲、卡耶博特），均为公版图像。"
+}

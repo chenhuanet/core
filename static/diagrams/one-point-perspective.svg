@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：一点透视的房间，正交线汇于视平线上的灭点">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">一点透视：把房间交给一个点</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">One-point perspective makes every receding line agree, and fixes the viewer in one seat.</text>
+  </g>
+
+  <!-- room fills -->
+  <g>
+    <polygon points="80,460 840,460 650,377.5 270,377.5" fill="#e8dfd0"/>
+    <polygon points="80,130 840,130 650,212.5 270,212.5" fill="#f1eadc"/>
+    <polygon points="80,130 270,212.5 270,377.5 80,460" fill="#faf5ea"/>
+    <polygon points="840,130 650,212.5 650,377.5 840,460" fill="#f6efe2"/>
+    <rect x="270" y="212.5" width="380" height="165" fill="#fffdf8"/>
+  </g>
+
+  <!-- ceiling coffer lines -->
+  <g stroke="#c9bfae" stroke-width="1.4" fill="none">
+    <path d="M230 130L345 212.5"/>
+    <path d="M460 130L460 212.5"/>
+    <path d="M690 130L575 212.5"/>
+    <path d="M146.5 154.75H773.5"/>
+    <path d="M203.5 183.6H716.5"/>
+  </g>
+
+  <!-- floor tile lines -->
+  <g stroke="#c9bfae" stroke-width="1.4" fill="none">
+    <path d="M210 460L335 377.5"/>
+    <path d="M350 460L405 377.5"/>
+    <path d="M570 460L515 377.5"/>
+    <path d="M710 460L585 377.5"/>
+    <path d="M241.5 389.9H678.5"/>
+    <path d="M203.5 406.4H716.5"/>
+    <path d="M146.5 431.1H773.5"/>
+  </g>
+
+  <!-- room edges -->
+  <g stroke="#3d372f" stroke-width="2" fill="none">
+    <rect x="80" y="130" width="760" height="330"/>
+    <path d="M80 130L270 212.5"/>
+    <path d="M840 130L650 212.5"/>
+    <path d="M80 460L270 377.5"/>
+    <path d="M840 460L650 377.5"/>
+    <rect x="270" y="212.5" width="380" height="165"/>
+  </g>
+
+  <!-- side windows -->
+  <g fill="#e7edf0" stroke="#3d372f" stroke-width="1.6">
+    <polygon points="140,240 240,257 240,343 140,365"/>
+    <polygon points="780,240 680,257 680,343 780,365"/>
+  </g>
+  <g stroke="#3d372f" stroke-width="1.4">
+    <path d="M190 248.6L190 354.1"/>
+    <path d="M730 248.6L730 354.1"/>
+  </g>
+
+  <!-- horizon -->
+  <line x1="40" y1="295" x2="870" y2="295" stroke="#8d8378" stroke-width="1.4" stroke-dasharray="7 6"/>
+  <path d="M70 498L70 295L80 295" stroke="#8d8378" stroke-width="1.2" fill="none"/>
+  <text x="60" y="512" font-size="13" fill="#6b6258" font-family="'Noto Serif SC','Songti SC',serif">视平线（虚线）= 眼睛的高度</text>
+
+  <!-- vanishing point -->
+  <circle cx="460" cy="295" r="11" fill="none" stroke="#b23a2e" stroke-width="1.6"/>
+  <circle cx="460" cy="295" r="4.5" fill="#b23a2e"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#b23a2e">
+    <text x="480" y="286" font-size="15">灭点 VP</text>
+    <text x="480" y="314" font-size="12">所有退线在这里相遇</text>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#b23a2e">
+    <text x="86" y="116" font-size="13">正交线（退线）</text>
+    <path d="M148 120L170 169" stroke="#b23a2e" stroke-width="1.2"/>
+    <text x="470" y="490" font-size="13">越远，横线越密</text>
+    <path d="M505 478L485 430" stroke="#b23a2e" stroke-width="1.2"/>
+  </g>
+  <text x="80" y="535" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">房间的深度，由线的间距决定，而不是由画得多细决定。</text>
+
+  <!-- side view -->
+  <line x1="890" y1="120" x2="890" y2="500" stroke="#c9bfae" stroke-width="1.2" stroke-dasharray="5 6"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="910" y="116" font-size="15" fill="#2a2622">侧面看：灭点为什么在眼睛的高度</text>
+    <text x="910" y="140" font-size="12" fill="#6b6258">Why the vanishing point sits on eye level</text>
+  </g>
+
+  <!-- picture plane -->
+  <line x1="1020" y1="180" x2="1020" y2="440" stroke="#3d372f" stroke-width="2"/>
+  <text x="1020" y="170" font-size="13" text-anchor="middle" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">画面</text>
+
+  <!-- object -->
+  <line x1="1130" y1="220" x2="1130" y2="400" stroke="#3d372f" stroke-width="2"/>
+  <text x="1138" y="214" font-size="13" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">墙</text>
+
+  <!-- rays -->
+  <g stroke="#8d8378" stroke-width="1.2" fill="none">
+    <path d="M930 300L1130 220"/>
+    <path d="M930 300L1130 400"/>
+  </g>
+  <line x1="930" y1="300" x2="1160" y2="300" stroke="#8d8378" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+  <!-- eye and parallel sight line -->
+  <circle cx="930" cy="300" r="7" fill="#b23a2e"/>
+  <text x="912" y="282" font-size="13" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">眼睛</text>
+  <line x1="930" y1="300" x2="1020" y2="300" stroke="#b23a2e" stroke-width="2.4"/>
+  <line x1="1020" y1="300" x2="1140" y2="300" stroke="#b23a2e" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <text x="936" y="342" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">与退线平行的视线</text>
+  <text x="1024" y="286" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">交点 = 灭点</text>
+  <text x="1040" y="320" font-size="12" fill="#6b6258" font-family="'Noto Serif SC','Songti SC',serif">视平线</text>
+
+  <text x="60" y="552" font-size="13" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

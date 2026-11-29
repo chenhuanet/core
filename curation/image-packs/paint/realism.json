@@ -1,0 +1,23 @@
+{
+  "article": "paint/history/movements/realism",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "courbet-painters-studio-1855", "kind": "record", "record": "courbet-painters-studio-1855", "role": "hero"},
+    {"id": "courbet-burial-ornans-1850", "kind": "record", "record": "courbet-burial-ornans-1850"},
+    {"id": "millet-the-gleaners-1857", "kind": "record", "record": "millet-the-gleaners-1857"},
+    {"id": "millet-angelus-1859", "kind": "record", "record": "millet-angelus-1859"},
+    {"id": "daumier-third-class-carriage-1864", "kind": "record", "record": "daumier-third-class-carriage-1864"},
+    {"id": "salon-refuses", "kind": "diagram", "src": "/assets/diagrams/salon-refuses.svg"},
+    {"id": "manet-dejeuner-sur-herbe-1863", "kind": "record", "record": "manet-dejeuner-sur-herbe-1863"},
+    {"id": "manet-olympia-1863", "kind": "record", "record": "manet-olympia-1863"},
+    {"id": "manet-bar-folies-bergere-1882", "kind": "record", "record": "manet-bar-folies-bergere-1882"},
+    {"id": "repin-barge-haulers-1873", "kind": "record", "record": "repin-barge-haulers-1873"}
+  ],
+  "gaps": [
+    "库尔贝《碎石工》1945 年在德累斯顿被毁，无可靠公版图像，正文只作文字提及。",
+    "缺库尔贝《奥尔南的葬礼》现场细节图；后续可用馆藏 IIIF 裁切补局部。"
+  ],
+  "notes": "10 张图：9 张站内记录 + 1 张本站示意图；新增 3 条记录（库尔贝葬礼、米勒晚祷、杜米埃三等车厢）。"
+}

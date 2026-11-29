@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：拼贴由报纸、照片、色纸、文字与胶水叠成">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">拼贴：一张画由别的画组成</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">A collage is a picture made of other pictures, cut and pasted.</text>
+  </g>
+
+  <!-- finished collage -->
+  <g>
+    <rect x="70" y="110" width="330" height="300" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.4"/>
+    <!-- scraps -->
+    <polygon points="86,128 210,124 206,210 92,216" fill="#d9c3a0" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="214,126 384,130 380,196 218,190" fill="#c9d3b0" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="90,220 190,216 196,300 86,306" fill="#f0d89a" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="200,200 300,204 296,286 204,282" fill="#d9a0a0" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="304,202 384,198 388,284 300,288" fill="#9aa8b8" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="94,310 250,306 246,392 90,396" fill="#efe9dc" stroke="#3d372f" stroke-width="1"/>
+    <polygon points="254,296 384,300 380,392 258,388" fill="#b8a0c0" stroke="#3d372f" stroke-width="1"/>
+    <!-- tickets and text -->
+    <rect x="110" y="240" width="58" height="30" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M118 250H160M118 258H154M118 266H146" stroke="#3d372f" stroke-width="1"/>
+    <rect x="236" y="236" width="46" height="26" fill="#f6f2ea" stroke="#3d372f" stroke-width="1"/>
+    <path d="M242 244H276M242 252H268" stroke="#3d372f" stroke-width="1"/>
+    <g stroke="#3d372f" stroke-width="1" opacity="0.75">
+      <path d="M110 330H220M110 342H210M110 354H224M110 366H198"/>
+    </g>
+    <!-- photo fragment -->
+    <rect x="300" y="316" width="58" height="54" fill="#8a8a8a" stroke="#3d372f" stroke-width="1"/>
+    <circle cx="329" cy="338" r="9" fill="#d9c3a0"/>
+    <path d="M310 364Q329 348 348 364" fill="none" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="235" y="436" text-anchor="middle" font-size="12" fill="#6b6258">完成：边缘参差，材料互相压住</text>
+  </g>
+
+  <!-- arrow -->
+  <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+    <path d="M452 350V150"/><path d="M452 148L444 160H460Z"/>
+  </g>
+  <text x="468" y="260" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">拆开</text>
+
+  <!-- layers -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <!-- printed matter -->
+    <polygon points="560,150 860,150 840,210 540,210" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.2"/>
+    <g stroke="#3d372f" stroke-width="1" opacity="0.7">
+      <path d="M575 174H830M575 186H810M575 198H820"/>
+    </g>
+    <text x="890" y="184" font-size="12">报纸、车票：现成的印刷品</text>
+    <!-- photo -->
+    <polygon points="540,230 840,230 820,290 520,290" fill="#9aa8b8" stroke="#3d372f" stroke-width="1.2"/>
+    <circle cx="600" cy="258" r="9" fill="#d9c3a0"/>
+    <path d="M570 284Q600 264 630 284" fill="none" stroke="#3d372f" stroke-width="1.4"/>
+    <text x="890" y="264" font-size="12">照片：把远处的一块现实剪下来</text>
+    <!-- colour -->
+    <polygon points="520,310 820,310 800,370 500,370" fill="#d9a0a0" stroke="#3d372f" stroke-width="1.2"/>
+    <polygon points="660,318 800,318 790,360 650,360" fill="#f0d89a" stroke="#3d372f" stroke-width="1"/>
+    <text x="890" y="344" font-size="12">色纸：给碎片一个重量</text>
+    <!-- letters -->
+    <polygon points="500,390 800,390 780,450 480,450" fill="#efe9dc" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="520" y="428" font-size="22" fill="#3d372f">MERZ</text>
+    <text x="620" y="428" font-size="14" fill="#3d372f">KLEINER TANZ</text>
+    <text x="890" y="424" font-size="12">文字：字形也是图形</text>
+    <!-- glue -->
+    <polygon points="480,470 780,470 760,500 460,500" fill="#c9b38a" stroke="#3d372f" stroke-width="1.2"/>
+    <text x="890" y="490" font-size="12">胶：把所有东西固定成一个平面</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="520" font-size="14" fill="#2a2622">拼贴不是把东西贴在一起；它是把世界剪成可以移动的碎片。</text>
+    <text x="60" y="544" font-size="11" fill="#6b6258">Collage is not pasting things together; it is cutting the world into pieces that can be moved.</text>
+    <text x="1140" y="520" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

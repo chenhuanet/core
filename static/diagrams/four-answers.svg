@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="示意图：修拉、梵高、高更、塞尚的四种答案">
+  <defs>
+    <pattern id="dots2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#e8dfd0"/>
+      <circle cx="5" cy="5" r="3.4" fill="#d97a3a"/>
+      <circle cx="15" cy="15" r="3.4" fill="#4f7186"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="500" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">四个答案</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Four ways out of Impressionism.</text>
+  </g>
+
+  <!-- Seurat -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="124" font-size="17">修拉 / Seurat</text>
+    <rect x="60" y="140" width="240" height="120" fill="url(#dots2)" stroke="#3d372f" stroke-width="1.6"/>
+    <text x="60" y="296" font-size="16">点 → 系统</text>
+    <text x="60" y="318" font-size="12" fill="#6b6258">dots → system</text>
+    <text x="60" y="348" font-size="13" fill="#2a2622">光被计算</text>
+    <text x="60" y="368" font-size="11" fill="#6b6258">light calculated</text>
+  </g>
+
+  <!-- Van Gogh -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="340" y="124" font-size="17">梵高 / Van Gogh</text>
+    <rect x="340" y="140" width="240" height="120" fill="#2f3d5c" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M370 222C370 190 400 166 440 166C480 166 504 190 504 218C504 246 478 258 452 252C426 246 414 226 428 210C440 196 466 198 474 214" fill="none" stroke="#e8c46a" stroke-width="3"/>
+    <path d="M540 252C532 220 548 196 552 168C556 196 572 220 564 252Z" fill="#4f7a5a" stroke="#1f2a22" stroke-width="1.4"/>
+    <g fill="#f6f2ea">
+      <circle cx="380" cy="166" r="2.5"/><circle cx="420" cy="156" r="2.5"/><circle cx="470" cy="160" r="2.5"/>
+      <circle cx="500" cy="190" r="2.5"/><circle cx="360" cy="200" r="2.5"/>
+    </g>
+    <text x="340" y="296" font-size="16">笔触 → 方向</text>
+    <text x="340" y="318" font-size="12" fill="#6b6258">stroke → direction</text>
+    <text x="340" y="348" font-size="13" fill="#2a2622">情感成为运动</text>
+    <text x="340" y="368" font-size="11" fill="#6b6258">feeling becomes motion</text>
+  </g>
+
+  <!-- Gauguin -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="620" y="124" font-size="17">高更 / Gauguin</text>
+    <rect x="620" y="140" width="240" height="120" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="620" y="140" width="240" height="38" fill="#e8c46a"/>
+    <rect x="620" y="178" width="240" height="42" fill="#4f7186"/>
+    <rect x="620" y="220" width="240" height="40" fill="#7d8a6a"/>
+    <!-- idol -->
+    <path d="M660 220V196M660 196L648 186M660 196L672 186M652 220H668" stroke="#2f3d5c" stroke-width="4" stroke-linecap="round"/>
+    <!-- seated figure -->
+    <circle cx="760" cy="198" r="12" fill="#c9763c" stroke="#3d372f" stroke-width="2"/>
+    <path d="M748 212H772L784 246H736Z" fill="#c9763c" stroke="#3d372f" stroke-width="2"/>
+    <text x="620" y="296" font-size="16">平面 → 符号</text>
+    <text x="620" y="318" font-size="12" fill="#6b6258">flat colour → symbol</text>
+    <text x="620" y="348" font-size="13" fill="#2a2622">神话回到地面</text>
+    <text x="620" y="368" font-size="11" fill="#6b6258">myth returns to earth</text>
+  </g>
+
+  <!-- Cezanne -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="900" y="124" font-size="17">塞尚 / Cézanne</text>
+    <rect x="900" y="140" width="240" height="120" fill="#dfe8dc" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M930 214L1000 158L1074 214Z" fill="#8a9bb0"/>
+    <path d="M930 214L1000 158L1074 214" fill="none" stroke="#3d372f" stroke-width="1" stroke-dasharray="5 4"/>
+    <path d="M920 222H1040V256H920Z" fill="#d9c3a0" opacity="0.9"/>
+    <path d="M1000 216H1110V250H1000Z" fill="#7d8a6a" opacity="0.85"/>
+    <path d="M960 250H1080V260H960Z" fill="#c9763c" opacity="0.7"/>
+    <g stroke="#3d372f" stroke-width="1" stroke-dasharray="4 4" fill="none">
+      <path d="M920 222H1040M1000 216H1110"/>
+    </g>
+    <text x="900" y="296" font-size="16">色块 → 结构</text>
+    <text x="900" y="318" font-size="12" fill="#6b6258">patches → structure</text>
+    <text x="900" y="348" font-size="13" fill="#2a2622">观看被建造</text>
+    <text x="900" y="368" font-size="11" fill="#6b6258">seeing is built</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="440" font-size="14" fill="#2a2622">他们不是同一个运动；他们留下四个问题。</text>
+    <text x="60" y="462" font-size="11" fill="#6b6258">They were not one movement; they left four questions.</text>
+    <text x="1140" y="440" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "article": "paint/history/artists/rembrandt",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "rembrandt-night-watch-1642", "kind": "record", "record": "rembrandt-night-watch-1642", "role": "hero"},
+    {"id": "rembrandt-anatomy-lesson-1632", "kind": "record", "record": "rembrandt-anatomy-lesson-1632"},
+    {"id": "rembrandt-syndics-1662", "kind": "record", "record": "rembrandt-syndics-1662"},
+    {"id": "rembrandt-jewish-bride-1665", "kind": "record", "record": "rembrandt-jewish-bride-1665"},
+    {"id": "rembrandt-self-portrait-1669", "kind": "record", "record": "rembrandt-self-portrait-1669"}
+  ],
+  "gaps": [
+    "缺伦勃朗蚀刻版画与素描记录图，正文只用文字交代；后续可补 2–3 张版画。",
+    "缺《夜巡》1715 年被裁切前后的对比图；如做示意图需标明非史实比例。"
+  ],
+  "notes": "5 张图：全部为站内记录；覆盖 1632、1642、1662、约 1665、约 1669 五个节点。"
+}

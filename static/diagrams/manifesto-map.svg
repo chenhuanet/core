@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：1905 至 1940 年现代主义运动的地图">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">宣言的地图：1905–1940</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Modernism is not a queue of styles; it is a network of arguments.</text>
+  </g>
+
+  <!-- axis -->
+  <path d="M70 300H1140" stroke="#3d372f" stroke-width="1.6"/>
+
+  <!-- nodes and labels -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <circle cx="90" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M90 293V250" stroke="#b23a2e" stroke-width="1"/>
+    <text x="90" y="242" text-anchor="middle" font-size="12">1905 巴黎</text>
+    <text x="90" y="226" text-anchor="middle" font-size="11" fill="#6b6258">野兽派</text>
+
+    <circle cx="200" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M200 307V344" stroke="#b23a2e" stroke-width="1"/>
+    <text x="200" y="358" text-anchor="middle" font-size="12">1905 德累斯顿</text>
+    <text x="200" y="374" text-anchor="middle" font-size="11" fill="#6b6258">桥社 / 表现主义</text>
+
+    <circle cx="310" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M310 293V250" stroke="#b23a2e" stroke-width="1"/>
+    <text x="310" y="242" text-anchor="middle" font-size="12">1909 米兰</text>
+    <text x="310" y="226" text-anchor="middle" font-size="11" fill="#6b6258">未来主义</text>
+
+    <circle cx="420" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M420 307V344" stroke="#b23a2e" stroke-width="1"/>
+    <text x="420" y="358" text-anchor="middle" font-size="12">1911 巴黎</text>
+    <text x="420" y="374" text-anchor="middle" font-size="11" fill="#6b6258">俄耳甫斯主义</text>
+
+    <circle cx="530" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M530 293V250" stroke="#b23a2e" stroke-width="1"/>
+    <text x="530" y="242" text-anchor="middle" font-size="12">1916 苏黎世</text>
+    <text x="530" y="226" text-anchor="middle" font-size="11" fill="#6b6258">达达</text>
+
+    <circle cx="640" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M640 307V344" stroke="#b23a2e" stroke-width="1"/>
+    <text x="640" y="358" text-anchor="middle" font-size="12">1919 莫斯科</text>
+    <text x="640" y="374" text-anchor="middle" font-size="11" fill="#6b6258">构成主义</text>
+
+    <circle cx="750" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M750 293V250" stroke="#b23a2e" stroke-width="1"/>
+    <text x="750" y="242" text-anchor="middle" font-size="12">1919 魏玛</text>
+    <text x="750" y="226" text-anchor="middle" font-size="11" fill="#6b6258">包豪斯</text>
+
+    <circle cx="860" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M860 307V344" stroke="#b23a2e" stroke-width="1"/>
+    <text x="860" y="358" text-anchor="middle" font-size="12">1924 巴黎</text>
+    <text x="860" y="374" text-anchor="middle" font-size="11" fill="#6b6258">超现实主义</text>
+
+    <circle cx="970" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M970 293V250" stroke="#b23a2e" stroke-width="1"/>
+    <text x="970" y="242" text-anchor="middle" font-size="12">1937 慕尼黑</text>
+    <text x="970" y="226" text-anchor="middle" font-size="11" fill="#6b6258">“堕落艺术”展</text>
+
+    <circle cx="1080" cy="300" r="7" fill="#b23a2e"/>
+    <path d="M1080 307V344" stroke="#b23a2e" stroke-width="1"/>
+    <text x="1080" y="358" text-anchor="middle" font-size="12">1940 纽约</text>
+    <text x="1080" y="374" text-anchor="middle" font-size="11" fill="#6b6258">流亡与转移</text>
+  </g>
+
+  <!-- connections -->
+  <g fill="none" stroke="#8a6a2a" stroke-width="1.2" stroke-dasharray="5 4">
+    <path d="M98 292Q250 200 412 292"/>
+    <path d="M208 292Q360 200 522 292"/>
+    <path d="M318 292Q460 200 632 292"/>
+    <path d="M538 292Q690 200 852 292"/>
+    <path d="M758 292Q860 210 962 292"/>
+    <path d="M978 292Q1030 250 1072 292"/>
+  </g>
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="10" fill="#8a6a2a">
+    <text x="250" y="214">色彩</text>
+    <text x="365" y="214">机器</text>
+    <text x="475" y="214">速度</text>
+    <text x="690" y="214">反艺术</text>
+    <text x="855" y="222">学校被关</text>
+    <text x="1022" y="252">流亡</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="450" font-size="14" fill="#2a2622">每一个运动都带着一份宣言、一本杂志、一场展览；它们互相借用，也互相开除。</text>
+    <text x="60" y="474" font-size="11" fill="#6b6258">Each movement came with a manifesto, a magazine and an exhibition; they borrowed from one another and expelled one another.</text>
+    <text x="1140" y="450" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

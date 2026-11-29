@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/movements/expressionism",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "munch-scream-1893", "kind": "record", "record": "munch-scream-1893", "role": "hero"},
+    {"id": "scream-wave", "kind": "diagram", "src": "/assets/diagrams/scream-wave.svg"},
+    {"id": "munch-evening-melancholy-1896", "kind": "record", "record": "munch-evening-melancholy-1896"},
+    {"id": "kirchner-street-berlin-1913", "kind": "record", "record": "kirchner-street-berlin-1913"},
+    {"id": "kirchner-self-portrait-soldier-1915", "kind": "record", "record": "kirchner-self-portrait-soldier-1915"},
+    {"id": "kirchner-wrestlers-circus-1909", "kind": "record", "record": "kirchner-wrestlers-circus-1909"},
+    {"id": "schiele-self-portrait-1912", "kind": "record", "record": "schiele-self-portrait-1912"},
+    {"id": "schiele-portrait-child-1916", "kind": "record", "record": "schiele-portrait-child-1916"},
+    {"id": "beckmann-perseus-last-duty-1949", "kind": "record", "record": "beckmann-perseus-last-duty-1949"}
+  ],
+  "gaps": [
+    "缺桥社其他成员（黑克尔、施密特-罗特卢夫）与蓝骑士（马尔克）的站内记录图；正文只用文字提及。",
+    "缺《呐喊》其他版本（粉彩、石版）与蒙克晚期作品；后续可补 1–2 张。"
+  ],
+  "notes": "9 张图：8 张站内记录 + 1 张本站示意图；新增 2 条记录（蒙克《呐喊》、基尔希纳《作为士兵的自画像》）。"
+}

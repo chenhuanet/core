@@ -1,0 +1,18 @@
+{
+  "article": "paint/history/artists/kandinsky",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "kandinsky-composition-vii-1913", "kind": "record", "record": "kandinsky-composition-vii-1913", "role": "hero"},
+    {"id": "kandinsky-composition-viii-1923", "kind": "record", "record": "kandinsky-composition-viii-1923"},
+    {"id": "kandinsky-yellow-red-blue-1925", "kind": "record", "record": "kandinsky-yellow-red-blue-1925"},
+    {"id": "kandinsky-on-white-ii-1923", "kind": "record", "record": "kandinsky-on-white-ii-1923"},
+    {"id": "colour-to-zero", "kind": "diagram", "src": "/assets/diagrams/colour-to-zero.svg"}
+  ],
+  "gaps": [
+    "缺康定斯基 1910 年代“即兴”系列与晚期生物形态作品；后续可补 2–3 张。",
+    "缺《论艺术的精神》初版书影与包豪斯教学图；如采集需确认许可。"
+  ],
+  "notes": "5 张图：4 张站内记录 + 1 张本站示意图；新增 3 条记录（构成第八号、黄红蓝、在白之上 II）。"
+}

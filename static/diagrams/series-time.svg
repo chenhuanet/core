@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="示意图：莫奈与毕沙罗的系列，同一对象在不同小时">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9763c"/>
+      <stop offset="0.55" stop-color="#b06a56"/>
+      <stop offset="1" stop-color="#5a5578"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">同一对象，不同的小时</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Same motif, different hours: a series is not a copy.</text>
+  </g>
+
+  <!-- moment cards -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <!-- 5:00 mist -->
+    <rect x="72" y="200" width="96" height="70" fill="#b9c6cf" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="72" y="250" width="96" height="8" fill="#d9b3a8" opacity="0.8"/>
+    <text x="120" y="190" text-anchor="middle" font-size="13">雾</text>
+
+    <!-- 8:00 morning -->
+    <rect x="252" y="200" width="96" height="70" fill="#dfe3cf" stroke="#3d372f" stroke-width="1.2"/>
+    <circle cx="326" cy="220" r="8" fill="#e8c46a"/>
+    <rect x="252" y="252" width="96" height="8" fill="#9aab84"/>
+    <text x="300" y="190" text-anchor="middle" font-size="13">晨光</text>
+
+    <!-- 12:00 noon -->
+    <rect x="432" y="200" width="96" height="70" fill="#e8e2c8" stroke="#3d372f" stroke-width="1.2"/>
+    <circle cx="480" cy="216" r="9" fill="#fffdf8" stroke="#8a6b2f" stroke-width="1"/>
+    <rect x="432" y="250" width="96" height="10" fill="#cfdde2"/>
+    <text x="480" y="190" text-anchor="middle" font-size="13">正午</text>
+
+    <!-- 16:00 afternoon -->
+    <rect x="612" y="200" width="96" height="70" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.2"/>
+    <rect x="612" y="248" width="96" height="12" fill="#7d8a6a"/>
+    <text x="660" y="190" text-anchor="middle" font-size="13">午后</text>
+
+    <!-- 19:00 sunset -->
+    <rect x="792" y="200" width="96" height="70" fill="url(#dusk)" stroke="#3d372f" stroke-width="1.2"/>
+    <circle cx="864" cy="238" r="7" fill="#e8c46a"/>
+    <text x="840" y="190" text-anchor="middle" font-size="13">日落</text>
+
+    <!-- 22:00 night -->
+    <rect x="972" y="200" width="96" height="70" fill="#2f3d5c" stroke="#3d372f" stroke-width="1.2"/>
+    <g fill="#e8c46a">
+      <circle cx="990" cy="250" r="3"/><circle cx="1008" cy="250" r="3"/><circle cx="1026" cy="250" r="3"/>
+      <circle cx="1044" cy="250" r="3"/><circle cx="1056" cy="250" r="3"/>
+    </g>
+    <text x="1020" y="190" text-anchor="middle" font-size="13">夜</text>
+  </g>
+
+  <!-- time axis -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <path d="M100 330H1100" stroke="#3d372f" stroke-width="2"/>
+    <g stroke="#3d372f" stroke-width="2">
+      <path d="M120 330V338"/><path d="M300 330V338"/><path d="M480 330V338"/>
+      <path d="M660 330V338"/><path d="M840 330V338"/><path d="M1020 330V338"/>
+    </g>
+    <g font-size="12" fill="#6b6258" text-anchor="middle">
+      <text x="120" y="356">5:00</text><text x="300" y="356">8:00</text><text x="480" y="356">12:00</text>
+      <text x="660" y="356">16:00</text><text x="840" y="356">19:00</text><text x="1020" y="356">22:00</text>
+    </g>
+  </g>
+
+  <!-- Monet bracket -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <path d="M120 380V388H840V380" fill="none" stroke="#8a6b2f" stroke-width="1.6"/>
+    <text x="480" y="408" text-anchor="middle" font-size="13" fill="#2a2622">莫奈：干草堆（1890–91）、鲁昂大教堂（1892–94）</text>
+  </g>
+
+  <!-- Pissarro bracket -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <path d="M660 418V426H1020V418" fill="none" stroke="#4f7a5a" stroke-width="1.6"/>
+    <text x="840" y="446" text-anchor="middle" font-size="13" fill="#2a2622">毕沙罗：蒙马特大道（1897，14 张）</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="482" font-size="14" fill="#2a2622">系列不是把同一张画复制十四次；它承认每一个小时都值得一张画，而一张画只能抓住一个小时。</text>
+    <text x="60" y="504" font-size="11" fill="#6b6258">A series is not one painting repeated fourteen times; it admits that every hour deserves a canvas, and a canvas can hold only one hour.</text>
+    <text x="1140" y="482" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

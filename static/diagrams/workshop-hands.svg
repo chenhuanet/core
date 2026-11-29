@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：日本绘所与南亚书坊的工坊分工">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">工坊：名字属于师傅，手属于许多人</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">A workshop painting is a chain of hands.</text>
+  </g>
+
+  <!-- Japan row -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="128" font-size="14" fill="#8a6a2a">日本：绘所（狩野派 / 琳派）</text>
+    <g fill="#efe9dc" stroke="#3d372f" stroke-width="1.2">
+      <rect x="60" y="146" width="150" height="70"/>
+      <rect x="250" y="146" width="150" height="70"/>
+      <rect x="440" y="146" width="180" height="70"/>
+      <rect x="660" y="146" width="150" height="70"/>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="135" y="176">主顾</text><text x="135" y="196" fill="#6b6258">将军 / 寺院 / 商家</text>
+      <text x="325" y="176">绘师</text><text x="325" y="196" fill="#6b6258">定构图与笔法</text>
+      <text x="530" y="176">助手</text><text x="530" y="196" fill="#6b6258">起稿 / 上色 / 贴金</text>
+      <text x="735" y="176">表装</text><text x="735" y="196" fill="#6b6258">屏风框 / 挂轴</text>
+    </g>
+    <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+      <path d="M212 181H246"/><path d="M248 181L240 177V185Z"/>
+      <path d="M402 181H436"/><path d="M438 181L430 177V185Z"/>
+      <path d="M622 181H656"/><path d="M658 181L650 177V185Z"/>
+    </g>
+  </g>
+
+  <!-- South Asia row -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="286" font-size="14" fill="#3a4a6a">南亚：书坊（kitabkhana）</text>
+    <g fill="#efe9dc" stroke="#3d372f" stroke-width="1.2">
+      <rect x="60" y="304" width="150" height="70"/>
+      <rect x="250" y="304" width="150" height="70"/>
+      <rect x="440" y="304" width="180" height="70"/>
+      <rect x="660" y="304" width="170" height="70"/>
+    </g>
+    <g font-size="12" text-anchor="middle">
+      <text x="135" y="334">赞助人</text><text x="135" y="354" fill="#6b6258">皇帝 / 王公</text>
+      <text x="325" y="334">画师</text><text x="325" y="354" fill="#6b6258">定稿与关键脸</text>
+      <text x="530" y="334">工坊</text><text x="530" y="354" fill="#6b6258">过稿 / 设色 / 描金</text>
+      <text x="745" y="334">书法 / 装帧</text><text x="745" y="354" fill="#6b6258">文字 / 边框 / 成册</text>
+    </g>
+    <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+      <path d="M212 339H246"/><path d="M248 339L240 335V343Z"/>
+      <path d="M402 339H436"/><path d="M438 339L430 335V343Z"/>
+      <path d="M622 339H656"/><path d="M658 339L650 335V343Z"/>
+    </g>
+  </g>
+
+  <!-- right note -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <path d="M880 146V410" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="910" y="190" font-size="15">署名：一个人</text>
+    <text x="910" y="216" font-size="12" fill="#6b6258">画上的名字属于师傅，</text>
+    <text x="910" y="236" font-size="12" fill="#6b6258">也属于他背后的工坊。</text>
+    <text x="910" y="286" font-size="15">手：许多人</text>
+    <text x="910" y="312" font-size="12" fill="#6b6258">起稿、上色、贴金、题字</text>
+    <text x="910" y="332" font-size="12" fill="#6b6258">由不同的手完成。</text>
+    <text x="910" y="382" font-size="12" fill="#b23a2e">“风格”是这条链稳定下来的结果。</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="470" font-size="14" fill="#2a2622">看一张屏风或一页手抄本，先问：这是几个人做出来的？</text>
+    <text x="60" y="494" font-size="11" fill="#6b6258">Before reading a screen or a page, ask: how many hands made it?</text>
+    <text x="1140" y="470" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

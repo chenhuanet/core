@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：1863 年官方沙龙与落选者沙龙之间的门">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">沙龙是一道门：1863 年的官方与落选者</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">The Salon was not a wall but a gate. The jury decided who entered, and who was seen.</text>
+  </g>
+
+  <!-- left: official Salon -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="120" font-size="18">官方沙龙 / official Salon</text>
+    <rect x="60" y="136" width="470" height="320" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.6"/>
+    <!-- academic paintings -->
+    <g stroke="#8a6b2f" stroke-width="3" fill="#cfdde2">
+      <rect x="82" y="156" width="180" height="130"/>
+      <rect x="282" y="156" width="110" height="130"/>
+      <rect x="410" y="156" width="100" height="130"/>
+      <rect x="82" y="306" width="130" height="130"/>
+      <rect x="230" y="306" width="130" height="130"/>
+      <rect x="378" y="306" width="132" height="130"/>
+    </g>
+    <g fill="#d9b3a8" opacity="0.7">
+      <rect x="96" y="170" width="152" height="102"/>
+      <rect x="296" y="170" width="82" height="102"/>
+      <rect x="424" y="170" width="72" height="102"/>
+      <rect x="96" y="320" width="102" height="102"/>
+      <rect x="244" y="320" width="102" height="102"/>
+      <rect x="392" y="320" width="104" height="102"/>
+    </g>
+    <!-- academic figures: a triangle composition -->
+    <g fill="none" stroke="#3d372f" stroke-width="2">
+      <path d="M120 250L170 200L220 250Z"/>
+      <path d="M312 250L338 200L364 250Z"/>
+      <path d="M430 250L454 204L478 250Z"/>
+    </g>
+    <text x="82" y="480" font-size="13" fill="#6b6258">神话、历史、肖像：学院认可的题材与构图</text>
+  </g>
+
+  <!-- jury gate -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="548" y="240" width="84" height="110" fill="#3d372f" stroke="#2a2622" stroke-width="1.6"/>
+    <text x="590" y="284" text-anchor="middle" font-size="15" fill="#f6f2ea">评审</text>
+    <text x="590" y="308" text-anchor="middle" font-size="13" fill="#e8c46a">jury</text>
+    <path d="M590 350V410" stroke="#b23a2e" stroke-width="2"/>
+    <path d="M584 402L590 414L596 402" fill="none" stroke="#b23a2e" stroke-width="2"/>
+    <text x="590" y="432" text-anchor="middle" font-size="12" fill="#b23a2e">决定谁进来</text>
+  </g>
+
+  <!-- right: Salon des Refusés -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="660" y="120" font-size="18">落选者沙龙 / Salon des Refusés</text>
+    <rect x="660" y="136" width="480" height="320" fill="#efe9dc" stroke="#3d372f" stroke-width="1.6"/>
+
+    <!-- Manet's picnic, simplified -->
+    <g>
+      <rect x="690" y="170" width="220" height="150" fill="#cfdde2" stroke="#8a6b2f" stroke-width="3"/>
+      <rect x="704" y="184" width="192" height="122" fill="#d9c3b0"/>
+      <path d="M714 288C740 260 780 262 806 284L846 296V306H714Z" fill="#fffdf8" stroke="#3d372f" stroke-width="1.2"/>
+      <circle cx="740" cy="260" r="10" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+      <path d="M730 271H750L754 300H726Z" fill="#3f4a63" stroke="#3d372f" stroke-width="1.2"/>
+      <circle cx="804" cy="258" r="10" fill="#d9b99a" stroke="#3d372f" stroke-width="1.2"/>
+      <path d="M794 269H814L818 300H790Z" fill="#3d372f" stroke="#3d372f" stroke-width="1.2"/>
+      <path d="M760 240C780 232 800 240 812 256" stroke="#7d8a6a" stroke-width="4" fill="none"/>
+      <text x="740" y="338" font-size="12" fill="#2a2622">马奈《草地上的午餐》</text>
+    </g>
+
+    <!-- other rejected works -->
+    <g stroke="#8a6b2f" stroke-width="2" fill="#dfe8ec">
+      <rect x="940" y="170" width="170" height="100"/>
+      <rect x="940" y="286" width="170" height="150"/>
+    </g>
+    <g fill="#d9b3a8" opacity="0.7">
+      <rect x="952" y="182" width="146" height="76"/>
+      <rect x="952" y="298" width="146" height="126"/>
+    </g>
+    <text x="940" y="454" font-size="12" fill="#6b6258">其他被拒绝的画</text>
+
+    <!-- crowd -->
+    <g fill="#2a2622" opacity="0.8">
+      <circle cx="700" cy="420" r="7"/><path d="M693 428H707L710 456H690Z"/>
+      <circle cx="740" cy="424" r="7"/><path d="M733 432H747L750 456H730Z"/>
+      <circle cx="880" cy="420" r="7"/><path d="M873 428H887L890 456H870Z"/>
+      <circle cx="910" cy="426" r="6"/><path d="M904 433H916L918 456H902Z"/>
+    </g>
+  </g>
+
+  <text x="60" y="506" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">沙龙不是一堵墙，是一道门；谁决定谁进来，谁就被历史看见。</text>
+  <text x="60" y="530" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

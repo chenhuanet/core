@@ -1,0 +1,22 @@
+{
+  "article": "photography/craft/processes/albumen",
+  "site": "photography",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "cle-7d173373", "kind": "record", "record": "cle-7d173373", "role": "hero"},
+    {"id": "cle-3aefe8fa", "kind": "record", "record": "cle-3aefe8fa"},
+    {"id": "cle-cdf6856d", "kind": "record", "record": "cle-cdf6856d"},
+    {"id": "cle-d37e61b1", "kind": "record", "record": "cle-d37e61b1"},
+    {"id": "cle-09198f5b", "kind": "record", "record": "cle-09198f5b"},
+    {"id": "cle-71b3044d", "kind": "record", "record": "cle-71b3044d"},
+    {"id": "1860-taku", "kind": "record", "record": "1860-taku"},
+    {"id": "cle-834d396b", "kind": "record", "record": "cle-834d396b"},
+    {"id": "cle-125bbf04", "kind": "record", "record": "cle-125bbf04"},
+    {"id": "cle-9b9b6088", "kind": "record", "record": "cle-9b9b6088"},
+    {"id": "albumen-process", "kind": "diagram", "src": "/assets/diagrams/albumen-process.svg"},
+    {"id": "albumen-layers", "kind": "diagram", "src": "/assets/diagrams/albumen-layers.svg"}
+  ],
+  "gaps": [],
+  "notes": "第四篇试点改为蛋白印相：站内 65 张蛋白印相中选 9 张（Frith、Tripe、Disdéri、Burke、大沽炮台等）+ 2 张流程/截面示意图。原定 35mm 暂缓，站内缺 35mm 器材与胶片图，待采集工具完成后再写。"
+}

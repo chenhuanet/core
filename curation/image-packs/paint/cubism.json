@@ -1,0 +1,23 @@
+{
+  "article": "paint/history/movements/cubism",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-29",
+  "figures": [
+    {"id": "gris-portrait-of-picasso-1912", "kind": "record", "record": "gris-portrait-of-picasso-1912", "role": "hero"},
+    {"id": "cubist-viewpoints", "kind": "diagram", "src": "/assets/diagrams/cubist-viewpoints.svg"},
+    {"id": "gris-still-life-checked-tablecloth-1915", "kind": "record", "record": "gris-still-life-checked-tablecloth-1915"},
+    {"id": "collage-layers", "kind": "diagram", "src": "/assets/diagrams/collage-layers.svg"},
+    {"id": "gleizes-bathers-1912", "kind": "record", "record": "gleizes-bathers-1912"},
+    {"id": "leger-woman-in-blue-1912", "kind": "record", "record": "leger-woman-in-blue-1912"},
+    {"id": "delaunay-red-tower-1911", "kind": "record", "record": "delaunay-red-tower-1911"},
+    {"id": "picabia-udnie-1913", "kind": "record", "record": "picabia-udnie-1913"},
+    {"id": "la-fresnaye-conquest-air-1913", "kind": "record", "record": "la-fresnaye-conquest-air-1913"}
+  ],
+  "gaps": [
+    "毕加索、布拉克仍在版权期，本页未配他们的作品图；正文用文字交代其作用。",
+    "缺 1912–1914 年 papier collé 的实物记录；拼贴结构由示意图说明。",
+    "缺格莱兹《浴者》的展厅级高清局部；现有公版图为 1280×795。"
+  ],
+  "notes": "9 张图：1 张 hero + 6 张站内记录 + 2 张本站示意图；新增 6 条记录（格里斯静物、格莱兹浴者、莱热蓝衣女子、德劳内红塔、皮卡比亚乌德妮、拉弗雷内征服天空）。"
+}

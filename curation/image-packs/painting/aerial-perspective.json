@@ -1,0 +1,22 @@
+{
+  "article": "painting/craft/techniques/aerial-perspective",
+  "site": "painting",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "bruegel-hunters-in-snow-1565", "kind": "record", "record": "bruegel-hunters-in-snow-1565", "role": "hero"},
+    {"id": "fan-kuan-travelers-1025", "kind": "record", "record": "fan-kuan-travelers-1025"},
+    {"id": "buddhist-retreat-by-stream-and-mountains-960", "kind": "record", "record": "buddhist-retreat-by-stream-and-mountains-960"},
+    {"id": "huang-gongwang-fuchun-1350", "kind": "record", "record": "huang-gongwang-fuchun-1350"},
+    {"id": "wang-ximeng-thousand-li-1113", "kind": "record", "record": "wang-ximeng-thousand-li-1113"},
+    {"id": "vermeer-view-of-delft-1660", "kind": "record", "record": "vermeer-view-of-delft-1660"},
+    {"id": "turner-fighting-temeraire-1839", "kind": "record", "record": "turner-fighting-temeraire-1839"},
+    {"id": "el-greco-view-of-toledo-1600", "kind": "record", "record": "el-greco-view-of-toledo-1600"},
+    {"id": "cle-2015-517-1500", "kind": "record", "record": "cle-2015-517-1500"},
+    {"id": "cle-1980-188-1-1788", "kind": "record", "record": "cle-1980-188-1-1788"},
+    {"id": "friedrich-wanderer-1818", "kind": "record", "record": "friedrich-wanderer-1818"},
+    {"id": "aerial-perspective-layers", "kind": "diagram", "src": "/assets/diagrams/aerial-perspective-layers.svg"}
+  ],
+  "gaps": [],
+  "notes": "第三篇试点：11 张站内绘画 + 1 张空气透视示意图；含中国、朝鲜、日本、欧洲四地对照。"
+}

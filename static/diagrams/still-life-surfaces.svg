@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-label="示意图：铜、玻璃、陶釉和鱼皮四种材质对光的不同反应">
+  <rect width="1200" height="580" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">夏尔丹的表面：同一种光，四种接法</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">Chardin paints how copper, glass, glaze and fish skin each receive the same light.</text>
+  </g>
+
+  <!-- light source -->
+  <circle cx="72" cy="120" r="13" fill="#f2d27a" stroke="#b23a2e" stroke-width="1.2"/>
+  <g stroke="#b23a2e" stroke-width="1.2">
+    <path d="M72 100V92M72 140V148M52 120H44M92 120H100M58 106L52 100M86 134L92 140M86 106L92 100M58 134L52 140"/>
+  </g>
+  <text x="104" y="124" font-size="12" fill="#6b6258">光</text>
+
+  <!-- panel 1: copper -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="70" y="140" width="510" height="170" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="90" y="168" font-size="17" fill="#2a2622">铜 / copper</text>
+    <rect x="150" y="198" width="150" height="90" rx="8" fill="#b56a3a" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="140" y="190" width="170" height="16" rx="6" fill="#c97c4a" stroke="#3d372f" stroke-width="1.4"/>
+    <path d="M160 198C168 220 168 260 160 280" stroke="#f6dfb0" stroke-width="7" opacity="0.8" fill="none"/>
+    <path d="M280 210C286 230 286 260 280 276" stroke="#5a2f1c" stroke-width="6" opacity="0.6" fill="none"/>
+    <text x="330" y="220" font-size="14" fill="#2a2622">高光硬，边缘清楚</text>
+    <text x="330" y="244" font-size="13" fill="#6b6258">表面会反射周围的颜色</text>
+    <text x="330" y="268" font-size="13" fill="#6b6258">暗部里也有一块亮</text>
+  </g>
+
+  <!-- panel 2: glass -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="140" width="510" height="170" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="640" y="168" font-size="17" fill="#2a2622">玻璃 / glass</text>
+    <path d="M700 190H760V210L772 230V276H688V230L700 210Z" fill="#6f8f6a" opacity="0.55" stroke="#3d372f" stroke-width="1.4"/>
+    <rect x="718" y="178" width="24" height="16" fill="#c9a98a" stroke="#3d372f" stroke-width="1.2"/>
+    <path d="M704 214V270" stroke="#f6f2ea" stroke-width="5" opacity="0.9"/>
+    <path d="M760 214V270" stroke="#2a2622" stroke-width="3" opacity="0.5"/>
+    <text x="810" y="220" font-size="14" fill="#2a2622">透明，边缘亮</text>
+    <text x="810" y="244" font-size="13" fill="#6b6258">光穿过去，也留下一条白边</text>
+    <text x="810" y="268" font-size="13" fill="#6b6258">后面的事物被折了一下</text>
+  </g>
+
+  <!-- panel 3: ceramic -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="70" y="330" width="510" height="170" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="90" y="358" font-size="17" fill="#2a2622">陶釉 / glazed ceramic</text>
+    <path d="M150 400C150 384 170 376 196 376C222 376 242 384 242 400V430C242 452 222 466 196 466C170 466 150 452 150 430Z" fill="#e8dcc8" stroke="#3d372f" stroke-width="1.6"/>
+    <ellipse cx="182" cy="402" rx="20" ry="10" fill="#fffdf8" opacity="0.55"/>
+    <path d="M160 430C176 440 216 440 232 430" stroke="#c9bfae" stroke-width="2" fill="none"/>
+    <text x="290" y="404" font-size="14" fill="#2a2622">高光软，表面哑</text>
+    <text x="290" y="428" font-size="13" fill="#6b6258">亮部宽，边缘慢慢消失</text>
+    <text x="290" y="452" font-size="13" fill="#6b6258">不反射整个世界，只接住一片光</text>
+  </g>
+
+  <!-- panel 4: fish skin -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="330" width="510" height="170" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="640" y="358" font-size="17" fill="#2a2622">鱼皮 / fish skin</text>
+    <path d="M690 410C720 380 780 382 820 410C780 438 720 440 690 410Z" fill="#d9c3b0" stroke="#3d372f" stroke-width="1.5"/>
+    <path d="M820 410L846 394V426Z" fill="#c9a98a" stroke="#3d372f" stroke-width="1.2"/>
+    <g fill="#fffdf8">
+      <circle cx="716" cy="404" r="3"/><circle cx="732" cy="414" r="2.4"/><circle cx="750" cy="400" r="2.6"/>
+      <circle cx="768" cy="416" r="2.2"/><circle cx="788" cy="404" r="2.8"/><circle cx="806" cy="412" r="2"/>
+    </g>
+    <path d="M700 420C730 430 780 430 812 420" stroke="#b98a7a" stroke-width="2" fill="none" opacity="0.6"/>
+    <text x="880" y="404" font-size="14" fill="#2a2622">湿润，光斑碎</text>
+    <text x="880" y="428" font-size="13" fill="#6b6258">亮不是一片，是很多小点</text>
+    <text x="880" y="452" font-size="13" fill="#6b6258">表面越不平，光越碎</text>
+  </g>
+
+  <text x="60" y="540" font-size="14" fill="#2a2622" font-family="'Noto Serif SC','Songti SC',serif">夏尔丹不画“物体”，他画每种材质如何接住光。</text>
+  <text x="60" y="562" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

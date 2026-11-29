@@ -1,0 +1,24 @@
+{
+  "article": "paint/history/chapters/10-inner-theatre",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "boecklin-isle-of-the-dead-1883", "kind": "record", "record": "boecklin-isle-of-the-dead-1883", "role": "hero"},
+    {"id": "moreau-jupiter-semele-1895", "kind": "record", "record": "moreau-jupiter-semele-1895"},
+    {"id": "redon-vase-flowers-1905", "kind": "record", "record": "redon-vase-flowers-1905"},
+    {"id": "munch-evening-melancholy-1896", "kind": "record", "record": "munch-evening-melancholy-1896"},
+    {"id": "munch-the-scream-1893", "kind": "record", "record": "munch-the-scream-1893"},
+    {"id": "scream-wave", "kind": "diagram", "src": "/assets/diagrams/scream-wave.svg"},
+    {"id": "klimt-the-kiss-1908", "kind": "record", "record": "klimt-the-kiss-1908"},
+    {"id": "schiele-self-portrait-1912", "kind": "record", "record": "schiele-self-portrait-1912"},
+    {"id": "schiele-portrait-child-1916", "kind": "record", "record": "schiele-portrait-child-1916"},
+    {"id": "kirchner-street-berlin-1913", "kind": "record", "record": "kirchner-street-berlin-1913"},
+    {"id": "kirchner-wrestlers-circus-1909", "kind": "record", "record": "kirchner-wrestlers-circus-1909"},
+    {"id": "line-four-ways", "kind": "diagram", "src": "/assets/diagrams/line-four-ways.svg"},
+    {"id": "whistler-arrangement-grey-black-1871", "kind": "record", "record": "whistler-arrangement-grey-black-1871"},
+    {"id": "inner-stage", "kind": "diagram", "src": "/assets/diagrams/inner-stage.svg"}
+  ],
+  "gaps": [],
+  "notes": "14 张图：11 张站内记录 + 3 张本站示意图；其中蒙克《傍晚的忧郁 I》为手工上色木刻、席勒《儿童肖像》为纸本素描，题注已标明材质。全部有中英题注与许可信息。"
+}

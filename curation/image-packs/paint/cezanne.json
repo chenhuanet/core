@@ -1,0 +1,19 @@
+{
+  "article": "paint/history/artists/cezanne",
+  "site": "paint",
+  "tier": "B",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "cezanne-card-players-1892", "kind": "record", "record": "cezanne-card-players-1892", "role": "hero"},
+    {"id": "cezanne-the-brook-1898", "kind": "record", "record": "cezanne-the-brook-1898"},
+    {"id": "cezanne-still-life-apples-1894", "kind": "record", "record": "cezanne-still-life-apples-1894"},
+    {"id": "cezanne-passage", "kind": "diagram", "src": "/assets/diagrams/cezanne-passage.svg"},
+    {"id": "cezanne-mont-sainte-victoire-1904", "kind": "record", "record": "cezanne-mont-sainte-victoire-1904"},
+    {"id": "cezanne-large-bathers-1906", "kind": "record", "record": "cezanne-large-bathers-1906"}
+  ],
+  "gaps": [
+    "缺塞尚早期“暗色时期”作品记录图，正文只用文字交代。",
+    "缺《大浴女》水彩习作与圣维克多山系列其他版本，后续可补 2–3 张。"
+  ],
+  "notes": "6 张图：5 张站内记录 + 1 张本站示意图；新增 3 条记录（玩牌者、静物苹果、大浴女）。"
+}

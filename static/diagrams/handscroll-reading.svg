@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="示意图：长卷的观看方式">
+  <rect width="1200" height="520" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">长卷怎么读</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">How to read a handscroll: one arm's length at a time.</text>
+  </g>
+
+  <!-- table -->
+  <rect x="60" y="150" width="1080" height="220" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.4"/>
+  <!-- scroll paper -->
+  <rect x="120" y="180" width="880" height="160" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.4"/>
+  <!-- landscape section -->
+  <path d="M300 320L380 240L450 300L520 220L600 300L680 250L760 320Z" fill="#b9c6cf" opacity="0.75"/>
+  <path d="M300 320H760" stroke="#6b6258" stroke-width="1.2"/>
+  <path d="M300 330H760" stroke="#6b6258" stroke-width="1"/>
+  <!-- colophon block -->
+  <rect x="150" y="200" width="110" height="110" fill="none" stroke="#8a6b2f" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="205" y="250" text-anchor="middle" font-size="12" fill="#6b6258">题跋</text>
+  <text x="205" y="268" text-anchor="middle" font-size="11" fill="#6b6258">colophons</text>
+  <!-- seals -->
+  <g fill="#b23a2e">
+    <rect x="170" y="318" width="14" height="14"/><rect x="196" y="318" width="14" height="14"/>
+    <rect x="780" y="190" width="14" height="14"/><rect x="806" y="190" width="14" height="14"/>
+  </g>
+  <text x="820" y="240" font-size="12" fill="#b23a2e">印章 / seals</text>
+  <!-- roll at right -->
+  <rect x="1000" y="170" width="34" height="180" fill="#d9cbb4" stroke="#3d372f" stroke-width="1.4"/>
+  <path d="M1000 200H1034M1000 230H1034M1000 260H1034M1000 290H1034M1000 320H1034" stroke="#8a6b2f" stroke-width="1"/>
+  <text x="1000" y="380" font-size="12" fill="#6b6258">卷轴 / roll</text>
+  <!-- reading direction -->
+  <path d="M960 400H220" stroke="#b23a2e" stroke-width="2"/>
+  <path d="M230 394L216 400L230 406" fill="none" stroke="#b23a2e" stroke-width="2"/>
+  <text x="600" y="426" text-anchor="middle" font-size="13" fill="#b23a2e">从右向左，一次展开一臂 / right to left, one arm's length at a time</text>
+  <!-- hands -->
+  <path d="M180 360C190 348 210 348 220 360" fill="none" stroke="#3d372f" stroke-width="3"/>
+  <path d="M940 360C950 348 970 348 980 360" fill="none" stroke="#3d372f" stroke-width="3"/>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="476" font-size="14" fill="#2a2622">长卷不是一眼看完的画，是一段时间：展开、停下、读字、再展开。</text>
+    <text x="60" y="498" font-size="11" fill="#6b6258">A handscroll is not seen at once; it is time: unroll, pause, read, unroll.</text>
+    <text x="1140" y="476" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

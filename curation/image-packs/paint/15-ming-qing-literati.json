@@ -1,0 +1,25 @@
+{
+  "article": "paint/history/chapters/15-ming-qing-literati",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "shen-zhou-loft-mount-lu-1467", "kind": "record", "record": "shen-zhou-loft-mount-lu-1467", "role": "hero"},
+    {"id": "twelve-views-of-tiger-hill-1491", "kind": "record", "record": "twelve-views-of-tiger-hill-1491"},
+    {"id": "the-pine-retreat-from-twelve-views-of-tiger-hill-suzhou-1491", "kind": "record", "record": "the-pine-retreat-from-twelve-views-of-tiger-hill-suzhou-1491"},
+    {"id": "the-sword-spring-tiger-hill-from-twelve-views-of-tiger-hill-su-1491", "kind": "record", "record": "the-sword-spring-tiger-hill-from-twelve-views-of-tiger-hill-su-1491"},
+    {"id": "album-sequence", "kind": "diagram", "src": "/assets/diagrams/album-sequence.svg"},
+    {"id": "portrait-of-an-qi-1715", "kind": "record", "record": "portrait-of-an-qi-1715"},
+    {"id": "xu-wei-grapes-1580", "kind": "record", "record": "xu-wei-grapes-1580"},
+    {"id": "landscape-after-ni-zan-1707", "kind": "record", "record": "landscape-after-ni-zan-1707"},
+    {"id": "fang-transformation", "kind": "diagram", "src": "/assets/diagrams/fang-transformation.svg"},
+    {"id": "cle-2025-123-1700", "kind": "record", "record": "cle-2025-123-1700"},
+    {"id": "copybook-page", "kind": "diagram", "src": "/assets/diagrams/copybook-page.svg"},
+    {"id": "album-of-landscape-paintings-illustrating-old-poems-three-big--1745", "kind": "record", "record": "album-of-landscape-paintings-illustrating-old-poems-three-big--1745"},
+    {"id": "five-pine-trees-1747", "kind": "record", "record": "five-pine-trees-1747"},
+    {"id": "shitao-thirty-six-peaks-1705", "kind": "record", "record": "shitao-thirty-six-peaks-1705"},
+    {"id": "castiglione-hundred-horses-1728", "kind": "record", "record": "castiglione-hundred-horses-1728"}
+  ],
+  "gaps": [],
+  "notes": "15 张图：12 张站内记录 + 3 张本站示意图。以沈周两件作品起头（寿礼与册页），接安岐肖像的题跋网络、徐渭的墨葡萄、王原祁的仿古、芥子园画谱、扬州市场、石涛与郎世宁；示意图补足册页结构、仿古的三个动作与画谱的单元教学。"
+}

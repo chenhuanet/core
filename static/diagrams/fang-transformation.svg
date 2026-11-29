@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="示意图：倪瓒的空疏构图与王原祁的积染变体">
+  <rect width="1200" height="560" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">仿古：借骨架，不借手</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">After Ni Zan: keep the structure, change the brush.</text>
+  </g>
+
+  <!-- left: Ni Zan -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="110" width="470" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="80" y="140" font-size="17">倪瓒：一河两岸</text>
+    <text x="80" y="162" font-size="12" fill="#6b6258">sparse：树、水、远山，大片空白</text>
+    <rect x="80" y="180" width="430" height="210" fill="#f6f2ea"/>
+    <!-- distant hill -->
+    <path d="M330 252Q390 214 450 252Z" fill="#e8dfd0" stroke="#3d372f" stroke-width="1.4"/>
+    <!-- river -->
+    <path d="M90 250H500" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <path d="M90 340H500" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <text x="120" y="300" font-size="12" fill="#b23a2e">一河</text>
+    <text x="430" y="330" font-size="12" fill="#b23a2e">两岸</text>
+    <!-- foreground bank -->
+    <rect x="80" y="340" width="430" height="50" fill="#e8dfd0"/>
+    <path d="M80 340H510" stroke="#3d372f" stroke-width="1.4"/>
+    <!-- sparse trees -->
+    <g stroke="#3d372f" stroke-width="2" fill="none">
+      <path d="M140 340V276M140 300L126 288M140 310L154 296"/>
+      <path d="M200 340V264M200 292L184 280M200 304L216 288"/>
+      <path d="M260 340V282M260 304L246 292M260 314L274 300"/>
+    </g>
+    <g fill="#3d372f">
+      <circle cx="126" cy="286" r="1.6"/><circle cx="154" cy="294" r="1.6"/><circle cx="184" cy="278" r="1.6"/>
+      <circle cx="216" cy="286" r="1.6"/><circle cx="246" cy="290" r="1.6"/><circle cx="274" cy="298" r="1.6"/>
+    </g>
+    <!-- pavilion -->
+    <path d="M330 340V318H370V340M322 318L350 302L378 318" fill="none" stroke="#3d372f" stroke-width="1.6"/>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#b23a2e" stroke-width="1.6" fill="#b23a2e">
+    <path d="M542 220H650"/><path d="M652 220L644 216V224Z"/>
+    <path d="M542 280H650"/><path d="M652 280L644 276V284Z"/>
+    <path d="M542 340H650"/><path d="M652 340L644 336V344Z"/>
+  </g>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#b23a2e" font-size="12.5">
+    <text x="552" y="212">取势</text>
+    <text x="552" y="272">换皴</text>
+    <text x="552" y="332">积染</text>
+  </g>
+
+  <!-- right: Wang Yuanqi -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="670" y="110" width="470" height="300" fill="#efe9dc" stroke="#c9bfae" stroke-width="1.2"/>
+    <text x="690" y="140" font-size="17">王原祁：同一骨架，填满</text>
+    <text x="690" y="162" font-size="12" fill="#6b6258">dense：加皴、积染，空白变成山石</text>
+    <rect x="690" y="180" width="430" height="210" fill="#f6f2ea"/>
+    <!-- mountain mass -->
+    <path d="M840 280L890 214L930 186L972 206L1010 180L1050 216L1080 280Z" fill="#d9c3a0" stroke="#3d372f" stroke-width="1.4"/>
+    <g fill="none" stroke="#8a6a4a" stroke-width="1.1" opacity="0.8">
+      <path d="M870 260Q900 238 930 252T990 246T1050 258"/>
+      <path d="M860 274Q900 258 940 268T1010 264T1070 274"/>
+      <path d="M890 226Q920 210 950 220T1010 214"/>
+      <path d="M930 200Q950 218 970 208T1005 214"/>
+    </g>
+    <path d="M820 280L840 262L870 280Z" fill="#c9b38a" stroke="#3d372f" stroke-width="1.2"/>
+    <!-- river -->
+    <path d="M700 250H1100" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <path d="M700 340H1100" stroke="#b23a2e" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <g stroke="#8a8064" stroke-width="1" opacity="0.7">
+      <path d="M720 286H820M740 300H840M760 314H860M780 326H880"/>
+    </g>
+    <!-- foreground bank -->
+    <rect x="690" y="340" width="430" height="50" fill="#d9c3a0"/>
+    <path d="M690 340H1120" stroke="#3d372f" stroke-width="1.4"/>
+    <!-- dense trees -->
+    <g stroke="#3d372f" stroke-width="2.4" fill="none">
+      <path d="M730 340V270M730 300L714 288M730 312L746 298"/>
+      <path d="M780 340V258M780 292L762 278M780 306L798 288"/>
+      <path d="M830 340V276M830 302L812 290M830 314L848 300"/>
+    </g>
+    <g fill="#3d372f" opacity="0.85">
+      <circle cx="716" cy="284" r="3"/><circle cx="744" cy="294" r="3"/><circle cx="760" cy="276" r="3"/>
+      <circle cx="800" cy="284" r="3"/><circle cx="812" cy="288" r="3"/><circle cx="846" cy="298" r="3"/>
+    </g>
+    <!-- pavilion -->
+    <path d="M900 340V320H940V340M892 320L920 304L948 320" fill="none" stroke="#3d372f" stroke-width="1.6"/>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="450" font-size="14" fill="#2a2622">仿古不是复制：题识写明所仿之人，画面却必须看出自己的手。</text>
+    <text x="60" y="474" font-size="11" fill="#6b6258">After the ancients is not copying: the inscription names the model; the surface must show your own hand.</text>
+    <text x="1140" y="450" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

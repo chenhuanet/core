@@ -1,0 +1,23 @@
+{
+  "article": "paint/history/movements/baroque",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "velazquez-las-meninas-1656", "kind": "record", "record": "velazquez-las-meninas-1656", "role": "hero"},
+    {"id": "caravaggio-calling-of-matthew-1600", "kind": "record", "record": "caravaggio-calling-of-matthew-1600"},
+    {"id": "tenebrism", "kind": "diagram", "src": "/assets/diagrams/tenebrism.svg"},
+    {"id": "caravaggio-judith-1599", "kind": "record", "record": "caravaggio-judith-1599"},
+    {"id": "artemisia-judith-1620", "kind": "record", "record": "artemisia-judith-1620"},
+    {"id": "rubens-descent-from-cross-1614", "kind": "record", "record": "rubens-descent-from-cross-1614"},
+    {"id": "rembrandt-night-watch-1642", "kind": "record", "record": "rembrandt-night-watch-1642"},
+    {"id": "vermeer-view-of-delft-1660", "kind": "record", "record": "vermeer-view-of-delft-1660"},
+    {"id": "vermeer-girl-pearl-earring-1665", "kind": "record", "record": "vermeer-girl-pearl-earring-1665"},
+    {"id": "poussin-holy-family-steps-1648", "kind": "record", "record": "poussin-holy-family-steps-1648"}
+  ],
+  "gaps": [
+    "缺贝尼尼雕塑与波罗米尼建筑的站内记录；本页只用绘画，建筑与雕塑留到后续扩展。",
+    "缺鲁本斯工作室分工的细节图或手稿；后续可补一张工作室示意图。"
+  ],
+  "notes": "10 张图：9 张站内记录 + 1 张本站示意图；覆盖意大利、佛兰德斯、西班牙、荷兰、法国五地。"
+}

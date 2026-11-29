@@ -1,0 +1,23 @@
+{
+  "article": "paint/history/chapters/17-modernism-fracture",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "matisse-luxe-calme-volupte-1904", "kind": "record", "record": "matisse-luxe-calme-volupte-1904", "role": "hero"},
+    {"id": "manifesto-map", "kind": "diagram", "src": "/assets/diagrams/manifesto-map.svg"},
+    {"id": "boccioni-movement-1900", "kind": "record", "record": "boccioni-movement-1900"},
+    {"id": "kirchner-street-berlin-1913", "kind": "record", "record": "kirchner-street-berlin-1913"},
+    {"id": "delaunay-eiffel-tower-1911", "kind": "record", "record": "delaunay-eiffel-tower-1911"},
+    {"id": "lissitzky-beat-whites-red-wedge-1919", "kind": "record", "record": "lissitzky-beat-whites-red-wedge-1919"},
+    {"id": "schwitters-little-dance-1920", "kind": "record", "record": "schwitters-little-dance-1920"},
+    {"id": "collage-layers", "kind": "diagram", "src": "/assets/diagrams/collage-layers.svg"},
+    {"id": "klee-tightrope-walker-1923", "kind": "record", "record": "klee-tightrope-walker-1923"},
+    {"id": "modigliani-portrait-woman-1917", "kind": "record", "record": "modigliani-portrait-woman-1917"},
+    {"id": "xu-beihong-tianheng-five-hundred-1930", "kind": "record", "record": "xu-beihong-tianheng-five-hundred-1930"},
+    {"id": "kirchner-mountain-landscape-1918", "kind": "record", "record": "kirchner-mountain-landscape-1918"},
+    {"id": "fracture-grid", "kind": "diagram", "src": "/assets/diagrams/fracture-grid.svg"}
+  ],
+  "gaps": [],
+  "notes": "13 张图：10 张站内记录 + 3 张本站示意图。以马蒂斯的色彩为起点，接波丘尼与基尔希纳的城市、德劳内的光、利西茨基与施维特斯的印刷材料、克利的线、莫迪利亚尼的面具、徐悲鸿的国家叙事，最后以基尔希纳的山景与 1937 年堕落艺术展收束；示意图补足运动地图、拼贴层与四种裂解。"
+}

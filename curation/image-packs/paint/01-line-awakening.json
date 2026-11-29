@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/chapters/01-line-awakening",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "gu-kaizhi-admonitions-scroll-400", "kind": "record", "record": "gu-kaizhi-admonitions-scroll-400", "role": "hero"},
+    {"id": "buddhist-retreat-by-stream-and-mountains-960", "kind": "record", "record": "buddhist-retreat-by-stream-and-mountains-960"},
+    {"id": "handscroll-viewing", "kind": "diagram", "src": "/assets/diagrams/handscroll-viewing.svg"},
+    {"id": "fan-kuan-travelers-1025", "kind": "record", "record": "fan-kuan-travelers-1025"},
+    {"id": "zhang-zeduan-qingming-scroll-1100", "kind": "record", "record": "zhang-zeduan-qingming-scroll-1100"},
+    {"id": "wang-ximeng-thousand-li-1113", "kind": "record", "record": "wang-ximeng-thousand-li-1113"},
+    {"id": "listening-to-the-qin-zither-1150", "kind": "record", "record": "listening-to-the-qin-zither-1150"},
+    {"id": "cottages-in-a-misty-grove-in-autumn-1117", "kind": "record", "record": "cottages-in-a-misty-grove-in-autumn-1117"},
+    {"id": "drinking-in-the-moonlight-1189", "kind": "record", "record": "drinking-in-the-moonlight-1189"},
+    {"id": "muqi-dragon-1260", "kind": "record", "record": "muqi-dragon-1260"},
+    {"id": "huang-gongwang-fuchun-1350", "kind": "record", "record": "huang-gongwang-fuchun-1350"},
+    {"id": "ni-zan-woods-valleys-1355", "kind": "record", "record": "ni-zan-woods-valleys-1355"}
+  ],
+  "gaps": [],
+  "notes": "首篇试点：10 张站内图 + 1 张手卷示意图；无外部采集。"
+}

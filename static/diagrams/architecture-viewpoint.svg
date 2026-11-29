@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-label="示意图：同一栋建筑的三个视点——正面、斜角、仰拍">
+  <rect width="1200" height="470" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="52" font-size="24">同一栋建筑，三个视点</text>
+    <text x="60" y="80" font-size="15" fill="#6b6258">What changes is not the building but where the camera stands.</text>
+  </g>
+  <g stroke="#c9bfae" stroke-width="2" fill="none">
+    <rect x="60" y="110" width="340" height="270" rx="8" fill="#fffdf8"/>
+    <rect x="430" y="110" width="340" height="270" rx="8" fill="#fffdf8"/>
+    <rect x="800" y="110" width="340" height="270" rx="8" fill="#fffdf8"/>
+  </g>
+
+  <!-- panel 1: frontal -->
+  <g>
+    <line x1="84" y1="340" x2="376" y2="340" stroke="#b9ae9c" stroke-width="2"/>
+    <rect x="150" y="168" width="200" height="172" fill="#efe7d8" stroke="#3d372f" stroke-width="2"/>
+    <line x1="142" y1="176" x2="358" y2="176" stroke="#3d372f" stroke-width="2.5"/>
+    <g stroke="#8d8375" stroke-width="1.6">
+      <path d="M182 200v56M230 200v56M278 200v56M326 200v56"/>
+      <path d="M182 284v40M230 284v40M278 284v40M326 284v40"/>
+    </g>
+    <path d="M130 340v-22h240v22" stroke="#b23a2e" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+    <circle cx="250" cy="356" r="4" fill="#b23a2e"/>
+    <text x="250" y="380" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="15" fill="#b23a2e">视点居中，水平线在中间</text>
+    <text x="230" y="428" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="18" fill="#2a2622">正面 · 纪念碑</text>
+    <text x="230" y="452" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="13" fill="#6b6258">symmetry reads as an institution</text>
+  </g>
+
+  <!-- panel 2: oblique -->
+  <g>
+    <line x1="454" y1="340" x2="746" y2="340" stroke="#b9ae9c" stroke-width="2"/>
+    <polygon points="520,190 640,190 640,340 520,340" fill="#efe7d8" stroke="#3d372f" stroke-width="2"/>
+    <polygon points="640,190 710,166 710,316 640,340" fill="#e2d8c6" stroke="#3d372f" stroke-width="2"/>
+    <g stroke="#8d8375" stroke-width="1.6">
+      <path d="M556 212v104M592 212v104M628 212v104"/>
+      <path d="M652 200v112M678 190v116M702 180v118"/>
+    </g>
+    <path d="M470 340h40l14-14h28" stroke="#3d372f" stroke-width="2" fill="none"/>
+    <path d="M470 340v-16h40v-14" stroke="#3d372f" stroke-width="1.6" fill="none"/>
+    <circle cx="482" cy="316" r="4" fill="#b23a2e"/>
+    <text x="482" y="304" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="13" fill="#b23a2e">街道</text>
+    <text x="600" y="380" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="15" fill="#b23a2e">视点偏移，侧面进入画面</text>
+    <text x="600" y="428" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="18" fill="#2a2622">斜角 · 街道</text>
+    <text x="600" y="452" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="13" fill="#6b6258">the building sits in a street</text>
+  </g>
+
+  <!-- panel 3: low angle -->
+  <g>
+    <line x1="824" y1="352" x2="1116" y2="352" stroke="#b9ae9c" stroke-width="2"/>
+    <polygon points="890,352 1010,352 1044,150 856,150" fill="#efe7d8" stroke="#3d372f" stroke-width="2"/>
+    <g stroke="#8d8375" stroke-width="1.6">
+      <path d="M906 344l-16-176M950 344l-6-184M990 344l6-184M1030 344l20-176"/>
+      <path d="M880 236h104M870 300h124" stroke-dasharray="5 5" stroke-opacity="0.6"/>
+    </g>
+    <circle cx="950" cy="386" r="4" fill="#b23a2e"/>
+    <text x="950" y="406" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="13" fill="#b23a2e">视点很低，垂直线向上收</text>
+    <text x="946" y="428" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="18" fill="#2a2622">仰拍 · 权力</text>
+    <text x="946" y="452" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="13" fill="#6b6258">converging lines read as height</text>
+  </g>
+</svg>

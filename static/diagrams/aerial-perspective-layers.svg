@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="示意图：空气透视的三层距离，越远对比越弱、颜色越淡越偏蓝">
+  <rect width="1200" height="500" fill="#f6f2ea"/>
+  <defs>
+    <clipPath id="frame">
+      <rect x="60" y="100" width="1080" height="280" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="52" font-size="24">空气透视：退一层，少一点对比</text>
+    <text x="60" y="80" font-size="15" fill="#6b6258">Each step back costs contrast, saturation and a sharp edge.</text>
+  </g>
+
+  <g clip-path="url(#frame)">
+    <rect x="60" y="100" width="1080" height="280" fill="#e7edf0"/>
+    <polygon points="60,300 180,215 300,255 430,175 560,235 700,190 840,245 980,200 1140,260 1140,380 60,380" fill="#b7c6cd"/>
+    <polygon points="60,330 200,275 340,305 480,250 620,300 760,262 900,310 1050,270 1140,300 1140,380 60,380" fill="#7f8f88"/>
+    <polygon points="60,365 160,330 300,350 420,315 560,352 700,325 860,355 1000,330 1140,350 1140,380 60,380" fill="#45403a"/>
+    <rect x="60" y="362" width="1080" height="18" fill="#2b2721"/>
+  </g>
+  <rect x="60" y="100" width="1080" height="280" rx="8" fill="none" stroke="#c9bfae" stroke-width="2"/>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="15" fill="#2a2622">
+    <circle cx="170" cy="348" r="14" fill="#f6f2ea" stroke="#2b2721" stroke-width="1.5"/>
+    <text x="170" y="353" text-anchor="middle">近</text>
+    <circle cx="490" cy="312" r="14" fill="#f6f2ea" stroke="#45403a" stroke-width="1.5"/>
+    <text x="490" y="317" text-anchor="middle">中</text>
+    <circle cx="830" cy="228" r="14" fill="#f6f2ea" stroke="#7f8f88" stroke-width="1.5"/>
+    <text x="830" y="233" text-anchor="middle">远</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="414" width="24" height="24" rx="4" fill="#2b2721"/>
+    <text x="96" y="433" font-size="16" fill="#2a2622">近景</text>
+    <text x="96" y="456" font-size="13" fill="#6b6258">饱和、深、边缘实，细节都在</text>
+
+    <rect x="440" y="414" width="24" height="24" rx="4" fill="#7f8f88"/>
+    <text x="476" y="433" font-size="16" fill="#2a2622">中景</text>
+    <text x="476" y="456" font-size="13" fill="#6b6258">对比减弱，颜色开始发灰</text>
+
+    <rect x="820" y="414" width="24" height="24" rx="4" fill="#b7c6cd"/>
+    <text x="856" y="433" font-size="16" fill="#2a2622">远景</text>
+    <text x="856" y="456" font-size="13" fill="#6b6258">淡、偏蓝、边缘虚，几乎没细节</text>
+  </g>
+</svg>

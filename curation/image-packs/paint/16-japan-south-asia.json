@@ -1,0 +1,26 @@
+{
+  "article": "paint/history/chapters/16-japan-south-asia",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "poem-card-from-the-shinkokin-wakashu-new-collection-of-japanes-1606", "kind": "record", "record": "poem-card-from-the-shinkokin-wakashu-new-collection-of-japanes-1606", "role": "hero"},
+    {"id": "crossing-at-sano-1600", "kind": "record", "record": "crossing-at-sano-1600"},
+    {"id": "summer-and-winter-landscapes-1607", "kind": "record", "record": "summer-and-winter-landscapes-1607"},
+    {"id": "winter-and-summer-flowers-1595", "kind": "record", "record": "winter-and-summer-flowers-1595"},
+    {"id": "screen-panels", "kind": "diagram", "src": "/assets/diagrams/screen-panels.svg"},
+    {"id": "cle-1980-188-1-1788", "kind": "record", "record": "cle-1980-188-1-1788"},
+    {"id": "kamisaka-chrysanthemum-boy-1909", "kind": "record", "record": "kamisaka-chrysanthemum-boy-1909"},
+    {"id": "the-donkey-in-a-tiger-s-skin-reveals-his-identity-by-braying-a-1555", "kind": "record", "record": "the-donkey-in-a-tiger-s-skin-reveals-his-identity-by-braying-a-1555"},
+    {"id": "akbar-supervising-the-capture-of-wild-elephants-at-malwa-in-15-1596", "kind": "record", "record": "akbar-supervising-the-capture-of-wild-elephants-at-malwa-in-15-1596"},
+    {"id": "page-layers", "kind": "diagram", "src": "/assets/diagrams/page-layers.svg"},
+    {"id": "a-courtier-possibly-khan-alam-holding-a-spinel-and-a-deccan-sw-1600", "kind": "record", "record": "a-courtier-possibly-khan-alam-holding-a-spinel-and-a-deccan-sw-1600"},
+    {"id": "cle-2013-331-1640", "kind": "record", "record": "cle-2013-331-1640"},
+    {"id": "cle-2018-145-1710", "kind": "record", "record": "cle-2018-145-1710"},
+    {"id": "cle-1973-104-1785", "kind": "record", "record": "cle-1973-104-1785"},
+    {"id": "cle-1989-340-1795", "kind": "record", "record": "cle-1989-340-1795"},
+    {"id": "workshop-hands", "kind": "diagram", "src": "/assets/diagrams/workshop-hands.svg"}
+  ],
+  "gaps": [],
+  "notes": "16 张图：13 张站内记录 + 3 张本站示意图。日本部分用和歌卡、宗达、狩野尚信、海北友松、谷文晁与神坂雪佳串起卡片—屏风—工坊—设计；南亚部分用《鹦鹉记》《阿克巴纪事》、戈瓦尔丹、比奇特尔、梅瓦尔、帕哈里与洒红节串起书页—肖像—地方宫廷。示意图补足屏风结构、页面分层与两条工坊链。"
+}

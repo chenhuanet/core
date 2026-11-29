@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/chapters/14-new-world-fable",
+  "site": "paint",
+  "tier": "S",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "wood-american-gothic-1930", "kind": "record", "record": "wood-american-gothic-1930", "role": "hero"},
+    {"id": "new-world-timeline", "kind": "diagram", "src": "/assets/diagrams/new-world-timeline.svg"},
+    {"id": "auto-d49e9fd0", "kind": "record", "record": "auto-d49e9fd0"},
+    {"id": "auto-256d170f", "kind": "record", "record": "auto-256d170f"},
+    {"id": "still-life-order", "kind": "diagram", "src": "/assets/diagrams/still-life-order.svg"},
+    {"id": "whistler-arrangement-grey-black-1871", "kind": "record", "record": "whistler-arrangement-grey-black-1871"},
+    {"id": "sargent-madame-x-1884", "kind": "record", "record": "sargent-madame-x-1884"},
+    {"id": "posada-calavera-catrina-1910", "kind": "record", "record": "posada-calavera-catrina-1910"},
+    {"id": "posada-jesus-negrete-1910", "kind": "record", "record": "posada-jesus-negrete-1910"},
+    {"id": "posada-frivolous-frog-1910", "kind": "record", "record": "posada-frivolous-frog-1910"},
+    {"id": "sheeler-church-street-el-1920", "kind": "record", "record": "sheeler-church-street-el-1920"},
+    {"id": "gothic-geometry", "kind": "diagram", "src": "/assets/diagrams/gothic-geometry.svg"}
+  ],
+  "gaps": [],
+  "notes": "12 张图：9 张站内记录 + 3 张本站示意图。站内新大陆记录集中在伍德、萨金特、惠斯勒、希勒、波萨达与两张美国静物；示意图补足五地点时间线、静物密度对比与《美国哥特式》的重复结构。"
+}

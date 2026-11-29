@@ -1,0 +1,24 @@
+{
+  "article": "paint/history/movements/post-impressionism",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "seurat-grande-jatte-1886", "kind": "record", "record": "seurat-grande-jatte-1886", "role": "hero"},
+    {"id": "pointillism-dots", "kind": "diagram", "src": "/assets/diagrams/pointillism-dots.svg"},
+    {"id": "van-gogh-sunflowers-1888", "kind": "record", "record": "van-gogh-sunflowers-1888"},
+    {"id": "van-gogh-bedroom-1888", "kind": "record", "record": "van-gogh-bedroom-1888"},
+    {"id": "van-gogh-starry-night-1889", "kind": "record", "record": "van-gogh-starry-night-1889"},
+    {"id": "gauguin-vision-sermon-1888", "kind": "record", "record": "gauguin-vision-sermon-1888"},
+    {"id": "gauguin-where-do-we-come-from-1898", "kind": "record", "record": "gauguin-where-do-we-come-from-1898"},
+    {"id": "toulouse-lautrec-moulin-rouge-1895", "kind": "record", "record": "toulouse-lautrec-moulin-rouge-1895"},
+    {"id": "cezanne-the-brook-1898", "kind": "record", "record": "cezanne-the-brook-1898"},
+    {"id": "cezanne-mont-sainte-victoire-1904", "kind": "record", "record": "cezanne-mont-sainte-victoire-1904"},
+    {"id": "four-answers", "kind": "diagram", "src": "/assets/diagrams/four-answers.svg"}
+  ],
+  "gaps": [
+    "缺西涅克、贝尔纳等同期画家的站内记录图；正文只用文字提及。",
+    "缺修拉《大碗岛》的素描与油画草图，无法展示制作过程；后续可补 1–2 张。"
+  ],
+  "notes": "11 张图：9 张站内记录 + 2 张本站示意图；新增 3 条记录（洛特雷克、梵高卧室、高更布道幻象）。"
+}

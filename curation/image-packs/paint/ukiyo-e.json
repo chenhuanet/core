@@ -1,0 +1,22 @@
+{
+  "article": "paint/history/movements/ukiyo-e",
+  "site": "paint",
+  "tier": "A",
+  "updated": "2026-11-28",
+  "figures": [
+    {"id": "hokusai-great-wave-1831", "kind": "record", "record": "hokusai-great-wave-1831", "role": "hero"},
+    {"id": "ukiyo-e-production", "kind": "diagram", "src": "/assets/diagrams/ukiyo-e-production.svg"},
+    {"id": "hokusai-south-wind-clear-sky-1831", "kind": "record", "record": "hokusai-south-wind-clear-sky-1831"},
+    {"id": "hokusai-rain-below-mountain-1832", "kind": "record", "record": "hokusai-rain-below-mountain-1832"},
+    {"id": "hiroshige-shono-driving-rain-1833", "kind": "record", "record": "hiroshige-shono-driving-rain-1833"},
+    {"id": "hiroshige-sudden-shower-1857", "kind": "record", "record": "hiroshige-sudden-shower-1857"},
+    {"id": "hiroshige-moon-viewing-promontory-1857", "kind": "record", "record": "hiroshige-moon-viewing-promontory-1857"},
+    {"id": "utamaro-three-beauties-1793", "kind": "record", "record": "utamaro-three-beauties-1793"},
+    {"id": "sharaku-otani-tokuji-1794", "kind": "record", "record": "sharaku-otani-tokuji-1794"}
+  ],
+  "gaps": [
+    "缺春信、清长等早期锦绘与清长作品；后续可补 2–3 张。",
+    "缺版画制作工序的实拍图（雕版、摺印），现以示意图代替。"
+  ],
+  "notes": "9 张图：8 张站内记录 + 1 张本站示意图；新增 3 条记录（北斋《山下的雨》、广重《月见台》、写乐《大谷德次》）。"
+}

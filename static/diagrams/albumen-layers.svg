@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="示意图：蛋白照片的截面结构，银影像位于蛋清层表面">
+  <rect width="1200" height="420" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">一张蛋白照片的截面</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">The image sits on the surface, not inside the paper. That explains both its detail and its damage.</text>
+  </g>
+
+  <defs>
+    <marker id="larrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#b23a2e"/>
+    </marker>
+  </defs>
+
+  <!-- layers -->
+  <rect x="100" y="312" width="600" height="54" fill="#d9c9a8" stroke="#b9a888" stroke-width="1.5"/>
+  <rect x="100" y="212" width="600" height="100" fill="#f0e7d3" stroke="#cbbfa6" stroke-width="1.5"/>
+  <rect x="100" y="194" width="600" height="18" fill="#faf0d9" stroke="#cbbfa6" stroke-width="1.5"/>
+  <line x1="100" y1="194" x2="700" y2="194" stroke="#3d372f" stroke-width="2"/>
+
+  <!-- silver particles -->
+  <g fill="#4a3a2a">
+    <circle cx="130" cy="197" r="1.8"/><circle cx="148" cy="196" r="1.6"/><circle cx="166" cy="198" r="2"/>
+    <circle cx="190" cy="196" r="1.7"/><circle cx="214" cy="197" r="1.9"/><circle cx="238" cy="196" r="1.6"/>
+    <circle cx="262" cy="198" r="1.8"/><circle cx="286" cy="196" r="1.7"/><circle cx="310" cy="197" r="2"/>
+    <circle cx="334" cy="196" r="1.6"/><circle cx="358" cy="198" r="1.9"/><circle cx="382" cy="196" r="1.7"/>
+    <circle cx="406" cy="197" r="1.8"/><circle cx="430" cy="196" r="1.6"/><circle cx="454" cy="198" r="2"/>
+    <circle cx="478" cy="196" r="1.7"/><circle cx="502" cy="197" r="1.9"/><circle cx="526" cy="196" r="1.6"/>
+    <circle cx="550" cy="198" r="1.8"/><circle cx="574" cy="196" r="1.7"/><circle cx="598" cy="197" r="2"/>
+    <circle cx="622" cy="196" r="1.6"/><circle cx="646" cy="198" r="1.9"/><circle cx="670" cy="196" r="1.7"/>
+  </g>
+
+  <!-- crack -->
+  <path d="M392 194l10 16 9-12 12 14 8-10 10 12" stroke="#b23a2e" stroke-width="2" fill="none"/>
+  <text x="392" y="238" font-size="12" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">细裂纹</text>
+
+  <!-- light -->
+  <g stroke="#b23a2e" stroke-width="2" fill="none" marker-end="url(#larrow)">
+    <path d="M60 118L160 186"/>
+    <path d="M160 186L250 108"/>
+  </g>
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="12" fill="#b23a2e">
+    <text x="52" y="106">入射光</text>
+    <text x="226" y="98">表面反光</text>
+  </g>
+
+  <!-- labels -->
+  <g stroke="#b9ae9c" stroke-width="1.2">
+    <path d="M700 194h34"/>
+    <path d="M700 203h34"/>
+    <path d="M700 262h34"/>
+    <path d="M700 339h34"/>
+  </g>
+  <g font-family="'Noto Serif SC','Songti SC',serif" font-size="14" fill="#2a2622">
+    <text x="742" y="188">银影像集中在最表面</text>
+    <text x="742" y="210" font-size="12" fill="#6b6258">细节极细，也最容易被擦掉</text>
+    <text x="742" y="262">蛋清层约 0.01 毫米</text>
+    <text x="742" y="284" font-size="12" fill="#6b6258">干燥收缩，形成细裂纹</text>
+    <text x="742" y="339">纸基与裱贴卡纸</text>
+    <text x="742" y="361" font-size="12" fill="#6b6258">纤维、酸和杂质从下面往上走</text>
+  </g>
+
+  <text x="60" y="400" font-size="13" fill="#b23a2e" font-family="'Noto Serif SC','Songti SC',serif">示意图 · 本站绘制</text>
+</svg>

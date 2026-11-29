@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="示意图：四种线条，装饰、神经、斜切与安静">
+  <rect width="1200" height="500" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="50" font-size="24">同一条线，四种工作</text>
+    <text x="60" y="78" font-size="15" fill="#6b6258">One line, four jobs: ornament, nerve, knife, wall.</text>
+  </g>
+
+  <!-- Klimt -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="60" y="130" width="240" height="150" fill="#e8c46a" stroke="#3d372f" stroke-width="1.6"/>
+    <g fill="#2a2622">
+      <rect x="70" y="140" width="14" height="40"/><rect x="92" y="140" width="14" height="40"/>
+      <rect x="70" y="196" width="14" height="40"/><rect x="92" y="196" width="14" height="40"/>
+      <rect x="70" y="252" width="14" height="18"/><rect x="92" y="252" width="14" height="18"/>
+    </g>
+    <g fill="none" stroke="#b23a2e" stroke-width="2">
+      <circle cx="200" cy="170" r="16"/><circle cx="236" cy="196" r="22"/><circle cx="190" cy="222" r="12"/>
+      <circle cx="250" cy="246" r="14"/><circle cx="212" cy="258" r="8"/>
+    </g>
+    <path d="M120 270C150 200 190 160 240 150" fill="none" stroke="#2a2622" stroke-width="4"/>
+    <text x="60" y="314" font-size="16">装饰的线</text>
+    <text x="60" y="336" font-size="12" fill="#6b6258">ornamental</text>
+    <text x="60" y="366" font-size="13">包住身体</text>
+    <text x="60" y="386" font-size="11" fill="#6b6258">wraps the body</text>
+  </g>
+
+  <!-- Schiele -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="340" y="130" width="240" height="150" fill="#f6f2ea" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M430 270C424 234 430 204 452 190C470 178 494 182 504 198C514 214 512 240 502 258" fill="none" stroke="#2a2622" stroke-width="1.6"/>
+    <path d="M452 206L462 204M486 204L496 202" stroke="#2a2622" stroke-width="1.6"/>
+    <path d="M466 232H484" stroke="#b23a2e" stroke-width="1.6"/>
+    <path d="M420 270C440 250 470 248 500 260" fill="none" stroke="#b23a2e" stroke-width="2.4"/>
+    <path d="M520 270V196M530 270V210" stroke="#2a2622" stroke-width="1.2"/>
+    <text x="340" y="314" font-size="16">神经的线</text>
+    <text x="340" y="336" font-size="12" fill="#6b6258">nervous</text>
+    <text x="340" y="366" font-size="13">暴露身体</text>
+    <text x="340" y="386" font-size="11" fill="#6b6258">exposes the body</text>
+  </g>
+
+  <!-- Kirchner -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="620" y="130" width="240" height="150" fill="#d98a9a" stroke="#3d372f" stroke-width="1.6"/>
+    <path d="M620 280L860 150" stroke="#2a2622" stroke-width="10"/>
+    <path d="M640 270L700 230M690 246L760 200M760 208L820 170" stroke="#2a2622" stroke-width="4"/>
+    <g fill="#2a2622">
+      <path d="M660 250L676 180L690 250Z"/><path d="M740 220L754 160L768 220Z"/><path d="M806 190L818 148L830 190Z"/>
+    </g>
+    <path d="M620 260L640 250" stroke="#4f7a5a" stroke-width="6"/>
+    <text x="620" y="314" font-size="16">斜切的线</text>
+    <text x="620" y="336" font-size="12" fill="#6b6258">slashing</text>
+    <text x="620" y="366" font-size="13">切开街道</text>
+    <text x="620" y="386" font-size="11" fill="#6b6258">cuts the street</text>
+  </g>
+
+  <!-- Whistler -->
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <rect x="900" y="130" width="240" height="150" fill="#d9d9d4" stroke="#3d372f" stroke-width="1.6"/>
+    <rect x="900" y="130" width="34" height="150" fill="#2a2622"/>
+    <path d="M934 230H1140" stroke="#f6f2ea" stroke-width="3"/>
+    <path d="M960 150V280M1040 150V280" stroke="#8a6b2f" stroke-width="1.2"/>
+    <path d="M1010 240C1002 220 1010 206 1022 200C1034 194 1048 202 1050 216L1054 260H1004Z" fill="#2a2622"/>
+    <text x="900" y="314" font-size="16">安静的线</text>
+    <text x="900" y="336" font-size="12" fill="#6b6258">quiet</text>
+    <text x="900" y="366" font-size="13">稳住房间</text>
+    <text x="900" y="386" font-size="11" fill="#6b6258">holds the room</text>
+  </g>
+
+  <g font-family="'Noto Serif SC','Songti SC',serif">
+    <text x="60" y="438" font-size="14" fill="#2a2622">同一条线，可以是装饰、神经、刀，或墙。</text>
+    <text x="60" y="460" font-size="11" fill="#6b6258">The same line can be ornament, nerve, knife or wall.</text>
+    <text x="1140" y="438" text-anchor="end" font-size="12" fill="#b23a2e">示意图 · 本站绘制</text>
+  </g>
+</svg>

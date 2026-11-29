@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="手卷观看示意图：从右向左展开">
+  <rect width="1200" height="420" fill="#f6f2ea"/>
+  <g font-family="'Noto Serif SC','Songti SC',serif" fill="#2a2622">
+    <text x="60" y="54" font-size="24">手卷不是一张画，是一段时间</text>
+    <text x="60" y="84" font-size="15" fill="#6b6258">A handscroll is unrolled section by section, from right to left.</text>
+  </g>
+  <g>
+    <rect x="110" y="130" width="980" height="170" rx="8" fill="#fffdf8" stroke="#c9bfae" stroke-width="2"/>
+    <rect x="110" y="130" width="70" height="170" rx="8" fill="#e8dfd0" stroke="#c9bfae" stroke-width="2"/>
+    <rect x="1020" y="130" width="70" height="170" rx="8" fill="#e8dfd0" stroke="#c9bfae" stroke-width="2"/>
+    <g stroke="#b9ae9c" stroke-width="1.6">
+      <path d="M210 160v110M350 160v110M490 160v110M630 160v110M770 160v110M910 160v110"/>
+    </g>
+    <g font-family="'Noto Serif SC','Songti SC',serif" font-size="15" fill="#4a4239">
+      <text x="235" y="222">起</text>
+      <text x="375" y="222">承</text>
+      <text x="515" y="222">转</text>
+      <text x="655" y="222">合</text>
+      <text x="795" y="222">再展开</text>
+      <text x="935" y="222">卷尾</text>
+    </g>
+    <g stroke="#b23a2e" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M960 340H300"/>
+    </g>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#b23a2e"/>
+      </marker>
+    </defs>
+    <text x="600" y="380" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="16" fill="#b23a2e">观看方向 / viewing direction</text>
+  </g>
+</svg>
