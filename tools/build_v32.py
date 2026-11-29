@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitekit as K  # noqa: E402
+import home_daily as HD  # noqa: E402
 
 ROOT = K.ROOT
 RELEASE = ROOT / "workspace" / "release"
@@ -180,6 +181,7 @@ def build_assets(site_key):
     shutil.copy2(CORE / "assets" / "site.js", base / "site.js")
     shutil.copy2(CORE / "static" / "static.css", base / "static.css")
     shutil.copy2(CORE / "static" / "history.css", base / "history.css")
+    shutil.copy2(CORE / "static" / "home.css", base / "home.css")
     leaf_src = CORE / "leaf"
     leaf_dst = base / "leaf"
     leaf_dst.mkdir(parents=True, exist_ok=True)
@@ -620,7 +622,31 @@ def century_cards(lang):
             % ("作品记录" if lang == "zh" else "Image records", "".join(out)))
 
 
-def build_content_site(site_key, repo, section, types, label_zh, label_en):
+HOME_DESCS = {
+    "paint": ("每天一张画，按编辑排期轮换；章节、流派、艺术家与作品目录。",
+              "A painting a day on an editorial schedule, plus chapters, movements and artists."),
+    "painting": ("每天一种技法，配作品图版与三步要点；从起稿到罩染。",
+                 "A technique a day with plates and three steps, from underpainting to glazing."),
+    "photo": ("每天一张照片与一段影像档案；时代、摄影家、展览与主题。",
+              "A photograph and a dossier a day, plus eras, photographers, exhibitions and themes."),
+    "photography": ("每天一道工艺，配示例影像与步骤；从银版到数字传感器。",
+                    "A process a day with sample images and steps, from daguerreotype to digital."),
+}
+
+
+def build_home_body(site_key, lang, records):
+    if site_key == "paint":
+        return HD.home_paint(lang, records, IMAGES)
+    if site_key == "painting":
+        return HD.home_painting(lang, records, IMAGES, RECORD_INDEX)
+    if site_key == "photo":
+        return HD.home_photo(lang, records, IMAGES)
+    if site_key == "photography":
+        return HD.home_photography(lang, records, IMAGES)
+    return None
+
+
+def build_content_site(site_key, repo, section, types, label_zh, label_en, records=None):
     items = collection_pages(repo, site_key, section, types, None)
     files = {}
     paths = ["/", "/%s/" % section]
@@ -630,25 +656,34 @@ def build_content_site(site_key, repo, section, types, label_zh, label_en):
         by_type.setdefault(it["type"], []).append(it)
     for lang in ("zh", "en"):
         title = SITE_TITLES[site_key][0 if lang == "zh" else 1]
-        cards = []
-        for type_key, group in by_type.items():
-            links = []
-            for it in group:
-                years = K.esc(item_years(it["meta"], lang))
-                year_html = "<span>%s</span>" % years if years else ""
-                links.append(
-                    '<a class="s-card" href="%s"><div class="c"><b>%s</b>%s</div></a>'
-                    % (K.esc(K.lang_path("/%s/%s/%s.html" % (section, type_key, it["meta"].get("id")), lang)),
-                       K.esc(item_title(it["meta"], lang)), year_html))
-            cards.append("<h2>%s</h2><div class='s-grid'>%s</div>" % (
-                K.esc(TYPE_LABELS.get(type_key, (type_key, type_key))[0 if lang == "zh" else 1]), "".join(links)))
-        body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
-                '<p class="s-lede">%s</p>%s%s</main>'
-                % (K.esc(label_zh if lang == "zh" else label_en), K.esc(title),
-                   K.esc("%d 篇" % len(items) if lang == "zh" else "%d articles" % len(items)),
-                   "".join(cards), century_cards(lang)))
-        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(site_key, lang, "/", title, first_para("", lang) or title, body)
-        files[K.lang_path("/%s/" % section, lang).lstrip("/") + "index.html"] = K.page(site_key, lang, "/%s/" % section, title, title, body)
+        home = build_home_body(site_key, lang, records or []) if records else None
+        if home:
+            body, og = home
+            desc = HOME_DESCS[site_key][0 if lang == "zh" else 1]
+            files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
+                site_key, lang, "/", title, desc, body, extra_head=HD.HOME_HEAD, image=og)
+            files[K.lang_path("/%s/" % section, lang).lstrip("/") + "index.html"] = K.page(
+                site_key, lang, "/%s/" % section, title, title, body, extra_head=HD.HOME_HEAD, image=og)
+        else:
+            cards = []
+            for type_key, group in by_type.items():
+                links = []
+                for it in group:
+                    years = K.esc(item_years(it["meta"], lang))
+                    year_html = "<span>%s</span>" % years if years else ""
+                    links.append(
+                        '<a class="s-card" href="%s"><div class="c"><b>%s</b>%s</div></a>'
+                        % (K.esc(K.lang_path("/%s/%s/%s.html" % (section, type_key, it["meta"].get("id")), lang)),
+                           K.esc(item_title(it["meta"], lang)), year_html))
+                cards.append("<h2>%s</h2><div class='s-grid'>%s</div>" % (
+                    K.esc(TYPE_LABELS.get(type_key, (type_key, type_key))[0 if lang == "zh" else 1]), "".join(links)))
+            body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p>%s%s</main>'
+                    % (K.esc(label_zh if lang == "zh" else label_en), K.esc(title),
+                       K.esc("%d 篇" % len(items) if lang == "zh" else "%d articles" % len(items)),
+                       "".join(cards), century_cards(lang)))
+            files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(site_key, lang, "/", title, first_para("", lang) or title, body)
+            files[K.lang_path("/%s/" % section, lang).lstrip("/") + "index.html"] = K.page(site_key, lang, "/%s/" % section, title, title, body)
     for it in items:
         path = "/%s/%s/%s.html" % (section, it["type"], it["meta"].get("id"))
         paths.append(path)
@@ -783,16 +818,16 @@ def main():
 
     paint_files = build_content_site("paint", PAINT, "history",
                                      ("chapters", "movements", "artists", "periods", "regions", "trails"),
-                                     "绘画史", "Painting history")
+                                     "绘画史", "Painting history", records=records)
     painting_files = build_content_site("painting", PAINT, "craft",
                                         ("techniques", "readings", "dialogues"),
-                                        "学习绘画", "Learn painting")
+                                        "学习绘画", "Learn painting", records=records)
     photo_files = build_content_site("photo", PHOTO, "history",
                                      ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"),
-                                     "摄影史", "Photography history")
+                                     "摄影史", "Photography history", records=records)
     photography_files = build_content_site("photography", PHOTO, "craft",
                                            ("processes", "readings"),
-                                           "学习摄影", "Learn photography")
+                                           "学习摄影", "Learn photography", records=records)
     print("content sites", paint_files, painting_files, photo_files, photography_files)
 
     # photo links and stories are merged into the photo site output
@@ -829,18 +864,28 @@ def main():
         ("ai", "AI 图像", "AI Images", "生成方法、配方与声明"),
     ]
     for lang in ("zh", "en"):
-        grid = "".join(
-            '<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
-            % (K.esc(K.page_url(key, "/", lang)), K.esc(z if lang == "zh" else e), K.esc(d))
-            for key, z, e, d in cards)
-        body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
-                '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
-                % ("尘画" if lang == "zh" else "Frame & Grain",
-                   K.esc("尘归尘，画归画" if lang == "zh" else "Image as history"),
-                   K.esc("历史影像的索引、叙事与学习方法。" if lang == "zh" else "An index, narrative and learning resource for historical images."),
-                   grid))
-        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("main", lang, "/", "尘画" if lang == "zh" else "Frame & Grain",
-                                                                          "历史影像索引" if lang == "zh" else "Historical image index", body)
+        home = HD.home_main(lang, records, IMAGES)
+        if home:
+            home_body, home_og = home
+            home_desc = ("每天一张画、一张照片与历史上的今天；五个站点从这里进入。"
+                         if lang == "zh" else
+                         "A painting, a photograph and an on-this-day page every day; five sites from here.")
+            files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
+                "main", lang, "/", "尘画" if lang == "zh" else "Frame & Grain",
+                home_desc, home_body, extra_head=HD.HOME_HEAD, image=home_og)
+        else:
+            grid = "".join(
+                '<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
+                % (K.esc(K.page_url(key, "/", lang)), K.esc(z if lang == "zh" else e), K.esc(d))
+                for key, z, e, d in cards)
+            body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
+                    % ("尘画" if lang == "zh" else "Frame & Grain",
+                       K.esc("尘归尘，画归画" if lang == "zh" else "Image as history"),
+                       K.esc("历史影像的索引、叙事与学习方法。" if lang == "zh" else "An index, narrative and learning resource for historical images."),
+                       grid))
+            files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("main", lang, "/", "尘画" if lang == "zh" else "Frame & Grain",
+                                                                              "历史影像索引" if lang == "zh" else "Historical image index", body)
         # images portal
         lib = "".join(
             '<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
