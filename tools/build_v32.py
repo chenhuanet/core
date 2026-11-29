@@ -29,7 +29,7 @@ SITE_TITLES = {
     "painting": ("学习绘画", "Learn Painting"),
     "photo": ("摄影史", "Photography History"),
     "photography": ("学习摄影", "Learn Photography"),
-    "ai": ("AI 图像", "AI Images"),
+    "ai": ("AI 画图", "AI Images"),
 }
 TYPE_LABELS = {
     "chapters": ("章节", "Chapters"),
@@ -126,9 +126,10 @@ def image_url(rec, century=None):
         if marker in target:
             rel = target.split(marker, 1)[1]
             return "https://%s.chenhua.net/%s" % (cent, rel), "https://%s.chenhua.net/thumbs/%s" % (cent, rel)
-    src = rec["meta"].get("image")
-    if src:
-        return str(src), ""
+    src = str(rec["meta"].get("image") or "").strip()
+    if src.startswith("/") or (src.startswith("https://") and "chenhua.net/" in src):
+        return src, ""
+    return "", ""
     return "", ""
 
 
@@ -861,7 +862,7 @@ def main():
         ("painting", "学习绘画", "Learn Painting", "材料、技法、修复与观看"),
         ("photo", "摄影史", "Photography History", "时代、摄影家、展览与作品目录"),
         ("photography", "学习摄影", "Learn Photography", "工艺、曝光、冲洗与数字工作流"),
-        ("ai", "AI 图像", "AI Images", "生成方法、配方与声明"),
+        ("ai", "AI 画图", "AI Images", "生成方法、配方与声明"),
     ]
     for lang in ("zh", "en"):
         home = HD.home_main(lang, records, IMAGES)

@@ -13,7 +13,7 @@ SITES = ("painting", "photography", "ai", "aiera")
 DESC = {
     "painting": ("学习绘画", "painting.chenhua.net"),
     "photography": ("学习摄影", "photography.chenhua.net"),
-    "ai": ("AI 图像", "ai.chenhua.net"),
+    "ai": ("AI 画图", "ai.chenhua.net"),
     "aiera": ("AI 影像库", "aiera.chenhua.net"),
 }
 
