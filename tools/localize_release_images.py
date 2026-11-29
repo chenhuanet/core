@@ -16,10 +16,11 @@ import argparse
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[3]
 RELEASE = ROOT / "workspace" / "release"
+IMAGES = ROOT / "workspace" / "images"
 REGISTRY = ROOT / "workspace" / "data" / "preview-images.json"
 REPORT = ROOT / "workspace" / "data" / "image-localization.json"
 
@@ -58,6 +59,18 @@ def is_external(src):
     return src.startswith(("http://", "https://")) and "chenhua.net" not in src
 
 
+def local_missing(src, existing):
+    """True when src points at one of our image hosts but the file is gone."""
+    parts = urlsplit(src)
+    century = parts.netloc.split(".")[0]
+    if century not in ("pre19century", "19century", "20century", "21century"):
+        return False
+    rel = unquote(parts.path).lstrip("/")
+    if not rel:
+        return False
+    return ("%s/%s" % (century, rel)) not in existing
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -65,14 +78,16 @@ def main():
 
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     index = build_index(registry)
-    stats = {"pages": 0, "imgs": 0, "mapped": 0, "placeholder": 0, "unmapped": []}
+    existing = {p.relative_to(IMAGES).as_posix() for p in IMAGES.rglob("*") if p.is_file()}
+    print("indexed", len(index), "local files", len(existing), flush=True)
+    stats = {"pages": 0, "imgs": 0, "mapped": 0, "placeholder": 0, "local_missing": 0, "unmapped": []}
     changed = 0
 
     for site_dir in sorted(p for p in RELEASE.iterdir() if p.is_dir()):
         for page in site_dir.rglob("*.html"):
             stats["pages"] += 1
             text = page.read_text(encoding="utf-8")
-            if not any(h in text for h in ("wikimedia.org", "clevelandart.org")):
+            if "<img" not in text:
                 continue
             touched = False
 
@@ -81,6 +96,12 @@ def main():
                 tag = match.group(0)
                 src = match.group(1)
                 if not is_external(src):
+                    if src.startswith(("http://", "https://")) and local_missing(src, existing):
+                        stats["local_missing"] += 1
+                        if len(stats["unmapped"]) < 40:
+                            stats["unmapped"].append({"page": str(page.relative_to(RELEASE)), "src": src[:160], "reason": "file missing"})
+                        touched = True
+                        return tag.replace('src="%s"' % src, 'src="%s"' % PLACEHOLDER, 1)
                     return tag
                 stats["imgs"] += 1
                 local = None
@@ -111,8 +132,9 @@ def main():
         "external_imgs": stats["imgs"],
         "mapped": stats["mapped"],
         "placeholder": stats["placeholder"],
+        "local_missing": stats["local_missing"],
         "unmapped_sample": stats["unmapped"],
-        "ok": stats["placeholder"] == 0,
+        "ok": stats["placeholder"] == 0 and stats["local_missing"] == 0,
     }
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "unmapped_sample"}, ensure_ascii=False))

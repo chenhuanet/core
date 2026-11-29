@@ -85,9 +85,13 @@ def commercial_ok(meta):
     lic = str(meta.get("license") or "").upper()
     if not lic:
         return False
-    if "NC" in lic or "ND" in lic:
+    if "NO KNOWN COPYRIGHT" in lic:
         return False
-    return ("PUBLIC DOMAIN" in lic or "PD" in lic or "CC0" in lic or "CC BY" in lic)
+    if re.search(r"(^|[-_ ])NC([-_ ]|$)|(^|[-_ ])ND([-_ ]|$)|NONCOMMERCIAL|NODERIV", lic):
+        return False
+    allow = ("PUBLIC DOMAIN", "PD", "CC0", "CC BY", "OGL", "GODL", "ATTRIBUTION",
+             "GFDL", "FAL", "NO RESTRICTIONS", "FREE ART")
+    return any(key in lic for key in allow)
 
 
 def is_external(url):
