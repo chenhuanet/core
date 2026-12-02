@@ -223,7 +223,7 @@ def classify(rel: str):
         return site, "topic", lang
     if site in CONTENT_SITES:
         base = name[:-5] if name.endswith(".html") else name
-        if "/craft/readings/" in "/" + rel or (site == "paint" and core and core[0] == "history" and base.startswith("reading-")):
+        if "/craft/readings/" in "/" + rel or (site == "paint" and "history" in core and base.startswith("reading-")):
             return site, "reading", lang
         if "/craft/" in "/" + rel:
             return site, "glossary", lang
