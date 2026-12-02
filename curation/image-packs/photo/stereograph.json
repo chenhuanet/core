@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/stereograph",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-e4e1a39e",
+   "kind": "record",
+   "record": "auto-e4e1a39e"
+  },
+  {
+   "id": "auto-ea976872",
+   "kind": "record",
+   "record": "auto-ea976872"
+  },
+  {
+   "id": "auto-34c11ee6",
+   "kind": "record",
+   "record": "auto-34c11ee6"
+  },
+  {
+   "id": "auto-20213275",
+   "kind": "record",
+   "record": "auto-20213275"
+  },
+  {
+   "id": "auto-a592f788",
+   "kind": "record",
+   "record": "auto-a592f788"
+  },
+  {
+   "id": "auto-e333129e",
+   "kind": "record",
+   "record": "auto-e333129e"
+  },
+  {
+   "id": "auto-768d5a68",
+   "kind": "record",
+   "record": "auto-768d5a68"
+  },
+  {
+   "id": "auto-8946f96e",
+   "kind": "record",
+   "record": "auto-8946f96e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

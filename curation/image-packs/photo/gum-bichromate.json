@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/gum-bichromate",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-1d2f28ec",
+   "kind": "record",
+   "record": "auto-1d2f28ec"
+  },
+  {
+   "id": "auto-212f1149",
+   "kind": "record",
+   "record": "auto-212f1149"
+  },
+  {
+   "id": "auto-5371cf6c",
+   "kind": "record",
+   "record": "auto-5371cf6c"
+  },
+  {
+   "id": "auto-5aabd50c",
+   "kind": "record",
+   "record": "auto-5aabd50c"
+  },
+  {
+   "id": "auto-6c13126f",
+   "kind": "record",
+   "record": "auto-6c13126f"
+  },
+  {
+   "id": "auto-74e21f48",
+   "kind": "record",
+   "record": "auto-74e21f48"
+  },
+  {
+   "id": "auto-860a5752",
+   "kind": "record",
+   "record": "auto-860a5752"
+  },
+  {
+   "id": "auto-c550ed04",
+   "kind": "record",
+   "record": "auto-c550ed04"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

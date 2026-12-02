@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/death",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-7396b14d",
+   "kind": "record",
+   "record": "auto-7396b14d"
+  },
+  {
+   "id": "auto-eeb24209",
+   "kind": "record",
+   "record": "auto-eeb24209"
+  },
+  {
+   "id": "auto-82efe2ec",
+   "kind": "record",
+   "record": "auto-82efe2ec"
+  },
+  {
+   "id": "auto-09af8dda",
+   "kind": "record",
+   "record": "auto-09af8dda"
+  },
+  {
+   "id": "auto-b8808798",
+   "kind": "record",
+   "record": "auto-b8808798"
+  },
+  {
+   "id": "commons-1944-dday",
+   "kind": "record",
+   "record": "commons-1944-dday"
+  },
+  {
+   "id": "today-05-26-img1",
+   "kind": "record",
+   "record": "today-05-26-img1"
+  },
+  {
+   "id": "today-05-26-img2",
+   "kind": "record",
+   "record": "today-05-26-img2"
+  },
+  {
+   "id": "today-05-26-img3",
+   "kind": "record",
+   "record": "today-05-26-img3"
+  },
+  {
+   "id": "today-05-26-img4",
+   "kind": "record",
+   "record": "today-05-26-img4"
+  },
+  {
+   "id": "today-05-26-img5",
+   "kind": "record",
+   "record": "today-05-26-img5"
+  },
+  {
+   "id": "today-05-26-img6",
+   "kind": "record",
+   "record": "today-05-26-img6"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

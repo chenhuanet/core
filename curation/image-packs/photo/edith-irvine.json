@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/edith-irvine",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-b520dc80",
+   "kind": "record",
+   "record": "auto-b520dc80"
+  },
+  {
+   "id": "auto-f9c5c3c6",
+   "kind": "record",
+   "record": "auto-f9c5c3c6"
+  },
+  {
+   "id": "auto-fd269259",
+   "kind": "record",
+   "record": "auto-fd269259"
+  },
+  {
+   "id": "auto-ce12ad01",
+   "kind": "record",
+   "record": "auto-ce12ad01"
+  },
+  {
+   "id": "cezanne-still-life-apples-1894",
+   "kind": "record",
+   "record": "cezanne-still-life-apples-1894"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

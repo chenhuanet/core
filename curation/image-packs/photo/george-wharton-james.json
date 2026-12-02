@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/george-wharton-james",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-5921b67d",
+   "kind": "record",
+   "record": "auto-5921b67d"
+  },
+  {
+   "id": "auto-6e72acfa",
+   "kind": "record",
+   "record": "auto-6e72acfa"
+  },
+  {
+   "id": "auto-cf17fb46",
+   "kind": "record",
+   "record": "auto-cf17fb46"
+  },
+  {
+   "id": "1888-eiffel-construction",
+   "kind": "record",
+   "record": "1888-eiffel-construction"
+  },
+  {
+   "id": "auto-12c0c20c",
+   "kind": "record",
+   "record": "auto-12c0c20c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

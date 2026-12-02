@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/paul-strand",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "1915-suffrage",
+   "kind": "record",
+   "record": "1915-suffrage"
+  },
+  {
+   "id": "auto-1051ca26",
+   "kind": "record",
+   "record": "auto-1051ca26"
+  },
+  {
+   "id": "auto-4c287d82",
+   "kind": "record",
+   "record": "auto-4c287d82"
+  },
+  {
+   "id": "auto-5173df5b",
+   "kind": "record",
+   "record": "auto-5173df5b"
+  },
+  {
+   "id": "auto-6efbda06",
+   "kind": "record",
+   "record": "auto-6efbda06"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

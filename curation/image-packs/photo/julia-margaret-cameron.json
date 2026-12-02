@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/julia-margaret-cameron",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-16358f89",
+   "kind": "record",
+   "record": "cle-16358f89"
+  },
+  {
+   "id": "cle-275ae049",
+   "kind": "record",
+   "record": "cle-275ae049"
+  },
+  {
+   "id": "cle-b2a7a767",
+   "kind": "record",
+   "record": "cle-b2a7a767"
+  },
+  {
+   "id": "auto-69e67b76",
+   "kind": "record",
+   "record": "auto-69e67b76"
+  },
+  {
+   "id": "cle-16a553ab",
+   "kind": "record",
+   "record": "cle-16a553ab"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

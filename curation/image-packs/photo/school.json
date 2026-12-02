@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/trails/school",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-05ef7aa3",
+   "kind": "record",
+   "record": "cle-05ef7aa3"
+  },
+  {
+   "id": "cle-35693fc1",
+   "kind": "record",
+   "record": "cle-35693fc1"
+  },
+  {
+   "id": "cle-5e703484",
+   "kind": "record",
+   "record": "cle-5e703484"
+  },
+  {
+   "id": "cle-79c5a0d4",
+   "kind": "record",
+   "record": "cle-79c5a0d4"
+  },
+  {
+   "id": "cle-fbd9e0a8",
+   "kind": "record",
+   "record": "cle-fbd9e0a8"
+  },
+  {
+   "id": "cle-421f9f9b",
+   "kind": "record",
+   "record": "cle-421f9f9b"
+  },
+  {
+   "id": "auto-24ab33db",
+   "kind": "record",
+   "record": "auto-24ab33db"
+  },
+  {
+   "id": "auto-64741525",
+   "kind": "record",
+   "record": "auto-64741525"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

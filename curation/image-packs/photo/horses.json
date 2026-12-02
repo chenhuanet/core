@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/horses",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-691c0444",
+   "kind": "record",
+   "record": "cle-691c0444"
+  },
+  {
+   "id": "cle-d0b1c8a5",
+   "kind": "record",
+   "record": "cle-d0b1c8a5"
+  },
+  {
+   "id": "cle-19f34e5e",
+   "kind": "record",
+   "record": "cle-19f34e5e"
+  },
+  {
+   "id": "cle-e46d123b",
+   "kind": "record",
+   "record": "cle-e46d123b"
+  },
+  {
+   "id": "cle-6f6b304c",
+   "kind": "record",
+   "record": "cle-6f6b304c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

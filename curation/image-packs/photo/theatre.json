@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/theatre",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-c1b2f953",
+   "kind": "record",
+   "record": "cle-c1b2f953"
+  },
+  {
+   "id": "auto-515427d2",
+   "kind": "record",
+   "record": "auto-515427d2"
+  },
+  {
+   "id": "auto-941e94e6",
+   "kind": "record",
+   "record": "auto-941e94e6"
+  },
+  {
+   "id": "auto-310f603a",
+   "kind": "record",
+   "record": "auto-310f603a"
+  },
+  {
+   "id": "auto-a9cd905e",
+   "kind": "record",
+   "record": "auto-a9cd905e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

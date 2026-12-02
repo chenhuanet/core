@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/sha-fei",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-027727b9",
+   "kind": "record",
+   "record": "auto-027727b9"
+  },
+  {
+   "id": "auto-03df0857",
+   "kind": "record",
+   "record": "auto-03df0857"
+  },
+  {
+   "id": "auto-0943f0b8",
+   "kind": "record",
+   "record": "auto-0943f0b8"
+  },
+  {
+   "id": "auto-105dafe6",
+   "kind": "record",
+   "record": "auto-105dafe6"
+  },
+  {
+   "id": "auto-1e01cc77",
+   "kind": "record",
+   "record": "auto-1e01cc77"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

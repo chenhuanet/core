@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/minor-white",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-10-27-img3",
+   "kind": "record",
+   "record": "today-10-27-img3"
+  },
+  {
+   "id": "today-10-27-img6",
+   "kind": "record",
+   "record": "today-10-27-img6"
+  },
+  {
+   "id": "today-12-03-img1",
+   "kind": "record",
+   "record": "today-12-03-img1"
+  },
+  {
+   "id": "today-11-10-img3",
+   "kind": "record",
+   "record": "today-11-10-img3"
+  },
+  {
+   "id": "1945-vmail",
+   "kind": "record",
+   "record": "1945-vmail"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

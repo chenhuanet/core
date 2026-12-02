@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/henri-le-secq",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-0b8b768b",
+   "kind": "record",
+   "record": "cle-0b8b768b"
+  },
+  {
+   "id": "cle-17154990",
+   "kind": "record",
+   "record": "cle-17154990"
+  },
+  {
+   "id": "cle-fd64292a",
+   "kind": "record",
+   "record": "cle-fd64292a"
+  },
+  {
+   "id": "cle-b62f7334",
+   "kind": "record",
+   "record": "cle-b62f7334"
+  },
+  {
+   "id": "turner-slave-ship-1840",
+   "kind": "record",
+   "record": "turner-slave-ship-1840"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

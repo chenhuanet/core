@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/paul-couadou",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-2ccbed34",
+   "kind": "record",
+   "record": "auto-2ccbed34"
+  },
+  {
+   "id": "auto-8d0a9bc0",
+   "kind": "record",
+   "record": "auto-8d0a9bc0"
+  },
+  {
+   "id": "auto-b57168a9",
+   "kind": "record",
+   "record": "auto-b57168a9"
+  },
+  {
+   "id": "1888-eiffel-construction",
+   "kind": "record",
+   "record": "1888-eiffel-construction"
+  },
+  {
+   "id": "auto-12c0c20c",
+   "kind": "record",
+   "record": "auto-12c0c20c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

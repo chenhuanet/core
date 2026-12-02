@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/themes/ruins",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-30d7dd5e",
+   "kind": "record",
+   "record": "cle-30d7dd5e"
+  },
+  {
+   "id": "cle-3f249e7b",
+   "kind": "record",
+   "record": "cle-3f249e7b"
+  },
+  {
+   "id": "cle-abb007c1",
+   "kind": "record",
+   "record": "cle-abb007c1"
+  },
+  {
+   "id": "auto-0fd59fdf",
+   "kind": "record",
+   "record": "auto-0fd59fdf"
+  },
+  {
+   "id": "auto-233d450c",
+   "kind": "record",
+   "record": "auto-233d450c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/cindy-sherman",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-6cf249e6",
+   "kind": "record",
+   "record": "auto-6cf249e6"
+  },
+  {
+   "id": "auto-749dd461",
+   "kind": "record",
+   "record": "auto-749dd461"
+  },
+  {
+   "id": "auto-768ea122",
+   "kind": "record",
+   "record": "auto-768ea122"
+  },
+  {
+   "id": "today-02-18-img1",
+   "kind": "record",
+   "record": "today-02-18-img1"
+  },
+  {
+   "id": "today-02-18-img2",
+   "kind": "record",
+   "record": "today-02-18-img2"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

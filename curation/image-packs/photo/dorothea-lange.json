@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/dorothea-lange",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-66e78ded",
+   "kind": "record",
+   "record": "auto-66e78ded"
+  },
+  {
+   "id": "auto-8af63f17",
+   "kind": "record",
+   "record": "auto-8af63f17"
+  },
+  {
+   "id": "commons-1936-migrant",
+   "kind": "record",
+   "record": "commons-1936-migrant"
+  },
+  {
+   "id": "auto-a7ed8682",
+   "kind": "record",
+   "record": "auto-a7ed8682"
+  },
+  {
+   "id": "auto-016d6fdc",
+   "kind": "record",
+   "record": "auto-016d6fdc"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

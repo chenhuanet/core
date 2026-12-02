@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/robert-capa",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-13ff8082",
+   "kind": "record",
+   "record": "auto-13ff8082"
+  },
+  {
+   "id": "auto-1c8b5c60",
+   "kind": "record",
+   "record": "auto-1c8b5c60"
+  },
+  {
+   "id": "auto-2efbc131",
+   "kind": "record",
+   "record": "auto-2efbc131"
+  },
+  {
+   "id": "auto-48d4bc0c",
+   "kind": "record",
+   "record": "auto-48d4bc0c"
+  },
+  {
+   "id": "auto-51212dc0",
+   "kind": "record",
+   "record": "auto-51212dc0"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

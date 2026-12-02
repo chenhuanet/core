@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/desert",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-e95e47a1",
+   "kind": "record",
+   "record": "cle-e95e47a1"
+  },
+  {
+   "id": "cle-fe0afa4f",
+   "kind": "record",
+   "record": "cle-fe0afa4f"
+  },
+  {
+   "id": "auto-d92c38c9",
+   "kind": "record",
+   "record": "auto-d92c38c9"
+  },
+  {
+   "id": "auto-972653ca",
+   "kind": "record",
+   "record": "auto-972653ca"
+  },
+  {
+   "id": "auto-fb0c143b",
+   "kind": "record",
+   "record": "auto-fb0c143b"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

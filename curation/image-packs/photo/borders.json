@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/trails/borders",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-ec870056",
+   "kind": "record",
+   "record": "cle-ec870056"
+  },
+  {
+   "id": "cle-fb1963e9",
+   "kind": "record",
+   "record": "cle-fb1963e9"
+  },
+  {
+   "id": "cle-1d5901cf",
+   "kind": "record",
+   "record": "cle-1d5901cf"
+  },
+  {
+   "id": "cle-3997b704",
+   "kind": "record",
+   "record": "cle-3997b704"
+  },
+  {
+   "id": "cle-4a06c04e",
+   "kind": "record",
+   "record": "cle-4a06c04e"
+  },
+  {
+   "id": "cle-7d5c00da",
+   "kind": "record",
+   "record": "cle-7d5c00da"
+  },
+  {
+   "id": "cle-b1e29d75",
+   "kind": "record",
+   "record": "cle-b1e29d75"
+  },
+  {
+   "id": "cle-9bd25162",
+   "kind": "record",
+   "record": "cle-9bd25162"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

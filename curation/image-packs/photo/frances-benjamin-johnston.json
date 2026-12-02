@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/frances-benjamin-johnston",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-6ce3fabe",
+   "kind": "record",
+   "record": "auto-6ce3fabe"
+  },
+  {
+   "id": "auto-40c3d6f1",
+   "kind": "record",
+   "record": "auto-40c3d6f1"
+  },
+  {
+   "id": "auto-01073712",
+   "kind": "record",
+   "record": "auto-01073712"
+  },
+  {
+   "id": "auto-03139350",
+   "kind": "record",
+   "record": "auto-03139350"
+  },
+  {
+   "id": "auto-0609da38",
+   "kind": "record",
+   "record": "auto-0609da38"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

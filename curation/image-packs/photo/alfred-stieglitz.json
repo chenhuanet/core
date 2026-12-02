@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/alfred-stieglitz",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-948a1c7e",
+   "kind": "record",
+   "record": "auto-948a1c7e"
+  },
+  {
+   "id": "auto-d8931f93",
+   "kind": "record",
+   "record": "auto-d8931f93"
+  },
+  {
+   "id": "auto-1d2f28ec",
+   "kind": "record",
+   "record": "auto-1d2f28ec"
+  },
+  {
+   "id": "auto-212f1149",
+   "kind": "record",
+   "record": "auto-212f1149"
+  },
+  {
+   "id": "auto-5371cf6c",
+   "kind": "record",
+   "record": "auto-5371cf6c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

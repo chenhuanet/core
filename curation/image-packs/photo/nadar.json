@@ -1,0 +1,40 @@
+{
+ "article": "photo/history/photographers/nadar",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-efdf1086",
+   "kind": "record",
+   "record": "cle-efdf1086"
+  },
+  {
+   "id": "cle-01c605cf",
+   "kind": "record",
+   "record": "cle-01c605cf"
+  },
+  {
+   "id": "cle-aaf6defc",
+   "kind": "record",
+   "record": "cle-aaf6defc"
+  },
+  {
+   "id": "cle-29e5731d",
+   "kind": "record",
+   "record": "cle-29e5731d"
+  },
+  {
+   "id": "cle-d0b1c8a5",
+   "kind": "record",
+   "record": "cle-d0b1c8a5"
+  },
+  {
+   "id": "cle-2a244329",
+   "kind": "record",
+   "record": "cle-2a244329"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

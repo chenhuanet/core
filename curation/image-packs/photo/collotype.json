@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/collotype",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-448810d8",
+   "kind": "record",
+   "record": "auto-448810d8"
+  },
+  {
+   "id": "auto-edf40d26",
+   "kind": "record",
+   "record": "auto-edf40d26"
+  },
+  {
+   "id": "cle-943653c1",
+   "kind": "record",
+   "record": "cle-943653c1"
+  },
+  {
+   "id": "cle-e045b1b9",
+   "kind": "record",
+   "record": "cle-e045b1b9"
+  },
+  {
+   "id": "today-10-01-img1",
+   "kind": "record",
+   "record": "today-10-01-img1"
+  },
+  {
+   "id": "today-10-01-img2",
+   "kind": "record",
+   "record": "today-10-01-img2"
+  },
+  {
+   "id": "today-10-01-img3",
+   "kind": "record",
+   "record": "today-10-01-img3"
+  },
+  {
+   "id": "today-10-01-img4",
+   "kind": "record",
+   "record": "today-10-01-img4"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

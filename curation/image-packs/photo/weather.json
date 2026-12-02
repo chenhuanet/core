@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/themes/weather",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-8a1e2b00",
+   "kind": "record",
+   "record": "cle-8a1e2b00"
+  },
+  {
+   "id": "cle-c694d5c2",
+   "kind": "record",
+   "record": "cle-c694d5c2"
+  },
+  {
+   "id": "cle-b667de05",
+   "kind": "record",
+   "record": "cle-b667de05"
+  },
+  {
+   "id": "auto-332e78b0",
+   "kind": "record",
+   "record": "auto-332e78b0"
+  },
+  {
+   "id": "auto-1ba7e231",
+   "kind": "record",
+   "record": "auto-1ba7e231"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

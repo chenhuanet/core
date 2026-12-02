@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/eadweard-muybridge",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-63f85dd7",
+   "kind": "record",
+   "record": "cle-63f85dd7"
+  },
+  {
+   "id": "cle-d1812117",
+   "kind": "record",
+   "record": "cle-d1812117"
+  },
+  {
+   "id": "today-06-15-img1",
+   "kind": "record",
+   "record": "today-06-15-img1"
+  },
+  {
+   "id": "today-06-15-img2",
+   "kind": "record",
+   "record": "today-06-15-img2"
+  },
+  {
+   "id": "today-06-15-img3",
+   "kind": "record",
+   "record": "today-06-15-img3"
+  },
+  {
+   "id": "today-06-15-img4",
+   "kind": "record",
+   "record": "today-06-15-img4"
+  },
+  {
+   "id": "today-06-15-img5",
+   "kind": "record",
+   "record": "today-06-15-img5"
+  },
+  {
+   "id": "today-06-15-img6",
+   "kind": "record",
+   "record": "today-06-15-img6"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

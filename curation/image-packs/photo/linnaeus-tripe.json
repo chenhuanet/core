@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/linnaeus-tripe",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-81ae2334",
+   "kind": "record",
+   "record": "cle-81ae2334"
+  },
+  {
+   "id": "cle-1b4794c0",
+   "kind": "record",
+   "record": "cle-1b4794c0"
+  },
+  {
+   "id": "cle-2a2fe772",
+   "kind": "record",
+   "record": "cle-2a2fe772"
+  },
+  {
+   "id": "cle-50596e01",
+   "kind": "record",
+   "record": "cle-50596e01"
+  },
+  {
+   "id": "cle-d197bba4",
+   "kind": "record",
+   "record": "cle-d197bba4"
+  },
+  {
+   "id": "cle-d37e61b1",
+   "kind": "record",
+   "record": "cle-d37e61b1"
+  },
+  {
+   "id": "cle-ebf0564f",
+   "kind": "record",
+   "record": "cle-ebf0564f"
+  },
+  {
+   "id": "cle-ec870056",
+   "kind": "record",
+   "record": "cle-ec870056"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

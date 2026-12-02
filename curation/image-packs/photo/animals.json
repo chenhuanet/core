@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/trails/animals",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-691c0444",
+   "kind": "record",
+   "record": "cle-691c0444"
+  },
+  {
+   "id": "cle-28468245",
+   "kind": "record",
+   "record": "cle-28468245"
+  },
+  {
+   "id": "cle-d0b1c8a5",
+   "kind": "record",
+   "record": "cle-d0b1c8a5"
+  },
+  {
+   "id": "cle-2592a2fa",
+   "kind": "record",
+   "record": "cle-2592a2fa"
+  },
+  {
+   "id": "cle-117289d5",
+   "kind": "record",
+   "record": "cle-117289d5"
+  },
+  {
+   "id": "cle-19f34e5e",
+   "kind": "record",
+   "record": "cle-19f34e5e"
+  },
+  {
+   "id": "cle-e46d123b",
+   "kind": "record",
+   "record": "cle-e46d123b"
+  },
+  {
+   "id": "cle-43ec2f26",
+   "kind": "record",
+   "record": "cle-43ec2f26"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

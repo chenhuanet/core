@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/elders",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-b62f7334",
+   "kind": "record",
+   "record": "cle-b62f7334"
+  },
+  {
+   "id": "cle-2ce68c61",
+   "kind": "record",
+   "record": "cle-2ce68c61"
+  },
+  {
+   "id": "cle-834d396b",
+   "kind": "record",
+   "record": "cle-834d396b"
+  },
+  {
+   "id": "cle-16a553ab",
+   "kind": "record",
+   "record": "cle-16a553ab"
+  },
+  {
+   "id": "cle-84339412",
+   "kind": "record",
+   "record": "cle-84339412"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

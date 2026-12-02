@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/jacob-riis",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "1888-eiffel-construction",
+   "kind": "record",
+   "record": "1888-eiffel-construction"
+  },
+  {
+   "id": "auto-12c0c20c",
+   "kind": "record",
+   "record": "auto-12c0c20c"
+  },
+  {
+   "id": "auto-bdf8d9f7",
+   "kind": "record",
+   "record": "auto-bdf8d9f7"
+  },
+  {
+   "id": "auto-c31b8c07",
+   "kind": "record",
+   "record": "auto-c31b8c07"
+  },
+  {
+   "id": "auto-c4c32260",
+   "kind": "record",
+   "record": "auto-c4c32260"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

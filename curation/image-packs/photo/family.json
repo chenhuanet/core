@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/family",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-6d0ec663",
+   "kind": "record",
+   "record": "auto-6d0ec663"
+  },
+  {
+   "id": "auto-69e67b76",
+   "kind": "record",
+   "record": "auto-69e67b76"
+  },
+  {
+   "id": "auto-58a9b151",
+   "kind": "record",
+   "record": "auto-58a9b151"
+  },
+  {
+   "id": "cle-7acebf16",
+   "kind": "record",
+   "record": "cle-7acebf16"
+  },
+  {
+   "id": "cle-0fa22d49",
+   "kind": "record",
+   "record": "cle-0fa22d49"
+  },
+  {
+   "id": "cle-163871ff",
+   "kind": "record",
+   "record": "cle-163871ff"
+  },
+  {
+   "id": "cle-4e0e6959",
+   "kind": "record",
+   "record": "cle-4e0e6959"
+  },
+  {
+   "id": "cle-61f8079d",
+   "kind": "record",
+   "record": "cle-61f8079d"
+  },
+  {
+   "id": "cle-6c314e4b",
+   "kind": "record",
+   "record": "cle-6c314e4b"
+  },
+  {
+   "id": "auto-66dbad66",
+   "kind": "record",
+   "record": "auto-66dbad66"
+  },
+  {
+   "id": "auto-b82d93cd",
+   "kind": "record",
+   "record": "auto-b82d93cd"
+  },
+  {
+   "id": "auto-ce12ad01",
+   "kind": "record",
+   "record": "auto-ce12ad01"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/gardens",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-d4d021c4",
+   "kind": "record",
+   "record": "cle-d4d021c4"
+  },
+  {
+   "id": "cle-d41885e2",
+   "kind": "record",
+   "record": "cle-d41885e2"
+  },
+  {
+   "id": "cle-08d1f669",
+   "kind": "record",
+   "record": "cle-08d1f669"
+  },
+  {
+   "id": "cle-26411205",
+   "kind": "record",
+   "record": "cle-26411205"
+  },
+  {
+   "id": "cle-4a06c04e",
+   "kind": "record",
+   "record": "cle-4a06c04e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

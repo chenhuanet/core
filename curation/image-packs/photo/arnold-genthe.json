@@ -1,0 +1,40 @@
+{
+ "article": "photo/history/photographers/arnold-genthe",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-0b1c560f",
+   "kind": "record",
+   "record": "auto-0b1c560f"
+  },
+  {
+   "id": "auto-5d500d59",
+   "kind": "record",
+   "record": "auto-5d500d59"
+  },
+  {
+   "id": "auto-87fbe9fe",
+   "kind": "record",
+   "record": "auto-87fbe9fe"
+  },
+  {
+   "id": "auto-c2d5c180",
+   "kind": "record",
+   "record": "auto-c2d5c180"
+  },
+  {
+   "id": "auto-c47cb437",
+   "kind": "record",
+   "record": "auto-c47cb437"
+  },
+  {
+   "id": "auto-1c6781ef",
+   "kind": "record",
+   "record": "auto-1c6781ef"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/mountain",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-08-04-img1",
+   "kind": "record",
+   "record": "today-08-04-img1"
+  },
+  {
+   "id": "today-08-04-img2",
+   "kind": "record",
+   "record": "today-08-04-img2"
+  },
+  {
+   "id": "today-08-04-img3",
+   "kind": "record",
+   "record": "today-08-04-img3"
+  },
+  {
+   "id": "today-08-04-img4",
+   "kind": "record",
+   "record": "today-08-04-img4"
+  },
+  {
+   "id": "today-08-04-img5",
+   "kind": "record",
+   "record": "today-08-04-img5"
+  },
+  {
+   "id": "today-08-04-img6",
+   "kind": "record",
+   "record": "today-08-04-img6"
+  },
+  {
+   "id": "today-02-01-img1",
+   "kind": "record",
+   "record": "today-02-01-img1"
+  },
+  {
+   "id": "today-02-01-img2",
+   "kind": "record",
+   "record": "today-02-01-img2"
+  },
+  {
+   "id": "today-02-01-img3",
+   "kind": "record",
+   "record": "today-02-01-img3"
+  },
+  {
+   "id": "today-02-01-img4",
+   "kind": "record",
+   "record": "today-02-01-img4"
+  },
+  {
+   "id": "today-02-01-img5",
+   "kind": "record",
+   "record": "today-02-01-img5"
+  },
+  {
+   "id": "today-02-01-img6",
+   "kind": "record",
+   "record": "today-02-01-img6"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

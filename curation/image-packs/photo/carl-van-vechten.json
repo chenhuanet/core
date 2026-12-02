@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/carl-van-vechten",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-07-01-img1",
+   "kind": "record",
+   "record": "today-07-01-img1"
+  },
+  {
+   "id": "today-07-01-img2",
+   "kind": "record",
+   "record": "today-07-01-img2"
+  },
+  {
+   "id": "today-07-01-img3",
+   "kind": "record",
+   "record": "today-07-01-img3"
+  },
+  {
+   "id": "today-07-01-img4",
+   "kind": "record",
+   "record": "today-07-01-img4"
+  },
+  {
+   "id": "auto-0d876268",
+   "kind": "record",
+   "record": "auto-0d876268"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

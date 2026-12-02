@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/eugene-atget",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-251f762a",
+   "kind": "record",
+   "record": "cle-251f762a"
+  },
+  {
+   "id": "cle-885f9897",
+   "kind": "record",
+   "record": "cle-885f9897"
+  },
+  {
+   "id": "cle-dcfd3b29",
+   "kind": "record",
+   "record": "cle-dcfd3b29"
+  },
+  {
+   "id": "auto-49d603b3",
+   "kind": "record",
+   "record": "auto-49d603b3"
+  },
+  {
+   "id": "auto-9565ffef",
+   "kind": "record",
+   "record": "auto-9565ffef"
+  },
+  {
+   "id": "cle-cb871d41",
+   "kind": "record",
+   "record": "cle-cb871d41"
+  },
+  {
+   "id": "cle-6e5b54cb",
+   "kind": "record",
+   "record": "cle-6e5b54cb"
+  },
+  {
+   "id": "cle-83224cf6",
+   "kind": "record",
+   "record": "cle-83224cf6"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

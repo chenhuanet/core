@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/religion",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "cle-ede88dcd",
+   "kind": "record",
+   "record": "cle-ede88dcd"
+  },
+  {
+   "id": "cle-97b59178",
+   "kind": "record",
+   "record": "cle-97b59178"
+  },
+  {
+   "id": "cle-4492d36e",
+   "kind": "record",
+   "record": "cle-4492d36e"
+  },
+  {
+   "id": "cle-0b3c133d",
+   "kind": "record",
+   "record": "cle-0b3c133d"
+  },
+  {
+   "id": "cle-28468245",
+   "kind": "record",
+   "record": "cle-28468245"
+  },
+  {
+   "id": "cle-801d6cd8",
+   "kind": "record",
+   "record": "cle-801d6cd8"
+  },
+  {
+   "id": "cle-81ae2334",
+   "kind": "record",
+   "record": "cle-81ae2334"
+  },
+  {
+   "id": "cle-1b4794c0",
+   "kind": "record",
+   "record": "cle-1b4794c0"
+  },
+  {
+   "id": "cle-a93187a0",
+   "kind": "record",
+   "record": "cle-a93187a0"
+  },
+  {
+   "id": "cle-d197bba4",
+   "kind": "record",
+   "record": "cle-d197bba4"
+  },
+  {
+   "id": "cle-d37e61b1",
+   "kind": "record",
+   "record": "cle-d37e61b1"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

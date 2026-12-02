@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/bruno-braquehais",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-81b9d04c",
+   "kind": "record",
+   "record": "auto-81b9d04c"
+  },
+  {
+   "id": "auto-a8c60065",
+   "kind": "record",
+   "record": "auto-a8c60065"
+  },
+  {
+   "id": "auto-edc794f7",
+   "kind": "record",
+   "record": "auto-edc794f7"
+  },
+  {
+   "id": "cle-a2c10c34",
+   "kind": "record",
+   "record": "cle-a2c10c34"
+  },
+  {
+   "id": "cle-b8adefa9",
+   "kind": "record",
+   "record": "cle-b8adefa9"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

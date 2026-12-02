@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/fashion",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "cle-2ecf085c",
+   "kind": "record",
+   "record": "cle-2ecf085c"
+  },
+  {
+   "id": "cle-d7ef4a0f",
+   "kind": "record",
+   "record": "cle-d7ef4a0f"
+  },
+  {
+   "id": "cle-6f6b304c",
+   "kind": "record",
+   "record": "cle-6f6b304c"
+  },
+  {
+   "id": "auto-fcd6c171",
+   "kind": "record",
+   "record": "auto-fcd6c171"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

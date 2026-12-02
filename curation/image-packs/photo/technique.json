@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/technique",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-af3c7c10",
+   "kind": "record",
+   "record": "cle-af3c7c10"
+  },
+  {
+   "id": "1843-daguerreotype",
+   "kind": "record",
+   "record": "1843-daguerreotype"
+  },
+  {
+   "id": "1840s-priest",
+   "kind": "record",
+   "record": "1840s-priest"
+  },
+  {
+   "id": "auto-9958c214",
+   "kind": "record",
+   "record": "auto-9958c214"
+  },
+  {
+   "id": "auto-b3321765",
+   "kind": "record",
+   "record": "auto-b3321765"
+  },
+  {
+   "id": "cle-042f04df",
+   "kind": "record",
+   "record": "cle-042f04df"
+  },
+  {
+   "id": "auto-4c1be3bf",
+   "kind": "record",
+   "record": "auto-4c1be3bf"
+  },
+  {
+   "id": "auto-63faa2a2",
+   "kind": "record",
+   "record": "auto-63faa2a2"
+  },
+  {
+   "id": "auto-6d0ec663",
+   "kind": "record",
+   "record": "auto-6d0ec663"
+  },
+  {
+   "id": "auto-b6af4fb2",
+   "kind": "record",
+   "record": "auto-b6af4fb2"
+  },
+  {
+   "id": "auto-f1401665",
+   "kind": "record",
+   "record": "auto-f1401665"
+  },
+  {
+   "id": "cle-35c60fd3",
+   "kind": "record",
+   "record": "cle-35c60fd3"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/thomas-ruff",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-20776fa0",
+   "kind": "record",
+   "record": "auto-20776fa0"
+  },
+  {
+   "id": "auto-e1b32640",
+   "kind": "record",
+   "record": "auto-e1b32640"
+  },
+  {
+   "id": "today-01-10-img1",
+   "kind": "record",
+   "record": "today-01-10-img1"
+  },
+  {
+   "id": "today-01-10-img2",
+   "kind": "record",
+   "record": "today-01-10-img2"
+  },
+  {
+   "id": "today-01-10-img3",
+   "kind": "record",
+   "record": "today-01-10-img3"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

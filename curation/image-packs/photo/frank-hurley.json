@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/frank-hurley",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-8365b881",
+   "kind": "record",
+   "record": "auto-8365b881"
+  },
+  {
+   "id": "today-12-05-img3",
+   "kind": "record",
+   "record": "today-12-05-img3"
+  },
+  {
+   "id": "today-12-05-img5",
+   "kind": "record",
+   "record": "today-12-05-img5"
+  },
+  {
+   "id": "auto-11b56c44",
+   "kind": "record",
+   "record": "auto-11b56c44"
+  },
+  {
+   "id": "auto-2901fe40",
+   "kind": "record",
+   "record": "auto-2901fe40"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

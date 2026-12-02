@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/travel",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-9d68727e",
+   "kind": "record",
+   "record": "cle-9d68727e"
+  },
+  {
+   "id": "auto-6c4aadaa",
+   "kind": "record",
+   "record": "auto-6c4aadaa"
+  },
+  {
+   "id": "auto-842331b8",
+   "kind": "record",
+   "record": "auto-842331b8"
+  },
+  {
+   "id": "cle-090935c5",
+   "kind": "record",
+   "record": "cle-090935c5"
+  },
+  {
+   "id": "auto-75536b48",
+   "kind": "record",
+   "record": "auto-75536b48"
+  },
+  {
+   "id": "auto-d955c200",
+   "kind": "record",
+   "record": "auto-d955c200"
+  },
+  {
+   "id": "auto-31ad0720",
+   "kind": "record",
+   "record": "auto-31ad0720"
+  },
+  {
+   "id": "auto-450b3d58",
+   "kind": "record",
+   "record": "auto-450b3d58"
+  },
+  {
+   "id": "auto-711f3631",
+   "kind": "record",
+   "record": "auto-711f3631"
+  },
+  {
+   "id": "auto-87aad6ae",
+   "kind": "record",
+   "record": "auto-87aad6ae"
+  },
+  {
+   "id": "auto-91185cfe",
+   "kind": "record",
+   "record": "auto-91185cfe"
+  },
+  {
+   "id": "auto-91c1dd15",
+   "kind": "record",
+   "record": "auto-91c1dd15"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

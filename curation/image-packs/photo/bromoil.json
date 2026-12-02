@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/bromoil",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-1b2f8015",
+   "kind": "record",
+   "record": "auto-1b2f8015"
+  },
+  {
+   "id": "auto-34c11ee6",
+   "kind": "record",
+   "record": "auto-34c11ee6"
+  },
+  {
+   "id": "cle-3b5971ba",
+   "kind": "record",
+   "record": "cle-3b5971ba"
+  },
+  {
+   "id": "today-07-07-img1",
+   "kind": "record",
+   "record": "today-07-07-img1"
+  },
+  {
+   "id": "today-07-07-img2",
+   "kind": "record",
+   "record": "today-07-07-img2"
+  },
+  {
+   "id": "today-07-07-img3",
+   "kind": "record",
+   "record": "today-07-07-img3"
+  },
+  {
+   "id": "today-07-07-img4",
+   "kind": "record",
+   "record": "today-07-07-img4"
+  },
+  {
+   "id": "today-07-07-img5",
+   "kind": "record",
+   "record": "today-07-07-img5"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

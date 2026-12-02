@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/john-thomson",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7edb38bc",
+   "kind": "record",
+   "record": "cle-7edb38bc"
+  },
+  {
+   "id": "cle-23a2ad06",
+   "kind": "record",
+   "record": "cle-23a2ad06"
+  },
+  {
+   "id": "cle-6dab64d1",
+   "kind": "record",
+   "record": "cle-6dab64d1"
+  },
+  {
+   "id": "cle-d4ae8939",
+   "kind": "record",
+   "record": "cle-d4ae8939"
+  },
+  {
+   "id": "cle-06deaf23",
+   "kind": "record",
+   "record": "cle-06deaf23"
+  },
+  {
+   "id": "cle-21ac3fd3",
+   "kind": "record",
+   "record": "cle-21ac3fd3"
+  },
+  {
+   "id": "cle-0d6f61d4",
+   "kind": "record",
+   "record": "cle-0d6f61d4"
+  },
+  {
+   "id": "cle-15d67eef",
+   "kind": "record",
+   "record": "cle-15d67eef"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

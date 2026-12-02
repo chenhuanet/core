@@ -1,0 +1,25 @@
+{
+ "article": "photo/history/photographers/claude-monet",
+ "site": "photo",
+ "tier": "C",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-10-16-img4",
+   "kind": "record",
+   "record": "today-10-16-img4"
+  },
+  {
+   "id": "today-10-16-img6",
+   "kind": "record",
+   "record": "today-10-16-img6"
+  },
+  {
+   "id": "today-10-21-alt3",
+   "kind": "record",
+   "record": "today-10-21-alt3"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

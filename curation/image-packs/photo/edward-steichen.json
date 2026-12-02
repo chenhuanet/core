@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/edward-steichen",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "1900-mailcar",
+   "kind": "record",
+   "record": "1900-mailcar"
+  },
+  {
+   "id": "1900-women",
+   "kind": "record",
+   "record": "1900-women"
+  },
+  {
+   "id": "auto-0268654c",
+   "kind": "record",
+   "record": "auto-0268654c"
+  },
+  {
+   "id": "auto-0400f71f",
+   "kind": "record",
+   "record": "auto-0400f71f"
+  },
+  {
+   "id": "auto-0451b69f",
+   "kind": "record",
+   "record": "auto-0451b69f"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

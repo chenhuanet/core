@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/john-murray",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-cef046bc",
+   "kind": "record",
+   "record": "cle-cef046bc"
+  },
+  {
+   "id": "cle-d10f4153",
+   "kind": "record",
+   "record": "cle-d10f4153"
+  },
+  {
+   "id": "cle-e9d84cf4",
+   "kind": "record",
+   "record": "cle-e9d84cf4"
+  },
+  {
+   "id": "cle-bf98d746",
+   "kind": "record",
+   "record": "cle-bf98d746"
+  },
+  {
+   "id": "cle-6dfde0ae",
+   "kind": "record",
+   "record": "cle-6dfde0ae"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/daido-moriyama",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-0e4e648c",
+   "kind": "record",
+   "record": "auto-0e4e648c"
+  },
+  {
+   "id": "auto-0e94ec40",
+   "kind": "record",
+   "record": "auto-0e94ec40"
+  },
+  {
+   "id": "auto-33bcbf6e",
+   "kind": "record",
+   "record": "auto-33bcbf6e"
+  },
+  {
+   "id": "auto-48867d97",
+   "kind": "record",
+   "record": "auto-48867d97"
+  },
+  {
+   "id": "auto-5b84c408",
+   "kind": "record",
+   "record": "auto-5b84c408"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

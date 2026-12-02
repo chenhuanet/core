@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/horacio-coppola",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-c0dce706",
+   "kind": "record",
+   "record": "auto-c0dce706"
+  },
+  {
+   "id": "auto-cb523fb7",
+   "kind": "record",
+   "record": "auto-cb523fb7"
+  },
+  {
+   "id": "auto-e1d85891",
+   "kind": "record",
+   "record": "auto-e1d85891"
+  },
+  {
+   "id": "auto-21d2b671",
+   "kind": "record",
+   "record": "auto-21d2b671"
+  },
+  {
+   "id": "auto-2264ae53",
+   "kind": "record",
+   "record": "auto-2264ae53"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

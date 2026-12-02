@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/felice-beato",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-a93187a0",
+   "kind": "record",
+   "record": "cle-a93187a0"
+  },
+  {
+   "id": "cle-08d1f669",
+   "kind": "record",
+   "record": "cle-08d1f669"
+  },
+  {
+   "id": "cle-2fc7fb34",
+   "kind": "record",
+   "record": "cle-2fc7fb34"
+  },
+  {
+   "id": "cle-35bbc577",
+   "kind": "record",
+   "record": "cle-35bbc577"
+  },
+  {
+   "id": "cle-6e011626",
+   "kind": "record",
+   "record": "cle-6e011626"
+  },
+  {
+   "id": "cle-fb1963e9",
+   "kind": "record",
+   "record": "cle-fb1963e9"
+  },
+  {
+   "id": "auto-67f9ec22",
+   "kind": "record",
+   "record": "auto-67f9ec22"
+  },
+  {
+   "id": "auto-7f45ffe9",
+   "kind": "record",
+   "record": "auto-7f45ffe9"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

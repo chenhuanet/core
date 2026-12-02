@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/herbert-ponting",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-1b2f8015",
+   "kind": "record",
+   "record": "auto-1b2f8015"
+  },
+  {
+   "id": "auto-18bee095",
+   "kind": "record",
+   "record": "auto-18bee095"
+  },
+  {
+   "id": "auto-3656939c",
+   "kind": "record",
+   "record": "auto-3656939c"
+  },
+  {
+   "id": "auto-3cdfe491",
+   "kind": "record",
+   "record": "auto-3cdfe491"
+  },
+  {
+   "id": "auto-48680266",
+   "kind": "record",
+   "record": "auto-48680266"
+  },
+  {
+   "id": "auto-7aa72495",
+   "kind": "record",
+   "record": "auto-7aa72495"
+  },
+  {
+   "id": "auto-d5d54d67",
+   "kind": "record",
+   "record": "auto-d5d54d67"
+  },
+  {
+   "id": "auto-d6cc09ce",
+   "kind": "record",
+   "record": "auto-d6cc09ce"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

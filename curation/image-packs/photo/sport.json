@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/themes/sport",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-65febf73",
+   "kind": "record",
+   "record": "cle-65febf73"
+  },
+  {
+   "id": "auto-3f528c86",
+   "kind": "record",
+   "record": "auto-3f528c86"
+  },
+  {
+   "id": "auto-025a2047",
+   "kind": "record",
+   "record": "auto-025a2047"
+  },
+  {
+   "id": "auto-590121aa",
+   "kind": "record",
+   "record": "auto-590121aa"
+  },
+  {
+   "id": "auto-5ee1e936",
+   "kind": "record",
+   "record": "auto-5ee1e936"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

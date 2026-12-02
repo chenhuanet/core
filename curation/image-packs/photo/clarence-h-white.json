@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/clarence-h-white",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-6192e219",
+   "kind": "record",
+   "record": "cle-6192e219"
+  },
+  {
+   "id": "cle-99d2a31a",
+   "kind": "record",
+   "record": "cle-99d2a31a"
+  },
+  {
+   "id": "cle-54d5662f",
+   "kind": "record",
+   "record": "cle-54d5662f"
+  },
+  {
+   "id": "cle-41548604",
+   "kind": "record",
+   "record": "cle-41548604"
+  },
+  {
+   "id": "auto-0d3092e4",
+   "kind": "record",
+   "record": "auto-0d3092e4"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

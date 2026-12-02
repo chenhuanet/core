@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/lai-fong",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-62a7a7c2",
+   "kind": "record",
+   "record": "cle-62a7a7c2"
+  },
+  {
+   "id": "cle-c56cad85",
+   "kind": "record",
+   "record": "cle-c56cad85"
+  },
+  {
+   "id": "cle-117289d5",
+   "kind": "record",
+   "record": "cle-117289d5"
+  },
+  {
+   "id": "cle-19f34e5e",
+   "kind": "record",
+   "record": "cle-19f34e5e"
+  },
+  {
+   "id": "cle-908a68a2",
+   "kind": "record",
+   "record": "cle-908a68a2"
+  },
+  {
+   "id": "cle-c034ba81",
+   "kind": "record",
+   "record": "cle-c034ba81"
+  },
+  {
+   "id": "cle-e46d123b",
+   "kind": "record",
+   "record": "cle-e46d123b"
+  },
+  {
+   "id": "cle-ffc39443",
+   "kind": "record",
+   "record": "cle-ffc39443"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

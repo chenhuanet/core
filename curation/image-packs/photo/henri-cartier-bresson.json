@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/henri-cartier-bresson",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-66e78ded",
+   "kind": "record",
+   "record": "auto-66e78ded"
+  },
+  {
+   "id": "auto-8af63f17",
+   "kind": "record",
+   "record": "auto-8af63f17"
+  },
+  {
+   "id": "today-08-02-img1",
+   "kind": "record",
+   "record": "today-08-02-img1"
+  },
+  {
+   "id": "today-08-02-img2",
+   "kind": "record",
+   "record": "today-08-02-img2"
+  },
+  {
+   "id": "today-08-02-img3",
+   "kind": "record",
+   "record": "today-08-02-img3"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

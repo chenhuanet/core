@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/landscape",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-1e205e65",
+   "kind": "record",
+   "record": "cle-1e205e65"
+  },
+  {
+   "id": "cle-1cc45b11",
+   "kind": "record",
+   "record": "cle-1cc45b11"
+  },
+  {
+   "id": "auto-bc962c78",
+   "kind": "record",
+   "record": "auto-bc962c78"
+  },
+  {
+   "id": "cle-f490b9d0",
+   "kind": "record",
+   "record": "cle-f490b9d0"
+  },
+  {
+   "id": "1852-bridge",
+   "kind": "record",
+   "record": "1852-bridge"
+  },
+  {
+   "id": "cle-8e2890bd",
+   "kind": "record",
+   "record": "cle-8e2890bd"
+  },
+  {
+   "id": "cle-d60188ee",
+   "kind": "record",
+   "record": "cle-d60188ee"
+  },
+  {
+   "id": "cle-df20ec79",
+   "kind": "record",
+   "record": "cle-df20ec79"
+  },
+  {
+   "id": "cle-01fc05ab",
+   "kind": "record",
+   "record": "cle-01fc05ab"
+  },
+  {
+   "id": "cle-041c9034",
+   "kind": "record",
+   "record": "cle-041c9034"
+  },
+  {
+   "id": "cle-763f9d77",
+   "kind": "record",
+   "record": "cle-763f9d77"
+  },
+  {
+   "id": "cle-2169a0ee",
+   "kind": "record",
+   "record": "cle-2169a0ee"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

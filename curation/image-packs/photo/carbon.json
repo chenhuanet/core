@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/carbon",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-0399160d",
+   "kind": "record",
+   "record": "cle-0399160d"
+  },
+  {
+   "id": "cle-2592a2fa",
+   "kind": "record",
+   "record": "cle-2592a2fa"
+  },
+  {
+   "id": "cle-6dbb6e2b",
+   "kind": "record",
+   "record": "cle-6dbb6e2b"
+  },
+  {
+   "id": "cle-cfd1a70d",
+   "kind": "record",
+   "record": "cle-cfd1a70d"
+  },
+  {
+   "id": "cle-ecebbcac",
+   "kind": "record",
+   "record": "cle-ecebbcac"
+  },
+  {
+   "id": "cle-f15d4216",
+   "kind": "record",
+   "record": "cle-f15d4216"
+  },
+  {
+   "id": "cle-fe0afa4f",
+   "kind": "record",
+   "record": "cle-fe0afa4f"
+  },
+  {
+   "id": "today-06-29-img1",
+   "kind": "record",
+   "record": "today-06-29-img1"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

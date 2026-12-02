@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/contact-printing",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-4c1be3bf",
+   "kind": "record",
+   "record": "auto-4c1be3bf"
+  },
+  {
+   "id": "auto-60cd6a39",
+   "kind": "record",
+   "record": "auto-60cd6a39"
+  },
+  {
+   "id": "auto-63faa2a2",
+   "kind": "record",
+   "record": "auto-63faa2a2"
+  },
+  {
+   "id": "auto-6d0ec663",
+   "kind": "record",
+   "record": "auto-6d0ec663"
+  },
+  {
+   "id": "auto-7413995f",
+   "kind": "record",
+   "record": "auto-7413995f"
+  },
+  {
+   "id": "auto-a7fceace",
+   "kind": "record",
+   "record": "auto-a7fceace"
+  },
+  {
+   "id": "auto-aa9dbaeb",
+   "kind": "record",
+   "record": "auto-aa9dbaeb"
+  },
+  {
+   "id": "auto-b6765240",
+   "kind": "record",
+   "record": "auto-b6765240"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

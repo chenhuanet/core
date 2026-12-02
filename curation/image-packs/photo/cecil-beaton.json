@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/cecil-beaton",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-67f9ec22",
+   "kind": "record",
+   "record": "auto-67f9ec22"
+  },
+  {
+   "id": "auto-7f45ffe9",
+   "kind": "record",
+   "record": "auto-7f45ffe9"
+  },
+  {
+   "id": "auto-663eeeac",
+   "kind": "record",
+   "record": "auto-663eeeac"
+  },
+  {
+   "id": "auto-0213c3fa",
+   "kind": "record",
+   "record": "auto-0213c3fa"
+  },
+  {
+   "id": "auto-3928550f",
+   "kind": "record",
+   "record": "auto-3928550f"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

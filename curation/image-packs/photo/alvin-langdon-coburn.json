@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/alvin-langdon-coburn",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-11b56c44",
+   "kind": "record",
+   "record": "auto-11b56c44"
+  },
+  {
+   "id": "auto-2901fe40",
+   "kind": "record",
+   "record": "auto-2901fe40"
+  },
+  {
+   "id": "auto-3b679b8b",
+   "kind": "record",
+   "record": "auto-3b679b8b"
+  },
+  {
+   "id": "auto-5a0de0be",
+   "kind": "record",
+   "record": "auto-5a0de0be"
+  },
+  {
+   "id": "auto-c974d109",
+   "kind": "record",
+   "record": "auto-c974d109"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/labour",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7d0a5257",
+   "kind": "record",
+   "record": "cle-7d0a5257"
+  },
+  {
+   "id": "cle-50b4e27a",
+   "kind": "record",
+   "record": "cle-50b4e27a"
+  },
+  {
+   "id": "cle-e38612bb",
+   "kind": "record",
+   "record": "cle-e38612bb"
+  },
+  {
+   "id": "auto-292f5bcc",
+   "kind": "record",
+   "record": "auto-292f5bcc"
+  },
+  {
+   "id": "auto-7a477d2f",
+   "kind": "record",
+   "record": "auto-7a477d2f"
+  },
+  {
+   "id": "auto-7c67e6e1",
+   "kind": "record",
+   "record": "auto-7c67e6e1"
+  },
+  {
+   "id": "auto-a41d2bec",
+   "kind": "record",
+   "record": "auto-a41d2bec"
+  },
+  {
+   "id": "auto-a431c3f4",
+   "kind": "record",
+   "record": "auto-a431c3f4"
+  },
+  {
+   "id": "auto-e280aab3",
+   "kind": "record",
+   "record": "auto-e280aab3"
+  },
+  {
+   "id": "cle-808e6c5f",
+   "kind": "record",
+   "record": "cle-808e6c5f"
+  },
+  {
+   "id": "cle-a1ab6850",
+   "kind": "record",
+   "record": "cle-a1ab6850"
+  },
+  {
+   "id": "cle-43af4872",
+   "kind": "record",
+   "record": "cle-43af4872"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

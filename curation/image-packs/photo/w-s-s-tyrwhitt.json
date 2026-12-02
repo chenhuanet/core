@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/w-s-s-tyrwhitt",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-7a9ddda0",
+   "kind": "record",
+   "record": "auto-7a9ddda0"
+  },
+  {
+   "id": "auto-a8ec90dc",
+   "kind": "record",
+   "record": "auto-a8ec90dc"
+  },
+  {
+   "id": "auto-b71cab38",
+   "kind": "record",
+   "record": "auto-b71cab38"
+  },
+  {
+   "id": "auto-d2a54468",
+   "kind": "record",
+   "record": "auto-d2a54468"
+  },
+  {
+   "id": "auto-fc8d9c3d",
+   "kind": "record",
+   "record": "auto-fc8d9c3d"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/trails/water",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-8e2890bd",
+   "kind": "record",
+   "record": "cle-8e2890bd"
+  },
+  {
+   "id": "cle-df20ec79",
+   "kind": "record",
+   "record": "cle-df20ec79"
+  },
+  {
+   "id": "cle-01fc05ab",
+   "kind": "record",
+   "record": "cle-01fc05ab"
+  },
+  {
+   "id": "cle-e38612bb",
+   "kind": "record",
+   "record": "cle-e38612bb"
+  },
+  {
+   "id": "cle-4103fc40",
+   "kind": "record",
+   "record": "cle-4103fc40"
+  },
+  {
+   "id": "cle-b8adefa9",
+   "kind": "record",
+   "record": "cle-b8adefa9"
+  },
+  {
+   "id": "cle-35c7b966",
+   "kind": "record",
+   "record": "cle-35c7b966"
+  },
+  {
+   "id": "cle-4c514387",
+   "kind": "record",
+   "record": "cle-4c514387"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

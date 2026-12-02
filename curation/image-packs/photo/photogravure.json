@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/photogravure",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-70e7883b",
+   "kind": "record",
+   "record": "auto-70e7883b"
+  },
+  {
+   "id": "cle-12b15de1",
+   "kind": "record",
+   "record": "cle-12b15de1"
+  },
+  {
+   "id": "cle-1c5aefb5",
+   "kind": "record",
+   "record": "cle-1c5aefb5"
+  },
+  {
+   "id": "cle-d1812117",
+   "kind": "record",
+   "record": "cle-d1812117"
+  },
+  {
+   "id": "cle-f8db429d",
+   "kind": "record",
+   "record": "cle-f8db429d"
+  },
+  {
+   "id": "auto-09790f09",
+   "kind": "record",
+   "record": "auto-09790f09"
+  },
+  {
+   "id": "auto-14b0f8a3",
+   "kind": "record",
+   "record": "auto-14b0f8a3"
+  },
+  {
+   "id": "auto-24509e70",
+   "kind": "record",
+   "record": "auto-24509e70"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

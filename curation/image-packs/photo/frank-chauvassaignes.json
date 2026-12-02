@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/frank-chauvassaignes",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-e6a72d67",
+   "kind": "record",
+   "record": "cle-e6a72d67"
+  },
+  {
+   "id": "cle-01fc05ab",
+   "kind": "record",
+   "record": "cle-01fc05ab"
+  },
+  {
+   "id": "cle-2169a0ee",
+   "kind": "record",
+   "record": "cle-2169a0ee"
+  },
+  {
+   "id": "cle-af3c7c10",
+   "kind": "record",
+   "record": "cle-af3c7c10"
+  },
+  {
+   "id": "cle-3e2bb507",
+   "kind": "record",
+   "record": "cle-3e2bb507"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

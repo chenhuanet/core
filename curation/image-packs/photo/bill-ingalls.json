@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/bill-ingalls",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-acfa8d97",
+   "kind": "record",
+   "record": "auto-acfa8d97"
+  },
+  {
+   "id": "auto-0d7485c4",
+   "kind": "record",
+   "record": "auto-0d7485c4"
+  },
+  {
+   "id": "auto-1993d3b3",
+   "kind": "record",
+   "record": "auto-1993d3b3"
+  },
+  {
+   "id": "auto-344c1abb",
+   "kind": "record",
+   "record": "auto-344c1abb"
+  },
+  {
+   "id": "auto-38927935",
+   "kind": "record",
+   "record": "auto-38927935"
+  },
+  {
+   "id": "auto-41063605",
+   "kind": "record",
+   "record": "auto-41063605"
+  },
+  {
+   "id": "auto-54a0b09e",
+   "kind": "record",
+   "record": "auto-54a0b09e"
+  },
+  {
+   "id": "auto-d726a370",
+   "kind": "record",
+   "record": "auto-d726a370"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

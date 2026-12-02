@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/rinko-kawauchi",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-221fe4a6",
+   "kind": "record",
+   "record": "auto-221fe4a6"
+  },
+  {
+   "id": "auto-b9cbae33",
+   "kind": "record",
+   "record": "auto-b9cbae33"
+  },
+  {
+   "id": "auto-be0e7d35",
+   "kind": "record",
+   "record": "auto-be0e7d35"
+  },
+  {
+   "id": "auto-e4984222",
+   "kind": "record",
+   "record": "auto-e4984222"
+  },
+  {
+   "id": "auto-eac1c1e1",
+   "kind": "record",
+   "record": "auto-eac1c1e1"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

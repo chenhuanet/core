@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/henry-bowers",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-9db41e2d",
+   "kind": "record",
+   "record": "auto-9db41e2d"
+  },
+  {
+   "id": "auto-441b3375",
+   "kind": "record",
+   "record": "auto-441b3375"
+  },
+  {
+   "id": "auto-c36deb90",
+   "kind": "record",
+   "record": "auto-c36deb90"
+  },
+  {
+   "id": "auto-d9eb00a1",
+   "kind": "record",
+   "record": "auto-d9eb00a1"
+  },
+  {
+   "id": "auto-7ea844fe",
+   "kind": "record",
+   "record": "auto-7ea844fe"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

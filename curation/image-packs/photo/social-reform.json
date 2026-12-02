@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/social-reform",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-1ee48dde",
+   "kind": "record",
+   "record": "auto-1ee48dde"
+  },
+  {
+   "id": "auto-d206584b",
+   "kind": "record",
+   "record": "auto-d206584b"
+  },
+  {
+   "id": "auto-e9e6f688",
+   "kind": "record",
+   "record": "auto-e9e6f688"
+  },
+  {
+   "id": "auto-0f736617",
+   "kind": "record",
+   "record": "auto-0f736617"
+  },
+  {
+   "id": "auto-dd3553cd",
+   "kind": "record",
+   "record": "auto-dd3553cd"
+  },
+  {
+   "id": "auto-83ff94f5",
+   "kind": "record",
+   "record": "auto-83ff94f5"
+  },
+  {
+   "id": "auto-98ea22d5",
+   "kind": "record",
+   "record": "auto-98ea22d5"
+  },
+  {
+   "id": "auto-45d8b80e",
+   "kind": "record",
+   "record": "auto-45d8b80e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

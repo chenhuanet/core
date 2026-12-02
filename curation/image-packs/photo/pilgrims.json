@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/pilgrims",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "cle-ede88dcd",
+   "kind": "record",
+   "record": "cle-ede88dcd"
+  },
+  {
+   "id": "cle-97b59178",
+   "kind": "record",
+   "record": "cle-97b59178"
+  },
+  {
+   "id": "cle-4492d36e",
+   "kind": "record",
+   "record": "cle-4492d36e"
+  },
+  {
+   "id": "cle-0b3c133d",
+   "kind": "record",
+   "record": "cle-0b3c133d"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

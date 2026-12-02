@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/c-c-pierce",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-6b2cbb55",
+   "kind": "record",
+   "record": "auto-6b2cbb55"
+  },
+  {
+   "id": "auto-c0bd35cb",
+   "kind": "record",
+   "record": "auto-c0bd35cb"
+  },
+  {
+   "id": "auto-e171ecd4",
+   "kind": "record",
+   "record": "auto-e171ecd4"
+  },
+  {
+   "id": "auto-184b1355",
+   "kind": "record",
+   "record": "auto-184b1355"
+  },
+  {
+   "id": "auto-300b2543",
+   "kind": "record",
+   "record": "auto-300b2543"
+  },
+  {
+   "id": "auto-332e78b0",
+   "kind": "record",
+   "record": "auto-332e78b0"
+  },
+  {
+   "id": "auto-46800749",
+   "kind": "record",
+   "record": "auto-46800749"
+  },
+  {
+   "id": "auto-5a64c2ec",
+   "kind": "record",
+   "record": "auto-5a64c2ec"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

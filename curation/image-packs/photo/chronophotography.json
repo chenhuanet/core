@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/chronophotography",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-06-15-img4",
+   "kind": "record",
+   "record": "today-06-15-img4"
+  },
+  {
+   "id": "today-06-15-img6",
+   "kind": "record",
+   "record": "today-06-15-img6"
+  },
+  {
+   "id": "cle-12fc8252",
+   "kind": "record",
+   "record": "cle-12fc8252"
+  },
+  {
+   "id": "cle-2fcc8f9c",
+   "kind": "record",
+   "record": "cle-2fcc8f9c"
+  },
+  {
+   "id": "cle-63f85dd7",
+   "kind": "record",
+   "record": "cle-63f85dd7"
+  },
+  {
+   "id": "cle-a6304fe8",
+   "kind": "record",
+   "record": "cle-a6304fe8"
+  },
+  {
+   "id": "auto-a25d297e",
+   "kind": "record",
+   "record": "auto-a25d297e"
+  },
+  {
+   "id": "cle-23a2ad06",
+   "kind": "record",
+   "record": "cle-23a2ad06"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

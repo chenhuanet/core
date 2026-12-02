@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/colonial-survey",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-1148e103",
+   "kind": "record",
+   "record": "cle-1148e103"
+  },
+  {
+   "id": "cle-1e6bf358",
+   "kind": "record",
+   "record": "cle-1e6bf358"
+  },
+  {
+   "id": "cle-529365e1",
+   "kind": "record",
+   "record": "cle-529365e1"
+  },
+  {
+   "id": "cle-5595cea5",
+   "kind": "record",
+   "record": "cle-5595cea5"
+  },
+  {
+   "id": "cle-37a2583b",
+   "kind": "record",
+   "record": "cle-37a2583b"
+  },
+  {
+   "id": "cle-c9f843e3",
+   "kind": "record",
+   "record": "cle-c9f843e3"
+  },
+  {
+   "id": "cle-031a7d14",
+   "kind": "record",
+   "record": "cle-031a7d14"
+  },
+  {
+   "id": "cle-09198f5b",
+   "kind": "record",
+   "record": "cle-09198f5b"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

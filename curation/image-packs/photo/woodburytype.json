@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/woodburytype",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-2cd4d23f",
+   "kind": "record",
+   "record": "auto-2cd4d23f"
+  },
+  {
+   "id": "auto-b25fd0c9",
+   "kind": "record",
+   "record": "auto-b25fd0c9"
+  },
+  {
+   "id": "cle-1148e103",
+   "kind": "record",
+   "record": "cle-1148e103"
+  },
+  {
+   "id": "cle-117289d5",
+   "kind": "record",
+   "record": "cle-117289d5"
+  },
+  {
+   "id": "cle-1e6bf358",
+   "kind": "record",
+   "record": "cle-1e6bf358"
+  },
+  {
+   "id": "cle-529365e1",
+   "kind": "record",
+   "record": "cle-529365e1"
+  },
+  {
+   "id": "cle-5595cea5",
+   "kind": "record",
+   "record": "cle-5595cea5"
+  },
+  {
+   "id": "cle-c0fafc86",
+   "kind": "record",
+   "record": "cle-c0fafc86"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/carlo-naya",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-3f8c43da",
+   "kind": "record",
+   "record": "cle-3f8c43da"
+  },
+  {
+   "id": "cle-9d68727e",
+   "kind": "record",
+   "record": "cle-9d68727e"
+  },
+  {
+   "id": "cle-d3eb6810",
+   "kind": "record",
+   "record": "cle-d3eb6810"
+  },
+  {
+   "id": "cle-1b4794c0",
+   "kind": "record",
+   "record": "cle-1b4794c0"
+  },
+  {
+   "id": "cle-1bb5c57f",
+   "kind": "record",
+   "record": "cle-1bb5c57f"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

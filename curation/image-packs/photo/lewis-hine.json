@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/lewis-hine",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-1998-78-5-1583",
+   "kind": "record",
+   "record": "cle-1998-78-5-1583"
+  },
+  {
+   "id": "cle-1955-302-8-1668",
+   "kind": "record",
+   "record": "cle-1955-302-8-1668"
+  },
+  {
+   "id": "cle-1955-37-6-1684",
+   "kind": "record",
+   "record": "cle-1955-37-6-1684"
+  },
+  {
+   "id": "cle-1985-71-2-1788",
+   "kind": "record",
+   "record": "cle-1985-71-2-1788"
+  },
+  {
+   "id": "cle-62a7a7c2",
+   "kind": "record",
+   "record": "cle-62a7a7c2"
+  },
+  {
+   "id": "cle-c56cad85",
+   "kind": "record",
+   "record": "cle-c56cad85"
+  },
+  {
+   "id": "cle-117289d5",
+   "kind": "record",
+   "record": "cle-117289d5"
+  },
+  {
+   "id": "cle-19f34e5e",
+   "kind": "record",
+   "record": "cle-19f34e5e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

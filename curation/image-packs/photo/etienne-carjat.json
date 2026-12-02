@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/etienne-carjat",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-b0e63714",
+   "kind": "record",
+   "record": "cle-b0e63714"
+  },
+  {
+   "id": "cle-12b15de1",
+   "kind": "record",
+   "record": "cle-12b15de1"
+  },
+  {
+   "id": "cle-1c5aefb5",
+   "kind": "record",
+   "record": "cle-1c5aefb5"
+  },
+  {
+   "id": "cle-f8db429d",
+   "kind": "record",
+   "record": "cle-f8db429d"
+  },
+  {
+   "id": "cle-35c7b966",
+   "kind": "record",
+   "record": "cle-35c7b966"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

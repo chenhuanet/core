@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/gustave-le-gray",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-95534321",
+   "kind": "record",
+   "record": "cle-95534321"
+  },
+  {
+   "id": "cle-1cc45b11",
+   "kind": "record",
+   "record": "cle-1cc45b11"
+  },
+  {
+   "id": "cle-052cb0c2",
+   "kind": "record",
+   "record": "cle-052cb0c2"
+  },
+  {
+   "id": "cle-763f9d77",
+   "kind": "record",
+   "record": "cle-763f9d77"
+  },
+  {
+   "id": "today-08-24-img4",
+   "kind": "record",
+   "record": "today-08-24-img4"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

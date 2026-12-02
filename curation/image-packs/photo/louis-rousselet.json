@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/louis-rousselet",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-16860e61",
+   "kind": "record",
+   "record": "cle-16860e61"
+  },
+  {
+   "id": "cle-16bc1067",
+   "kind": "record",
+   "record": "cle-16bc1067"
+  },
+  {
+   "id": "cle-1afc7649",
+   "kind": "record",
+   "record": "cle-1afc7649"
+  },
+  {
+   "id": "cle-21b2924e",
+   "kind": "record",
+   "record": "cle-21b2924e"
+  },
+  {
+   "id": "cle-289043fd",
+   "kind": "record",
+   "record": "cle-289043fd"
+  },
+  {
+   "id": "cle-3512cd95",
+   "kind": "record",
+   "record": "cle-3512cd95"
+  },
+  {
+   "id": "cle-3996bd99",
+   "kind": "record",
+   "record": "cle-3996bd99"
+  },
+  {
+   "id": "cle-43af4872",
+   "kind": "record",
+   "record": "cle-43af4872"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

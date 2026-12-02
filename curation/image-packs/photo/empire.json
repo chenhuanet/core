@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/empire",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-60cd6a39",
+   "kind": "record",
+   "record": "auto-60cd6a39"
+  },
+  {
+   "id": "auto-a7fceace",
+   "kind": "record",
+   "record": "auto-a7fceace"
+  },
+  {
+   "id": "auto-aa9dbaeb",
+   "kind": "record",
+   "record": "auto-aa9dbaeb"
+  },
+  {
+   "id": "auto-b6765240",
+   "kind": "record",
+   "record": "auto-b6765240"
+  },
+  {
+   "id": "auto-bc962c78",
+   "kind": "record",
+   "record": "auto-bc962c78"
+  },
+  {
+   "id": "auto-c32f9a86",
+   "kind": "record",
+   "record": "auto-c32f9a86"
+  },
+  {
+   "id": "auto-e2f8e86c",
+   "kind": "record",
+   "record": "auto-e2f8e86c"
+  },
+  {
+   "id": "auto-ecd9ef45",
+   "kind": "record",
+   "record": "auto-ecd9ef45"
+  },
+  {
+   "id": "auto-f0a5ba19",
+   "kind": "record",
+   "record": "auto-f0a5ba19"
+  },
+  {
+   "id": "cle-06a426ad",
+   "kind": "record",
+   "record": "cle-06a426ad"
+  },
+  {
+   "id": "cle-3c2982a2",
+   "kind": "record",
+   "record": "cle-3c2982a2"
+  },
+  {
+   "id": "cle-77dcb5ad",
+   "kind": "record",
+   "record": "cle-77dcb5ad"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/john-t-daniels",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-27969e5b",
+   "kind": "record",
+   "record": "auto-27969e5b"
+  },
+  {
+   "id": "auto-35675753",
+   "kind": "record",
+   "record": "auto-35675753"
+  },
+  {
+   "id": "auto-4e7fa37a",
+   "kind": "record",
+   "record": "auto-4e7fa37a"
+  },
+  {
+   "id": "auto-8c9b657e",
+   "kind": "record",
+   "record": "auto-8c9b657e"
+  },
+  {
+   "id": "auto-cb2a8c27",
+   "kind": "record",
+   "record": "auto-cb2a8c27"
+  },
+  {
+   "id": "auto-d58c5344",
+   "kind": "record",
+   "record": "auto-d58c5344"
+  },
+  {
+   "id": "auto-e7ca592a",
+   "kind": "record",
+   "record": "auto-e7ca592a"
+  },
+  {
+   "id": "auto-fa4d1be1",
+   "kind": "record",
+   "record": "auto-fa4d1be1"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

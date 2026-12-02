@@ -1,0 +1,40 @@
+{
+ "article": "photo/history/photographers/william-saunders",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-a63358a3",
+   "kind": "record",
+   "record": "cle-a63358a3"
+  },
+  {
+   "id": "cle-a6d1ead3",
+   "kind": "record",
+   "record": "cle-a6d1ead3"
+  },
+  {
+   "id": "cle-cb0abc08",
+   "kind": "record",
+   "record": "cle-cb0abc08"
+  },
+  {
+   "id": "today-07-26-img1",
+   "kind": "record",
+   "record": "today-07-26-img1"
+  },
+  {
+   "id": "today-07-26-img2",
+   "kind": "record",
+   "record": "today-07-26-img2"
+  },
+  {
+   "id": "today-07-26-img6",
+   "kind": "record",
+   "record": "today-07-26-img6"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

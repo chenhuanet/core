@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/john-burke",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-37a2583b",
+   "kind": "record",
+   "record": "cle-37a2583b"
+  },
+  {
+   "id": "cle-c9f843e3",
+   "kind": "record",
+   "record": "cle-c9f843e3"
+  },
+  {
+   "id": "cle-031a7d14",
+   "kind": "record",
+   "record": "cle-031a7d14"
+  },
+  {
+   "id": "cle-09198f5b",
+   "kind": "record",
+   "record": "cle-09198f5b"
+  },
+  {
+   "id": "cle-0ca166f2",
+   "kind": "record",
+   "record": "cle-0ca166f2"
+  },
+  {
+   "id": "cle-117ea105",
+   "kind": "record",
+   "record": "cle-117ea105"
+  },
+  {
+   "id": "cle-178ec7b9",
+   "kind": "record",
+   "record": "cle-178ec7b9"
+  },
+  {
+   "id": "cle-22e20c32",
+   "kind": "record",
+   "record": "cle-22e20c32"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/karl-bulla",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-d41faf64",
+   "kind": "record",
+   "record": "auto-d41faf64"
+  },
+  {
+   "id": "today-05-13-img3",
+   "kind": "record",
+   "record": "today-05-13-img3"
+  },
+  {
+   "id": "today-05-13-img5",
+   "kind": "record",
+   "record": "today-05-13-img5"
+  },
+  {
+   "id": "1888-eiffel-construction",
+   "kind": "record",
+   "record": "1888-eiffel-construction"
+  },
+  {
+   "id": "auto-12c0c20c",
+   "kind": "record",
+   "record": "auto-12c0c20c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

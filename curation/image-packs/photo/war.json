@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/war",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-0f14508b",
+   "kind": "record",
+   "record": "cle-0f14508b"
+  },
+  {
+   "id": "cle-1bb5c57f",
+   "kind": "record",
+   "record": "cle-1bb5c57f"
+  },
+  {
+   "id": "1860-taku",
+   "kind": "record",
+   "record": "1860-taku"
+  },
+  {
+   "id": "cle-33f824bd",
+   "kind": "record",
+   "record": "cle-33f824bd"
+  },
+  {
+   "id": "cle-d20de480",
+   "kind": "record",
+   "record": "cle-d20de480"
+  },
+  {
+   "id": "cle-ee829b86",
+   "kind": "record",
+   "record": "cle-ee829b86"
+  },
+  {
+   "id": "cle-35c7b966",
+   "kind": "record",
+   "record": "cle-35c7b966"
+  },
+  {
+   "id": "cle-c5806cfd",
+   "kind": "record",
+   "record": "cle-c5806cfd"
+  },
+  {
+   "id": "1863-soldier",
+   "kind": "record",
+   "record": "1863-soldier"
+  },
+  {
+   "id": "auto-70c8121e",
+   "kind": "record",
+   "record": "auto-70c8121e"
+  },
+  {
+   "id": "cle-19f34e5e",
+   "kind": "record",
+   "record": "cle-19f34e5e"
+  },
+  {
+   "id": "cle-3b9ce064",
+   "kind": "record",
+   "record": "cle-3b9ce064"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

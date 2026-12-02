@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/edouard-baldus",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-3a851a99",
+   "kind": "record",
+   "record": "cle-3a851a99"
+  },
+  {
+   "id": "cle-74c94d95",
+   "kind": "record",
+   "record": "cle-74c94d95"
+  },
+  {
+   "id": "cle-79e7ef89",
+   "kind": "record",
+   "record": "cle-79e7ef89"
+  },
+  {
+   "id": "cle-97b59178",
+   "kind": "record",
+   "record": "cle-97b59178"
+  },
+  {
+   "id": "cle-fd3e8dd1",
+   "kind": "record",
+   "record": "cle-fd3e8dd1"
+  },
+  {
+   "id": "cle-1c3809c4",
+   "kind": "record",
+   "record": "cle-1c3809c4"
+  },
+  {
+   "id": "cle-5fb1d914",
+   "kind": "record",
+   "record": "cle-5fb1d914"
+  },
+  {
+   "id": "cle-d5b9bac4",
+   "kind": "record",
+   "record": "cle-d5b9bac4"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

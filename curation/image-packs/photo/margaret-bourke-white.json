@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/margaret-bourke-white",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-04ca9a34",
+   "kind": "record",
+   "record": "auto-04ca9a34"
+  },
+  {
+   "id": "auto-05555b2d",
+   "kind": "record",
+   "record": "auto-05555b2d"
+  },
+  {
+   "id": "auto-0870b18d",
+   "kind": "record",
+   "record": "auto-0870b18d"
+  },
+  {
+   "id": "auto-0e0b6607",
+   "kind": "record",
+   "record": "auto-0e0b6607"
+  },
+  {
+   "id": "auto-1217b869",
+   "kind": "record",
+   "record": "auto-1217b869"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

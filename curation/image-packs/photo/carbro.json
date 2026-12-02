@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/carbro",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-08-18-img1",
+   "kind": "record",
+   "record": "today-08-18-img1"
+  },
+  {
+   "id": "today-08-18-img2",
+   "kind": "record",
+   "record": "today-08-18-img2"
+  },
+  {
+   "id": "today-08-18-img3",
+   "kind": "record",
+   "record": "today-08-18-img3"
+  },
+  {
+   "id": "today-08-18-img4",
+   "kind": "record",
+   "record": "today-08-18-img4"
+  },
+  {
+   "id": "today-08-18-img5",
+   "kind": "record",
+   "record": "today-08-18-img5"
+  },
+  {
+   "id": "today-08-18-img6",
+   "kind": "record",
+   "record": "today-08-18-img6"
+  },
+  {
+   "id": "auto-016d6fdc",
+   "kind": "record",
+   "record": "auto-016d6fdc"
+  },
+  {
+   "id": "auto-099e36ba",
+   "kind": "record",
+   "record": "auto-099e36ba"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

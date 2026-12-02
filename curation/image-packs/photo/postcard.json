@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/postcard",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-fd19f903",
+   "kind": "record",
+   "record": "auto-fd19f903"
+  },
+  {
+   "id": "auto-06fb6b4c",
+   "kind": "record",
+   "record": "auto-06fb6b4c"
+  },
+  {
+   "id": "auto-09600962",
+   "kind": "record",
+   "record": "auto-09600962"
+  },
+  {
+   "id": "auto-0b0252e5",
+   "kind": "record",
+   "record": "auto-0b0252e5"
+  },
+  {
+   "id": "auto-13bd4cec",
+   "kind": "record",
+   "record": "auto-13bd4cec"
+  },
+  {
+   "id": "auto-1f9392dc",
+   "kind": "record",
+   "record": "auto-1f9392dc"
+  },
+  {
+   "id": "auto-24cd0200",
+   "kind": "record",
+   "record": "auto-24cd0200"
+  },
+  {
+   "id": "auto-515427d2",
+   "kind": "record",
+   "record": "auto-515427d2"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/mathew-brady",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-695144fb",
+   "kind": "record",
+   "record": "cle-695144fb"
+  },
+  {
+   "id": "auto-65798bdf",
+   "kind": "record",
+   "record": "auto-65798bdf"
+  },
+  {
+   "id": "auto-9d51e82c",
+   "kind": "record",
+   "record": "auto-9d51e82c"
+  },
+  {
+   "id": "auto-fb7886e9",
+   "kind": "record",
+   "record": "auto-fb7886e9"
+  },
+  {
+   "id": "auto-9373ce7f",
+   "kind": "record",
+   "record": "auto-9373ce7f"
+  },
+  {
+   "id": "today-03-16-img2",
+   "kind": "record",
+   "record": "today-03-16-img2"
+  },
+  {
+   "id": "today-05-19-img2",
+   "kind": "record",
+   "record": "today-05-19-img2"
+  },
+  {
+   "id": "today-07-02-img5",
+   "kind": "record",
+   "record": "today-07-02-img5"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

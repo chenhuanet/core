@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/andreas-gursky",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-02de485e",
+   "kind": "record",
+   "record": "auto-02de485e"
+  },
+  {
+   "id": "auto-38fb58fe",
+   "kind": "record",
+   "record": "auto-38fb58fe"
+  },
+  {
+   "id": "auto-3c907fc2",
+   "kind": "record",
+   "record": "auto-3c907fc2"
+  },
+  {
+   "id": "auto-413b012e",
+   "kind": "record",
+   "record": "auto-413b012e"
+  },
+  {
+   "id": "auto-577c8b37",
+   "kind": "record",
+   "record": "auto-577c8b37"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

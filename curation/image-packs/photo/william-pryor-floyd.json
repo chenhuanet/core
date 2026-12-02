@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/william-pryor-floyd",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-1148e103",
+   "kind": "record",
+   "record": "cle-1148e103"
+  },
+  {
+   "id": "cle-1e6bf358",
+   "kind": "record",
+   "record": "cle-1e6bf358"
+  },
+  {
+   "id": "cle-529365e1",
+   "kind": "record",
+   "record": "cle-529365e1"
+  },
+  {
+   "id": "cle-5595cea5",
+   "kind": "record",
+   "record": "cle-5595cea5"
+  },
+  {
+   "id": "cle-77dcb5ad",
+   "kind": "record",
+   "record": "cle-77dcb5ad"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

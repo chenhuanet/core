@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/august-sander",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-04e368e3",
+   "kind": "record",
+   "record": "auto-04e368e3"
+  },
+  {
+   "id": "today-07-26-img1",
+   "kind": "record",
+   "record": "today-07-26-img1"
+  },
+  {
+   "id": "today-07-26-img2",
+   "kind": "record",
+   "record": "today-07-26-img2"
+  },
+  {
+   "id": "today-07-26-img6",
+   "kind": "record",
+   "record": "today-07-26-img6"
+  },
+  {
+   "id": "auto-025a2047",
+   "kind": "record",
+   "record": "auto-025a2047"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

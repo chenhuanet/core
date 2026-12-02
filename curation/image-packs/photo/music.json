@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/music",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-c4c32260",
+   "kind": "record",
+   "record": "auto-c4c32260"
+  },
+  {
+   "id": "auto-c550ed04",
+   "kind": "record",
+   "record": "auto-c550ed04"
+  },
+  {
+   "id": "auto-452feda3",
+   "kind": "record",
+   "record": "auto-452feda3"
+  },
+  {
+   "id": "auto-5313e057",
+   "kind": "record",
+   "record": "auto-5313e057"
+  },
+  {
+   "id": "auto-0d876268",
+   "kind": "record",
+   "record": "auto-0d876268"
+  },
+  {
+   "id": "today-12-27-img1",
+   "kind": "record",
+   "record": "today-12-27-img1"
+  },
+  {
+   "id": "today-12-27-img2",
+   "kind": "record",
+   "record": "today-12-27-img2"
+  },
+  {
+   "id": "today-12-27-img3",
+   "kind": "record",
+   "record": "today-12-27-img3"
+  },
+  {
+   "id": "today-12-27-img4",
+   "kind": "record",
+   "record": "today-12-27-img4"
+  },
+  {
+   "id": "today-12-27-img5",
+   "kind": "record",
+   "record": "today-12-27-img5"
+  },
+  {
+   "id": "today-12-27-img6",
+   "kind": "record",
+   "record": "today-12-27-img6"
+  },
+  {
+   "id": "auto-310f603a",
+   "kind": "record",
+   "record": "auto-310f603a"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/photo-secession",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-948a1c7e",
+   "kind": "record",
+   "record": "auto-948a1c7e"
+  },
+  {
+   "id": "auto-d8931f93",
+   "kind": "record",
+   "record": "auto-d8931f93"
+  },
+  {
+   "id": "1908-boy",
+   "kind": "record",
+   "record": "1908-boy"
+  },
+  {
+   "id": "auto-1ee48dde",
+   "kind": "record",
+   "record": "auto-1ee48dde"
+  },
+  {
+   "id": "auto-2870401a",
+   "kind": "record",
+   "record": "auto-2870401a"
+  },
+  {
+   "id": "auto-28c47b2e",
+   "kind": "record",
+   "record": "auto-28c47b2e"
+  },
+  {
+   "id": "auto-3a4d3b45",
+   "kind": "record",
+   "record": "auto-3a4d3b45"
+  },
+  {
+   "id": "auto-3e367596",
+   "kind": "record",
+   "record": "auto-3e367596"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

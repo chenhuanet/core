@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/wu-yinxian",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-5c9dcb88",
+   "kind": "record",
+   "record": "auto-5c9dcb88"
+  },
+  {
+   "id": "auto-5cd23f0c",
+   "kind": "record",
+   "record": "auto-5cd23f0c"
+  },
+  {
+   "id": "auto-6450a0cf",
+   "kind": "record",
+   "record": "auto-6450a0cf"
+  },
+  {
+   "id": "auto-72271429",
+   "kind": "record",
+   "record": "auto-72271429"
+  },
+  {
+   "id": "auto-7792a971",
+   "kind": "record",
+   "record": "auto-7792a971"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

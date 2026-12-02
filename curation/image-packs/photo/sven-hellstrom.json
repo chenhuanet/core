@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/sven-hellstrom",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-05-11-img2",
+   "kind": "record",
+   "record": "today-05-11-img2"
+  },
+  {
+   "id": "today-07-02-img1",
+   "kind": "record",
+   "record": "today-07-02-img1"
+  },
+  {
+   "id": "today-02-24-img1",
+   "kind": "record",
+   "record": "today-02-24-img1"
+  },
+  {
+   "id": "today-02-24-img2",
+   "kind": "record",
+   "record": "today-02-24-img2"
+  },
+  {
+   "id": "today-02-24-img3",
+   "kind": "record",
+   "record": "today-02-24-img3"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

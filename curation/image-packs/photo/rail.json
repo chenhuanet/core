@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/rail",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-f6b7c787",
+   "kind": "record",
+   "record": "cle-f6b7c787"
+  },
+  {
+   "id": "auto-103d1c49",
+   "kind": "record",
+   "record": "auto-103d1c49"
+  },
+  {
+   "id": "auto-d7ba2ffe",
+   "kind": "record",
+   "record": "auto-d7ba2ffe"
+  },
+  {
+   "id": "auto-7b607fbc",
+   "kind": "record",
+   "record": "auto-7b607fbc"
+  },
+  {
+   "id": "auto-cbe05d5a",
+   "kind": "record",
+   "record": "auto-cbe05d5a"
+  },
+  {
+   "id": "auto-18c038d1",
+   "kind": "record",
+   "record": "auto-18c038d1"
+  },
+  {
+   "id": "auto-1939eadd",
+   "kind": "record",
+   "record": "auto-1939eadd"
+  },
+  {
+   "id": "auto-cfd9f08e",
+   "kind": "record",
+   "record": "auto-cfd9f08e"
+  },
+  {
+   "id": "auto-21d2b671",
+   "kind": "record",
+   "record": "auto-21d2b671"
+  },
+  {
+   "id": "auto-2264ae53",
+   "kind": "record",
+   "record": "auto-2264ae53"
+  },
+  {
+   "id": "auto-634ce834",
+   "kind": "record",
+   "record": "auto-634ce834"
+  },
+  {
+   "id": "auto-768d5a68",
+   "kind": "record",
+   "record": "auto-768d5a68"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

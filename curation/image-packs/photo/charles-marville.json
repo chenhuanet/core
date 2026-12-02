@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/charles-marville",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-d0fa0997",
+   "kind": "record",
+   "record": "cle-d0fa0997"
+  },
+  {
+   "id": "cle-0b1725cd",
+   "kind": "record",
+   "record": "cle-0b1725cd"
+  },
+  {
+   "id": "cle-17279989",
+   "kind": "record",
+   "record": "cle-17279989"
+  },
+  {
+   "id": "cle-1bb5c57f",
+   "kind": "record",
+   "record": "cle-1bb5c57f"
+  },
+  {
+   "id": "cle-cfd1a70d",
+   "kind": "record",
+   "record": "cle-cfd1a70d"
+  },
+  {
+   "id": "cle-22735a13",
+   "kind": "record",
+   "record": "cle-22735a13"
+  },
+  {
+   "id": "cle-5caee03b",
+   "kind": "record",
+   "record": "cle-5caee03b"
+  },
+  {
+   "id": "cle-bbb728ff",
+   "kind": "record",
+   "record": "cle-bbb728ff"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

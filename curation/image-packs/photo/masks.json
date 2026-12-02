@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/masks",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-2ecf085c",
+   "kind": "record",
+   "record": "cle-2ecf085c"
+  },
+  {
+   "id": "cle-6f6b304c",
+   "kind": "record",
+   "record": "cle-6f6b304c"
+  },
+  {
+   "id": "auto-fb56b9d4",
+   "kind": "record",
+   "record": "auto-fb56b9d4"
+  },
+  {
+   "id": "auto-0e0b6607",
+   "kind": "record",
+   "record": "auto-0e0b6607"
+  },
+  {
+   "id": "auto-b038497d",
+   "kind": "record",
+   "record": "auto-b038497d"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

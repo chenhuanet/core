@@ -1,0 +1,40 @@
+{
+ "article": "photo/history/photographers/thomas-child",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-c44fc283",
+   "kind": "record",
+   "record": "cle-c44fc283"
+  },
+  {
+   "id": "cle-de6e8e17",
+   "kind": "record",
+   "record": "cle-de6e8e17"
+  },
+  {
+   "id": "cle-f26743f8",
+   "kind": "record",
+   "record": "cle-f26743f8"
+  },
+  {
+   "id": "auto-28c47b2e",
+   "kind": "record",
+   "record": "auto-28c47b2e"
+  },
+  {
+   "id": "auto-61da3366",
+   "kind": "record",
+   "record": "auto-61da3366"
+  },
+  {
+   "id": "auto-972eb46c",
+   "kind": "record",
+   "record": "auto-972eb46c"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

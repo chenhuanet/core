@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/adolphe-braun",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-35c60fd3",
+   "kind": "record",
+   "record": "cle-35c60fd3"
+  },
+  {
+   "id": "cle-60890c83",
+   "kind": "record",
+   "record": "cle-60890c83"
+  },
+  {
+   "id": "cle-3b9ce064",
+   "kind": "record",
+   "record": "cle-3b9ce064"
+  },
+  {
+   "id": "cle-7f1d4233",
+   "kind": "record",
+   "record": "cle-7f1d4233"
+  },
+  {
+   "id": "cle-5de35246",
+   "kind": "record",
+   "record": "cle-5de35246"
+  },
+  {
+   "id": "cle-d7ef4a0f",
+   "kind": "record",
+   "record": "cle-d7ef4a0f"
+  },
+  {
+   "id": "cle-a45dc671",
+   "kind": "record",
+   "record": "cle-a45dc671"
+  },
+  {
+   "id": "cle-3900f786",
+   "kind": "record",
+   "record": "cle-3900f786"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

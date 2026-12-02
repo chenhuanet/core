@@ -1,0 +1,50 @@
+{
+ "article": "photo/craft/processes/toning",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-69e67b76",
+   "kind": "record",
+   "record": "auto-69e67b76"
+  },
+  {
+   "id": "cle-16a553ab",
+   "kind": "record",
+   "record": "cle-16a553ab"
+  },
+  {
+   "id": "cle-2977eaf4",
+   "kind": "record",
+   "record": "cle-2977eaf4"
+  },
+  {
+   "id": "cle-4aabd982",
+   "kind": "record",
+   "record": "cle-4aabd982"
+  },
+  {
+   "id": "cle-691c0444",
+   "kind": "record",
+   "record": "cle-691c0444"
+  },
+  {
+   "id": "cle-79e7ef89",
+   "kind": "record",
+   "record": "cle-79e7ef89"
+  },
+  {
+   "id": "cle-84339412",
+   "kind": "record",
+   "record": "cle-84339412"
+  },
+  {
+   "id": "cle-97b59178",
+   "kind": "record",
+   "record": "cle-97b59178"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

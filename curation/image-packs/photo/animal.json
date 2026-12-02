@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/animal",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-01811dbc",
+   "kind": "record",
+   "record": "cle-01811dbc"
+  },
+  {
+   "id": "cle-135636fd",
+   "kind": "record",
+   "record": "cle-135636fd"
+  },
+  {
+   "id": "cle-17cdb015",
+   "kind": "record",
+   "record": "cle-17cdb015"
+  },
+  {
+   "id": "cle-4b056336",
+   "kind": "record",
+   "record": "cle-4b056336"
+  },
+  {
+   "id": "cle-64ee4049",
+   "kind": "record",
+   "record": "cle-64ee4049"
+  },
+  {
+   "id": "cle-b16889f5",
+   "kind": "record",
+   "record": "cle-b16889f5"
+  },
+  {
+   "id": "cle-ce70da51",
+   "kind": "record",
+   "record": "cle-ce70da51"
+  },
+  {
+   "id": "cle-fe3cc72e",
+   "kind": "record",
+   "record": "cle-fe3cc72e"
+  },
+  {
+   "id": "auto-ff44a48a",
+   "kind": "record",
+   "record": "auto-ff44a48a"
+  },
+  {
+   "id": "auto-3e0d07d8",
+   "kind": "record",
+   "record": "auto-3e0d07d8"
+  },
+  {
+   "id": "auto-703ebefb",
+   "kind": "record",
+   "record": "auto-703ebefb"
+  },
+  {
+   "id": "auto-7396b14d",
+   "kind": "record",
+   "record": "auto-7396b14d"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

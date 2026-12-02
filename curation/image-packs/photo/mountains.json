@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/mountains",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-29a4f29c",
+   "kind": "record",
+   "record": "cle-29a4f29c"
+  },
+  {
+   "id": "cle-46ccd36c",
+   "kind": "record",
+   "record": "cle-46ccd36c"
+  },
+  {
+   "id": "cle-677bec28",
+   "kind": "record",
+   "record": "cle-677bec28"
+  },
+  {
+   "id": "cle-8a1e2b00",
+   "kind": "record",
+   "record": "cle-8a1e2b00"
+  },
+  {
+   "id": "cle-16860e61",
+   "kind": "record",
+   "record": "cle-16860e61"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

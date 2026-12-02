@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/art",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "1843-daguerreotype",
+   "kind": "record",
+   "record": "1843-daguerreotype"
+  },
+  {
+   "id": "today-09-03-img1",
+   "kind": "record",
+   "record": "today-09-03-img1"
+  },
+  {
+   "id": "today-09-03-img2",
+   "kind": "record",
+   "record": "today-09-03-img2"
+  },
+  {
+   "id": "today-09-03-img3",
+   "kind": "record",
+   "record": "today-09-03-img3"
+  },
+  {
+   "id": "today-09-03-img4",
+   "kind": "record",
+   "record": "today-09-03-img4"
+  },
+  {
+   "id": "today-09-03-img5",
+   "kind": "record",
+   "record": "today-09-03-img5"
+  },
+  {
+   "id": "today-09-03-img6",
+   "kind": "record",
+   "record": "today-09-03-img6"
+  },
+  {
+   "id": "today-02-17-img1",
+   "kind": "record",
+   "record": "today-02-17-img1"
+  },
+  {
+   "id": "today-02-17-img2",
+   "kind": "record",
+   "record": "today-02-17-img2"
+  },
+  {
+   "id": "today-02-17-img3",
+   "kind": "record",
+   "record": "today-02-17-img3"
+  },
+  {
+   "id": "today-02-17-img4",
+   "kind": "record",
+   "record": "today-02-17-img4"
+  },
+  {
+   "id": "today-02-17-img5",
+   "kind": "record",
+   "record": "today-02-17-img5"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

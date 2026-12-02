@@ -1,0 +1,40 @@
+{
+ "article": "photo/history/photographers/charles-reutlinger",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-47d938c1",
+   "kind": "record",
+   "record": "auto-47d938c1"
+  },
+  {
+   "id": "auto-e0d4eca0",
+   "kind": "record",
+   "record": "auto-e0d4eca0"
+  },
+  {
+   "id": "auto-33c1a05a",
+   "kind": "record",
+   "record": "auto-33c1a05a"
+  },
+  {
+   "id": "auto-a25d297e",
+   "kind": "record",
+   "record": "auto-a25d297e"
+  },
+  {
+   "id": "auto-2fd0a80e",
+   "kind": "record",
+   "record": "auto-2fd0a80e"
+  },
+  {
+   "id": "auto-ee0d5151",
+   "kind": "record",
+   "record": "auto-ee0d5151"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

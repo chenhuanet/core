@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/horace-nicholls",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-770ff3fb",
+   "kind": "record",
+   "record": "auto-770ff3fb"
+  },
+  {
+   "id": "auto-7e278f92",
+   "kind": "record",
+   "record": "auto-7e278f92"
+  },
+  {
+   "id": "auto-912395b2",
+   "kind": "record",
+   "record": "auto-912395b2"
+  },
+  {
+   "id": "auto-bfef1847",
+   "kind": "record",
+   "record": "auto-bfef1847"
+  },
+  {
+   "id": "cle-41548604",
+   "kind": "record",
+   "record": "cle-41548604"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

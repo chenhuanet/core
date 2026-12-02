@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/francis-frith",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-3aefe8fa",
+   "kind": "record",
+   "record": "cle-3aefe8fa"
+  },
+  {
+   "id": "cle-bc8144b6",
+   "kind": "record",
+   "record": "cle-bc8144b6"
+  },
+  {
+   "id": "cle-d7f53ee6",
+   "kind": "record",
+   "record": "cle-d7f53ee6"
+  },
+  {
+   "id": "auto-59f4dc25",
+   "kind": "record",
+   "record": "auto-59f4dc25"
+  },
+  {
+   "id": "1840s-priest",
+   "kind": "record",
+   "record": "1840s-priest"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

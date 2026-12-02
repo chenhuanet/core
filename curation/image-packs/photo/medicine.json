@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/medicine",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-b54fe954",
+   "kind": "record",
+   "record": "auto-b54fe954"
+  },
+  {
+   "id": "auto-5a0de0be",
+   "kind": "record",
+   "record": "auto-5a0de0be"
+  },
+  {
+   "id": "auto-f43f90ff",
+   "kind": "record",
+   "record": "auto-f43f90ff"
+  },
+  {
+   "id": "auto-178e8282",
+   "kind": "record",
+   "record": "auto-178e8282"
+  },
+  {
+   "id": "auto-71335f90",
+   "kind": "record",
+   "record": "auto-71335f90"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

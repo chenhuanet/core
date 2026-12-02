@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/expedition",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-1b2f8015",
+   "kind": "record",
+   "record": "auto-1b2f8015"
+  },
+  {
+   "id": "today-01-17-img4",
+   "kind": "record",
+   "record": "today-01-17-img4"
+  },
+  {
+   "id": "today-12-05-img3",
+   "kind": "record",
+   "record": "today-12-05-img3"
+  },
+  {
+   "id": "today-12-05-img5",
+   "kind": "record",
+   "record": "today-12-05-img5"
+  },
+  {
+   "id": "auto-2d4cf70a",
+   "kind": "record",
+   "record": "auto-2d4cf70a"
+  },
+  {
+   "id": "auto-5d99d3fc",
+   "kind": "record",
+   "record": "auto-5d99d3fc"
+  },
+  {
+   "id": "auto-82efe2ec",
+   "kind": "record",
+   "record": "auto-82efe2ec"
+  },
+  {
+   "id": "auto-8a92fc6e",
+   "kind": "record",
+   "record": "auto-8a92fc6e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

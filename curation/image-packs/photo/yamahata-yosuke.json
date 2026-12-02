@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/yamahata-yosuke",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-1709d7af",
+   "kind": "record",
+   "record": "auto-1709d7af"
+  },
+  {
+   "id": "auto-1f294f6c",
+   "kind": "record",
+   "record": "auto-1f294f6c"
+  },
+  {
+   "id": "auto-70b9fdc1",
+   "kind": "record",
+   "record": "auto-70b9fdc1"
+  },
+  {
+   "id": "auto-882a49be",
+   "kind": "record",
+   "record": "auto-882a49be"
+  },
+  {
+   "id": "auto-b88561c8",
+   "kind": "record",
+   "record": "auto-b88561c8"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

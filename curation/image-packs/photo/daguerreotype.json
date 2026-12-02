@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/daguerreotype",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-07-26-img1",
+   "kind": "record",
+   "record": "today-07-26-img1"
+  },
+  {
+   "id": "today-07-26-img2",
+   "kind": "record",
+   "record": "today-07-26-img2"
+  },
+  {
+   "id": "today-07-26-img6",
+   "kind": "record",
+   "record": "today-07-26-img6"
+  },
+  {
+   "id": "auto-21d2b671",
+   "kind": "record",
+   "record": "auto-21d2b671"
+  },
+  {
+   "id": "auto-2264ae53",
+   "kind": "record",
+   "record": "auto-2264ae53"
+  },
+  {
+   "id": "auto-634ce834",
+   "kind": "record",
+   "record": "auto-634ce834"
+  },
+  {
+   "id": "auto-768d5a68",
+   "kind": "record",
+   "record": "auto-768d5a68"
+  },
+  {
+   "id": "auto-8946f96e",
+   "kind": "record",
+   "record": "auto-8946f96e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/samuel-bourne",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-09ea3bc0",
+   "kind": "record",
+   "record": "cle-09ea3bc0"
+  },
+  {
+   "id": "cle-0d92f1c7",
+   "kind": "record",
+   "record": "cle-0d92f1c7"
+  },
+  {
+   "id": "cle-10acabe2",
+   "kind": "record",
+   "record": "cle-10acabe2"
+  },
+  {
+   "id": "cle-1233d2c3",
+   "kind": "record",
+   "record": "cle-1233d2c3"
+  },
+  {
+   "id": "cle-1d5901cf",
+   "kind": "record",
+   "record": "cle-1d5901cf"
+  },
+  {
+   "id": "cle-26411205",
+   "kind": "record",
+   "record": "cle-26411205"
+  },
+  {
+   "id": "cle-29a4f29c",
+   "kind": "record",
+   "record": "cle-29a4f29c"
+  },
+  {
+   "id": "cle-2e4f1ddc",
+   "kind": "record",
+   "record": "cle-2e4f1ddc"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

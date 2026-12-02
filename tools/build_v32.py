@@ -46,6 +46,17 @@ TYPE_LABELS = {
     "exhibitions": ("展览", "Exhibitions"),
     "themes": ("主题", "Themes"),
     "processes": ("工艺", "Processes"),
+    "glossary": ("术语", "Glossary"),
+    "exercises": ("练习", "Exercises"),
+    "materials": ("材料", "Materials"),
+    "conservation": ("修复", "Conservation"),
+    "looking": ("观看", "Looking"),
+    "gear": ("器材", "Gear"),
+    "exposure": ("曝光", "Exposure"),
+    "printing": ("印放", "Printing"),
+    "color": ("色彩", "Colour"),
+    "digital": ("数字", "Digital"),
+    "workflow": ("流程", "Workflow"),
 }
 
 
@@ -821,13 +832,13 @@ def main():
                                      ("chapters", "movements", "artists", "periods", "regions", "trails"),
                                      "绘画史", "Painting history", records=records)
     painting_files = build_content_site("painting", PAINT, "craft",
-                                        ("techniques", "readings", "dialogues"),
+                                        ("techniques", "readings", "dialogues", "exercises", "glossary", "materials", "conservation", "looking"),
                                         "学习绘画", "Learn painting", records=records)
     photo_files = build_content_site("photo", PHOTO, "history",
                                      ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"),
                                      "摄影史", "Photography history", records=records)
     photography_files = build_content_site("photography", PHOTO, "craft",
-                                           ("processes", "readings"),
+                                           ("processes", "readings", "exercises", "glossary", "gear", "exposure", "printing", "color", "digital", "workflow"),
                                            "学习摄影", "Learn photography", records=records)
     print("content sites", paint_files, painting_files, photo_files, photography_files)
 

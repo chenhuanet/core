@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/reading",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-f432e0f9",
+   "kind": "record",
+   "record": "auto-f432e0f9"
+  },
+  {
+   "id": "cle-17279989",
+   "kind": "record",
+   "record": "cle-17279989"
+  },
+  {
+   "id": "cle-64ea69b2",
+   "kind": "record",
+   "record": "cle-64ea69b2"
+  },
+  {
+   "id": "auto-18bef42e",
+   "kind": "record",
+   "record": "auto-18bef42e"
+  },
+  {
+   "id": "auto-46800749",
+   "kind": "record",
+   "record": "auto-46800749"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

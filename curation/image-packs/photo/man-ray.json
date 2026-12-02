@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/man-ray",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-016d6fdc",
+   "kind": "record",
+   "record": "auto-016d6fdc"
+  },
+  {
+   "id": "auto-099e36ba",
+   "kind": "record",
+   "record": "auto-099e36ba"
+  },
+  {
+   "id": "auto-0c48b86e",
+   "kind": "record",
+   "record": "auto-0c48b86e"
+  },
+  {
+   "id": "auto-0eb053e8",
+   "kind": "record",
+   "record": "auto-0eb053e8"
+  },
+  {
+   "id": "auto-28475497",
+   "kind": "record",
+   "record": "auto-28475497"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/crowds",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-58cdcbcb",
+   "kind": "record",
+   "record": "auto-58cdcbcb"
+  },
+  {
+   "id": "cle-117289d5",
+   "kind": "record",
+   "record": "cle-117289d5"
+  },
+  {
+   "id": "auto-0c0f0c4d",
+   "kind": "record",
+   "record": "auto-0c0f0c4d"
+  },
+  {
+   "id": "cle-505378d0",
+   "kind": "record",
+   "record": "cle-505378d0"
+  },
+  {
+   "id": "auto-9dceed6b",
+   "kind": "record",
+   "record": "auto-9dceed6b"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

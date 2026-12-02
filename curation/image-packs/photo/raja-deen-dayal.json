@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/photographers/raja-deen-dayal",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-01811dbc",
+   "kind": "record",
+   "record": "cle-01811dbc"
+  },
+  {
+   "id": "cle-054846d2",
+   "kind": "record",
+   "record": "cle-054846d2"
+  },
+  {
+   "id": "cle-05ef7aa3",
+   "kind": "record",
+   "record": "cle-05ef7aa3"
+  },
+  {
+   "id": "cle-0bd5785a",
+   "kind": "record",
+   "record": "cle-0bd5785a"
+  },
+  {
+   "id": "cle-0fa22d49",
+   "kind": "record",
+   "record": "cle-0fa22d49"
+  },
+  {
+   "id": "cle-135636fd",
+   "kind": "record",
+   "record": "cle-135636fd"
+  },
+  {
+   "id": "cle-163871ff",
+   "kind": "record",
+   "record": "cle-163871ff"
+  },
+  {
+   "id": "cle-17cdb015",
+   "kind": "record",
+   "record": "cle-17cdb015"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

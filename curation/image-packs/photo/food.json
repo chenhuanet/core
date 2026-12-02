@@ -1,0 +1,70 @@
+{
+ "article": "photo/history/chapters/food",
+ "site": "photo",
+ "tier": "S",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-448810d8",
+   "kind": "record",
+   "record": "auto-448810d8"
+  },
+  {
+   "id": "auto-4beb0b11",
+   "kind": "record",
+   "record": "auto-4beb0b11"
+  },
+  {
+   "id": "auto-7242f68c",
+   "kind": "record",
+   "record": "auto-7242f68c"
+  },
+  {
+   "id": "auto-afd8f04d",
+   "kind": "record",
+   "record": "auto-afd8f04d"
+  },
+  {
+   "id": "auto-b848438a",
+   "kind": "record",
+   "record": "auto-b848438a"
+  },
+  {
+   "id": "auto-f4dd03d0",
+   "kind": "record",
+   "record": "auto-f4dd03d0"
+  },
+  {
+   "id": "auto-0a8e366c",
+   "kind": "record",
+   "record": "auto-0a8e366c"
+  },
+  {
+   "id": "auto-168ffa33",
+   "kind": "record",
+   "record": "auto-168ffa33"
+  },
+  {
+   "id": "auto-2427df41",
+   "kind": "record",
+   "record": "auto-2427df41"
+  },
+  {
+   "id": "auto-2f209499",
+   "kind": "record",
+   "record": "auto-2f209499"
+  },
+  {
+   "id": "auto-6d750ce2",
+   "kind": "record",
+   "record": "auto-6d750ce2"
+  },
+  {
+   "id": "auto-ca3d2c62",
+   "kind": "record",
+   "record": "auto-ca3d2c62"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

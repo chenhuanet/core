@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/photographers/pete-souza",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-10-16-img1",
+   "kind": "record",
+   "record": "today-10-16-img1"
+  },
+  {
+   "id": "today-04-25-img1",
+   "kind": "record",
+   "record": "today-04-25-img1"
+  },
+  {
+   "id": "today-07-18-img2",
+   "kind": "record",
+   "record": "today-07-18-img2"
+  },
+  {
+   "id": "today-12-09-img1",
+   "kind": "record",
+   "record": "today-12-09-img1"
+  },
+  {
+   "id": "today-09-27-img1",
+   "kind": "record",
+   "record": "today-09-27-img1"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

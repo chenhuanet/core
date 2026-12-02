@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/topographic",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-042f04df",
+   "kind": "record",
+   "record": "cle-042f04df"
+  },
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "cle-ede88dcd",
+   "kind": "record",
+   "record": "cle-ede88dcd"
+  },
+  {
+   "id": "cle-3aefe8fa",
+   "kind": "record",
+   "record": "cle-3aefe8fa"
+  },
+  {
+   "id": "cle-bc8144b6",
+   "kind": "record",
+   "record": "cle-bc8144b6"
+  },
+  {
+   "id": "cle-d7f53ee6",
+   "kind": "record",
+   "record": "cle-d7f53ee6"
+  },
+  {
+   "id": "auto-59f4dc25",
+   "kind": "record",
+   "record": "auto-59f4dc25"
+  },
+  {
+   "id": "ingres-antiochus-stratonice-1838",
+   "kind": "record",
+   "record": "ingres-antiochus-stratonice-1838"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}
