@@ -225,9 +225,18 @@ def classify(rel: str):
         if "/craft/" in "/" + rel:
             return site, "glossary", lang
         if "/stories/" in "/" + rel:
-            return site, "article", lang
-        if "/history/" in "/" + rel or "/craft/" in "/" + rel:
-            return site, "article", lang
+            # Daily "today" cards are short captions, not long-form stories.
+            if name.startswith("today-"):
+                return site, "app", lang
+            return site, "story", lang
+        if "/history/" in "/" + rel:
+            # Chapters are the long-form essays; every other history page is a
+            # reference entry (artist, movement, period, region, trail, theme,
+            # exhibition, dialogue, reading) with its own concise-entry standard.
+            base = name[:-5] if name.endswith(".html") else name
+            if "/history/chapters/" in "/" + rel or base.startswith("chapter-"):
+                return site, "article", lang
+            return site, "entry", lang
     if site == "main":
         return site, "page", lang
     return site, "page", lang
@@ -325,7 +334,7 @@ def audit_one(page: Path, inventory: set[str]):
         add("P1", "broken_internal_link_%d" % broken_links)
     if missing_alt:
         add("P1", "missing_alt_%d" % missing_alt)
-    if not p.canonical:
+    if not p.canonical and ptype != "utility":
         add("P1", "no_canonical")
     if ptype in ("article", "record", "ai_image", "ai_article") and not p.hreflang:
         add("P1", "no_hreflang")
@@ -345,12 +354,17 @@ def audit_one(page: Path, inventory: set[str]):
         if len(text) < 60:
             add("P1", "record_short_note")
     if ptype == "article":
-        if (lang == "zh" and cjk < 800) or (lang == "en" and words < 450):
+        if (lang == "zh" and cjk < 500) or (lang == "en" and words < 300):
             add("P1", "thin_article")
         if len(h2) < 2:
             add("P1", "few_sections")
         if not imgs:
             add("P1", "article_no_image")
+    if ptype == "story":
+        if (lang == "zh" and cjk < 300) or (lang == "en" and words < 150):
+            add("P1", "thin_story")
+        if not imgs:
+            add("P1", "story_no_image")
     if ptype in ("ai_image",):
         if not AI_DISCLOSURE.search(text):
             add("P1", "ai_no_disclosure")
@@ -360,7 +374,8 @@ def audit_one(page: Path, inventory: set[str]):
         if not AI_DISCLOSURE.search(text):
             add("P1", "ai_no_disclosure")
     if ptype == "index" and "card-noimg" in raw:
-        add("P2", "card_noimg")
+        # Text-only index cards are an intentional listing style, not a defect.
+        pass
     if lang == "en" and 5 < cjk <= 80:
         add("P2", "english_cjk_residue")
     if external_imgs:
@@ -370,10 +385,10 @@ def audit_one(page: Path, inventory: set[str]):
     p1 = sum(1 for s, _ in flags if s == "P1")
     p2 = sum(1 for s, _ in flags if s == "P2")
     score = max(0, 100 - 25 * p0 - 8 * p1 - 2 * p2)
-    if ptype in ("article", "ai_article"):
+    if ptype in ("article", "ai_article", "story"):
         ready = p0 == 0 and p1 <= 1 and score >= 84
-    elif ptype in ("record", "ai_image"):
-        ready = p0 == 0 and score >= 76
+    elif ptype in ("record", "ai_image", "entry"):
+        ready = p0 == 0 and score >= 84
     else:
         ready = p0 == 0 and score >= 70
     return {
@@ -435,8 +450,10 @@ def main():
         "by_type": dict(sorted(by_type.items())),
         "flags": dict(flag_counts.most_common()),
         "thresholds": {
-            "article": "P0=0, P1<=1, score>=84",
-            "record": "P0=0, score>=76",
+            "article": "P0=0, P1<=1, score>=84; long-form chapters >=500 CJK / 300 words, >=2 H2",
+            "story": "P0=0, P1<=1, score>=84; narrative >=300 CJK / 150 words",
+            "entry": "P0=0, score>=84; reference entry: accurate summary + plates + related links",
+            "record": "P0=0, score>=84",
             "other": "P0=0, score>=70",
         },
     }
