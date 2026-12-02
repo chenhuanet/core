@@ -218,8 +218,7 @@ def classify(rel: str):
             return site, "ai_article", lang
     if site == "photo" and "/today/" in "/" + rel:
         return site, "app", lang
-    if site == "photo" and len(core) >= 3 and core[0] == "history" \
-            and core[1] in ("eras", "regions", "trails", "themes"):
+    if site == "photo" and "history" in core and any(x in core for x in ("eras", "regions", "trails", "themes")):
         return site, "topic", lang
     if site in CONTENT_SITES:
         base = name[:-5] if name.endswith(".html") else name
@@ -239,6 +238,9 @@ def classify(rel: str):
             base = name[:-5] if name.endswith(".html") else name
             if "/history/chapters/" in "/" + rel or base.startswith("chapter-"):
                 return site, "article", lang
+            if base in ("artists", "photographers", "movements", "periods", "regions",
+                        "trails", "themes", "exhibitions", "dialogues", "readings"):
+                return site, "index", lang
             return site, "entry", lang
     if site == "main":
         return site, "page", lang
@@ -379,6 +381,11 @@ def audit_one(page: Path, inventory: set[str]):
             add("P1", "thin_story")
         if not imgs:
             add("P1", "story_no_image")
+    if ptype in ("entry", "glossary", "topic"):
+        if (lang == "zh" and cjk < 200) or (lang == "en" and words < 120):
+            add("P1", "thin_reference")
+        if len(h2) < 2:
+            add("P1", "few_sections")
     if ptype in ("ai_image",):
         if not AI_DISCLOSURE.search(text):
             add("P1", "ai_no_disclosure")
@@ -403,7 +410,9 @@ def audit_one(page: Path, inventory: set[str]):
         ready = p0 == 0 and p1 <= 1 and score >= 84
     elif ptype == "reading":
         ready = p0 == 0 and p1 == 0 and score >= 84
-    elif ptype in ("record", "ai_image", "entry"):
+    elif ptype in ("entry", "glossary", "topic"):
+        ready = p0 == 0 and p1 == 0 and score >= 84
+    elif ptype in ("record", "ai_image"):
         ready = p0 == 0 and score >= 84
     else:
         ready = p0 == 0 and score >= 70
