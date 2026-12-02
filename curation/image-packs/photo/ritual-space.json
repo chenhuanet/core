@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/ritual-space",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "cle-ede88dcd",
+   "kind": "record",
+   "record": "cle-ede88dcd"
+  },
+  {
+   "id": "cle-81ae2334",
+   "kind": "record",
+   "record": "cle-81ae2334"
+  },
+  {
+   "id": "cle-1b4794c0",
+   "kind": "record",
+   "record": "cle-1b4794c0"
+  },
+  {
+   "id": "cle-a93187a0",
+   "kind": "record",
+   "record": "cle-a93187a0"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/rail-speed",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-103d1c49",
+   "kind": "record",
+   "record": "auto-103d1c49"
+  },
+  {
+   "id": "auto-6d276dd1",
+   "kind": "record",
+   "record": "auto-6d276dd1"
+  },
+  {
+   "id": "auto-d7ba2ffe",
+   "kind": "record",
+   "record": "auto-d7ba2ffe"
+  },
+  {
+   "id": "auto-7b607fbc",
+   "kind": "record",
+   "record": "auto-7b607fbc"
+  },
+  {
+   "id": "auto-9e41a7ee",
+   "kind": "record",
+   "record": "auto-9e41a7ee"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

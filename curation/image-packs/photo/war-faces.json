@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/war-faces",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-c5806cfd",
+   "kind": "record",
+   "record": "cle-c5806cfd"
+  },
+  {
+   "id": "cle-ee829b86",
+   "kind": "record",
+   "record": "cle-ee829b86"
+  },
+  {
+   "id": "1863-soldier",
+   "kind": "record",
+   "record": "1863-soldier"
+  },
+  {
+   "id": "1860-taku",
+   "kind": "record",
+   "record": "1860-taku"
+  },
+  {
+   "id": "auto-70c8121e",
+   "kind": "record",
+   "record": "auto-70c8121e"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

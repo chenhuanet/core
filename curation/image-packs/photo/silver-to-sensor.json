@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/silver-to-sensor",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "1843-daguerreotype",
+   "kind": "record",
+   "record": "1843-daguerreotype"
+  },
+  {
+   "id": "cle-4b56ce58",
+   "kind": "record",
+   "record": "cle-4b56ce58"
+  },
+  {
+   "id": "cle-09ea3bc0",
+   "kind": "record",
+   "record": "cle-09ea3bc0"
+  },
+  {
+   "id": "auto-13ff8082",
+   "kind": "record",
+   "record": "auto-13ff8082"
+  },
+  {
+   "id": "auto-38fb58fe",
+   "kind": "record",
+   "record": "auto-38fb58fe"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

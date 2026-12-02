@@ -381,8 +381,7 @@ def render(entry, check=False):
             continue
         zh_parts.append("{{figure:%s}}" % f["id"])
         en_parts.append("{{figure:%s}}" % f["id"])
-    owner = "均著录在本页所讨论的对象名下"
-    zh_parts.append("本页图版取自站内记录，题名、年代、馆藏与许可均写在图注中；除标明“同期图版（非本页作者作品）”者外，图版%s。全页共 %d 幅图，来源机构与许可状态见各图注。点击图片可看大图，图注末尾的记录链接可回到世纪站核对原件。" % (owner, len(figures)))
+    zh_parts.append("本页图版取自站内记录，题名、年代、馆藏与许可均写在图注中；图版按图注著录，未标“同期图版（非本页作者作品）”者为本页主题的站内记录，不必然等同于同一作者的亲笔原作。全页共 %d 幅图，来源机构与许可状态见各图注。点击图片可看大图，图注末尾的记录链接可回到世纪站核对原件。" % len(figures))
     notes = MOVEMENT_NOTES if column == "movements" else READING_NOTES
     zh_parts.append(notes[sum(ord(c) for c in entry['id']) % len(notes)])
     en_parts.append("All plates on this page come from the site's own records; title, date, holding and licence are given in each caption. Plates are described as catalogued: unless marked as a period reference, a plate is a record relevant to the subject, not necessarily an autograph work by the same author. Click a plate to enlarge it; the record link at the end of each caption leads back to the century site.")

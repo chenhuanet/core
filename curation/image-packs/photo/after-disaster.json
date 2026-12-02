@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/after-disaster",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-0b1c560f",
+   "kind": "record",
+   "record": "auto-0b1c560f"
+  },
+  {
+   "id": "auto-0fd59fdf",
+   "kind": "record",
+   "record": "auto-0fd59fdf"
+  },
+  {
+   "id": "auto-233d450c",
+   "kind": "record",
+   "record": "auto-233d450c"
+  },
+  {
+   "id": "auto-5d500d59",
+   "kind": "record",
+   "record": "auto-5d500d59"
+  },
+  {
+   "id": "cle-c694d5c2",
+   "kind": "record",
+   "record": "cle-c694d5c2"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

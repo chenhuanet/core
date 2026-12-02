@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/above-moon",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "1968-earthrise-first",
+   "kind": "record",
+   "record": "1968-earthrise-first"
+  },
+  {
+   "id": "auto-6fb5ef3d",
+   "kind": "record",
+   "record": "auto-6fb5ef3d"
+  },
+  {
+   "id": "auto-ff97f9c4",
+   "kind": "record",
+   "record": "auto-ff97f9c4"
+  },
+  {
+   "id": "auto-9faed094",
+   "kind": "record",
+   "record": "auto-9faed094"
+  },
+  {
+   "id": "auto-e51085cd",
+   "kind": "record",
+   "record": "auto-e51085cd"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

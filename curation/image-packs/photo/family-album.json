@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/family-album",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-6dbb6e2b",
+   "kind": "record",
+   "record": "cle-6dbb6e2b"
+  },
+  {
+   "id": "auto-69e67b76",
+   "kind": "record",
+   "record": "auto-69e67b76"
+  },
+  {
+   "id": "cle-d4d021c4",
+   "kind": "record",
+   "record": "cle-d4d021c4"
+  },
+  {
+   "id": "cle-fe047927",
+   "kind": "record",
+   "record": "cle-fe047927"
+  },
+  {
+   "id": "cle-1ead8db9",
+   "kind": "record",
+   "record": "cle-1ead8db9"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

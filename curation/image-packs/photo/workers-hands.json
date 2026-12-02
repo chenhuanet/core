@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/workers-hands",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-7d0a5257",
+   "kind": "record",
+   "record": "cle-7d0a5257"
+  },
+  {
+   "id": "cle-50b4e27a",
+   "kind": "record",
+   "record": "cle-50b4e27a"
+  },
+  {
+   "id": "cle-43af4872",
+   "kind": "record",
+   "record": "cle-43af4872"
+  },
+  {
+   "id": "cle-808e6c5f",
+   "kind": "record",
+   "record": "cle-808e6c5f"
+  },
+  {
+   "id": "cle-15d67eef",
+   "kind": "record",
+   "record": "cle-15d67eef"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/night-sky",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-090935c5",
+   "kind": "record",
+   "record": "cle-090935c5"
+  },
+  {
+   "id": "auto-283d03c3",
+   "kind": "record",
+   "record": "auto-283d03c3"
+  },
+  {
+   "id": "auto-1a4f0072",
+   "kind": "record",
+   "record": "auto-1a4f0072"
+  },
+  {
+   "id": "auto-d01d997c",
+   "kind": "record",
+   "record": "auto-d01d997c"
+  },
+  {
+   "id": "1969-plaque",
+   "kind": "record",
+   "record": "1969-plaque"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

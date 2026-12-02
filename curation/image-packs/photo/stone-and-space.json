@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/stone-and-space",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-fd3e8dd1",
+   "kind": "record",
+   "record": "cle-fd3e8dd1"
+  },
+  {
+   "id": "cle-6dfde0ae",
+   "kind": "record",
+   "record": "cle-6dfde0ae"
+  },
+  {
+   "id": "cle-28468245",
+   "kind": "record",
+   "record": "cle-28468245"
+  },
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "auto-f5c4b578",
+   "kind": "record",
+   "record": "auto-f5c4b578"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

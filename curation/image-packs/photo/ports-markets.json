@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/ports-markets",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-df20ec79",
+   "kind": "record",
+   "record": "cle-df20ec79"
+  },
+  {
+   "id": "cle-69c9b11c",
+   "kind": "record",
+   "record": "cle-69c9b11c"
+  },
+  {
+   "id": "auto-30eab1a7",
+   "kind": "record",
+   "record": "auto-30eab1a7"
+  },
+  {
+   "id": "auto-db5ba509",
+   "kind": "record",
+   "record": "auto-db5ba509"
+  },
+  {
+   "id": "cle-65febf73",
+   "kind": "record",
+   "record": "cle-65febf73"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

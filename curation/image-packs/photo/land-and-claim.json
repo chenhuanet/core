@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/land-and-claim",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-e045b1b9",
+   "kind": "record",
+   "record": "cle-e045b1b9"
+  },
+  {
+   "id": "cle-29a4f29c",
+   "kind": "record",
+   "record": "cle-29a4f29c"
+  },
+  {
+   "id": "cle-46ccd36c",
+   "kind": "record",
+   "record": "cle-46ccd36c"
+  },
+  {
+   "id": "cle-1cc45b11",
+   "kind": "record",
+   "record": "cle-1cc45b11"
+  },
+  {
+   "id": "cle-8e2890bd",
+   "kind": "record",
+   "record": "cle-8e2890bd"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

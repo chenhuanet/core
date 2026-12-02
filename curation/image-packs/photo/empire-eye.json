@@ -1,0 +1,35 @@
+{
+ "article": "photo/history/exhibitions/empire-eye",
+ "site": "photo",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-2a2fe772",
+   "kind": "record",
+   "record": "cle-2a2fe772"
+  },
+  {
+   "id": "cle-81ae2334",
+   "kind": "record",
+   "record": "cle-81ae2334"
+  },
+  {
+   "id": "cle-7cde50d0",
+   "kind": "record",
+   "record": "cle-7cde50d0"
+  },
+  {
+   "id": "cle-1d5901cf",
+   "kind": "record",
+   "record": "cle-1d5901cf"
+  },
+  {
+   "id": "cle-16bc1067",
+   "kind": "record",
+   "record": "cle-16bc1067"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}
