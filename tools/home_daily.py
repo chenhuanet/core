@@ -35,6 +35,17 @@ THEME_EN = {
     "历史": "History",
 }
 
+EN_RECORDS = {}
+for _p in (PAINT / "i18n" / "records.en.json", PHOTO / "i18n" / "records.en.json"):
+    try:
+        EN_RECORDS.update(json.loads(_p.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
+
+
+def _has_cjk(value):
+    return bool(re.search(r"[\u4e00-\u9fff]", str(value or "")))
+
 
 def esc(value):
     return K.esc(value)
@@ -124,13 +135,18 @@ def _rec_href(meta, collection, lang):
 
 def _title(meta, lang, fallback=""):
     if lang == "en":
-        value = meta.get("title_en") or meta.get("title") or fallback
+        value = (EN_RECORDS.get(meta.get("id"), {}).get("title")
+                 or meta.get("title_en") or meta.get("title") or fallback)
+        if _has_cjk(value) and fallback:
+            return str(fallback).strip()
     else:
         value = meta.get("title_zh") or meta.get("title") or fallback
     return str(value or "").strip()
 
 
 def _pick(meta, base, lang, default=""):
+    if base == "title":
+        return _title(meta, lang, default)
     value = meta.get("%s_%s" % (base, lang))
     if value in (None, ""):
         value = meta.get(base)
@@ -138,6 +154,21 @@ def _pick(meta, base, lang, default=""):
 
 
 def _meta_line(meta, lang, parts=("creator", "date_label", "medium")):
+    if lang == "en":
+        out = []
+        for key in parts:
+            value = meta.get(key + "_en")
+            if value in (None, "") and key == "date_label":
+                value = str(meta.get("year") or "") if meta.get("year") else ""
+                if not value:
+                    raw = str(meta.get("date_label") or "")
+                    value = raw if raw and not _has_cjk(raw) else ""
+            if value in (None, "") and key in ("creator", "medium", "place"):
+                raw = meta.get(key)
+                value = raw if raw and not _has_cjk(raw) else ""
+            if value not in (None, ""):
+                out.append(str(value))
+        return out
     out = []
     for key in parts:
         value = meta.get(key)

@@ -5,10 +5,12 @@ Reads the three content repos, assigns records to century sites, renders
 11 sites in Chinese and English, and writes workspace/release/<site>/.
 """
 import json
+import os
 import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitekit as K  # noqa: E402
@@ -150,10 +152,342 @@ def clean_title(text, limit=120):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+# English catalogue values. Most painting records already carry *_en fields;
+# these maps cover the photo/object records and the remaining common labels.
+EN_RECORDS = {}
+EN_CREATOR = {
+    "作者不详（源站未著录）": "Unknown (not recorded by source)",
+    "作者见 Wikimedia Commons": "Creator listed on Wikimedia Commons",
+    "佚名": "Anonymous",
+    "大東京写真帖": "Dai Tokyo Shashin-cho",
+    "Toho Company Ltd. (東宝株式会社)": "Toho Company Ltd.",
+    "望月小太郎": "Mochizuki Kotaro",
+    "瑞丽江的河水": "Ruili River",
+    "Mainly based on 徐光啟's 《崇禎曆書》 (late Ming Dynasty)": "Mainly based on Xu Guangqi's Chongzhen Lishu (late Ming)",
+    "富山県内務部第四課": "Toyama Prefecture, Interior Department, Fourth Section",
+    "小川一真": "Ogawa Kazumasa",
+    "投稿者がスキャン": "Uploader's scan",
+    "毎日新聞社「日本の肖像」・「毎日グラフ」1950年6月10日号": "Mainichi Shimbun, Nihon no Shozo / Mainichi Graph, 10 June 1950",
+    "文藝春秋": "Bungeishunju",
+    "首相官邸ホームページ": "Prime Minister's Office website",
+    "沈周": "Shen Zhou",
+    "華喦": "Hua Yan",
+    "丰斯·海恩斯布鲁克": "Fons Heijnsbroek",
+    "扬·凡·艾克": "Jan van Eyck",
+    "老彼得·勃鲁盖尔": "Pieter Bruegel the Elder",
+    "伦勃朗": "Rembrandt",
+    "居斯塔夫·库尔贝": "Gustave Courbet",
+    "克劳德·莫奈": "Claude Monet",
+    "保罗·塞尚": "Paul Cézanne",
+    "馬遠": "Ma Yuan",
+    "雅克-路易·大卫": "Jacques-Louis David",
+    "约瑟夫·马洛德·威廉·透纳": "J. M. W. Turner",
+    "文森特·梵高": "Vincent van Gogh",
+    "恩斯特·路德维希·基尔希纳": "Ernst Ludwig Kirchner",
+    "瓦西里·康定斯基": "Wassily Kandinsky",
+    "皮特·蒙德里安": "Piet Mondrian",
+    "顾恺之（传）": "Gu Kaizhi (attributed)",
+    "列奥纳多·达·芬奇": "Leonardo da Vinci",
+    "歌川广重": "Utagawa Hiroshige",
+    "葛饰北斋": "Katsushika Hokusai",
+    "爱德华·马奈": "Édouard Manet",
+    "爱德华·蒙克": "Edvard Munch",
+    "范宽（传）": "Fan Kuan (attributed)",
+    "范宽": "Fan Kuan",
+    "王蒙": "Wang Meng",
+    "黄公望": "Huang Gongwang",
+    "倪瓒": "Ni Zan",
+    "桑德罗·波提切利": "Sandro Botticelli",
+    "阿尔布雷希特·丢勒": "Albrecht Dürer",
+    "卡拉瓦乔": "Caravaggio",
+    "埃尔·格列柯": "El Greco",
+    "迭戈·委拉斯开兹": "Diego Velázquez",
+    "约翰内斯·维米尔": "Johannes Vermeer",
+    "弗朗西斯科·戈雅": "Francisco Goya",
+    "让-奥古斯特-多米尼克·安格尔": "Jean-Auguste-Dominique Ingres",
+    "让-弗朗索瓦·米勒": "Jean-François Millet",
+    "詹姆斯·麦克尼尔·惠斯勒": "James McNeill Whistler",
+    "保罗·高更": "Paul Gauguin",
+    "卡米耶·毕沙罗": "Camille Pissarro",
+    "保罗·克利": "Paul Klee",
+    "巨然": "Juran",
+    "李公麟": "Li Gonglin",
+    "张择端": "Zhang Zeduan",
+    "王希孟": "Wang Ximeng",
+    "李迪": "Li Di",
+    "李嵩": "Li Song",
+    "梁楷": "Liang Kai",
+    "牧溪（法常）": "Muqi (Fachang)",
+    "趙孟頫": "Zhao Mengfu",
+    "王冕": "Wang Mian",
+    "倪瓚": "Ni Zan",
+    "趙雍": "Zhao Yong",
+    "錢選": "Qian Xuan",
+    "乔托": "Giotto",
+    "马萨乔": "Masaccio",
+    "保罗·乌切洛": "Paolo Uccello",
+    "罗希尔·凡·德·魏登": "Rogier van der Weyden",
+    "弗拉·安杰利科": "Fra Angelico",
+    "安德烈亚·曼特尼亚": "Andrea Mantegna",
+    "希罗尼穆斯·博斯": "Hieronymus Bosch",
+    "乔尔乔内": "Giorgione",
+    "米开朗基罗": "Michelangelo",
+    "拉斐尔": "Raphael",
+    "提香": "Titian",
+    "提香（及工作室）": "Titian (and workshop)",
+    "彼得·保罗·鲁本斯": "Peter Paul Rubens",
+    "阿尔泰米西娅·真蒂莱斯基": "Artemisia Gentileschi",
+    "尼古拉·普桑": "Nicolas Poussin",
+    "石涛": "Shitao",
+    "郎世宁": "Giuseppe Castiglione",
+    "弗朗索瓦·布歇": "François Boucher",
+    "卡斯帕·大卫·弗里德里希": "Caspar David Friedrich",
+    "约翰·康斯太勃尔": "John Constable",
+    "欧仁·德拉克罗瓦": "Eugène Delacroix",
+    "伊凡·艾瓦佐夫斯基": "Ivan Aivazovsky",
+    "奥诺雷·杜米埃": "Honoré Daumier",
+    "居斯塔夫·卡耶博特": "Gustave Caillebotte",
+    "埃德加·德加": "Edgar Degas",
+    "贝尔特·莫里索": "Berthe Morisot",
+    "皮埃尔-奥古斯特·雷诺阿": "Pierre-Auguste Renoir",
+    "伊利亚·列宾": "Ilya Repin",
+    "约翰·辛格·萨金特": "John Singer Sargent",
+    "乔治·修拉": "Georges Seurat",
+    "居斯塔夫·莫罗": "Gustave Moreau",
+    "亨利·德·图卢兹-洛特雷克": "Henri de Toulouse-Lautrec",
+    "古斯塔夫·克里姆特": "Gustav Klimt",
+    "亨利·马蒂斯": "Henri Matisse",
+    "奥迪隆·雷东": "Odilon Redon",
+    "费尔南·莱热": "Fernand Léger",
+    "卡济米尔·马列维奇": "Kazimir Malevich",
+    "阿梅代奥·莫迪利亚尼": "Amedeo Modigliani",
+    "弗朗西斯·皮卡比亚": "Francis Picabia",
+    "库尔特·施维特斯": "Kurt Schwitters",
+    "查尔斯·希勒": "Charles Sheeler",
+    "格兰特·伍德": "Grant Wood",
+    "徐悲鸿": "Xu Beihong",
+    "马克斯·贝克曼": "Max Beckmann",
+    "阿希尔·戈尔基": "Arshile Gorky",
+    "帕米贾尼诺": "Parmigianino",
+    "让-巴蒂斯特-西梅翁·夏尔丹": "Jean-Baptiste-Siméon Chardin",
+    "让-奥诺雷·弗拉戈纳尔": "Jean-Honoré Fragonard",
+    "埃贡·席勒": "Egon Schiele",
+    "杜乔·迪·博宁塞尼亚": "Duccio di Buoninsegna",
+    "阿尼奥洛·布龙齐诺": "Agnolo Bronzino",
+    "徐渭": "Xu Wei",
+    "让-安托万·华托": "Jean-Antoine Watteau",
+    "喜多川歌麿": "Kitagawa Utamaro",
+    "约瑟夫·马洛德·威廉·特纳": "J. M. W. Turner",
+    "阿诺德·勃克林": "Arnold Böcklin",
+    "罗贝尔·德劳内": "Robert Delaunay",
+    "胡安·格里斯": "Juan Gris",
+}
+
+EN_MEDIUM = {
+    "摄影": "photograph",
+    "纪实照片": "documentary photograph",
+    "航天影像": "space image",
+    "蛋白印相": "albumen print",
+    "明信片": "postcard",
+    "彩色印刷": "colour print",
+    "银版": "daguerreotype",
+    "盐纸": "salted paper print",
+    "官方档案": "official archive",
+    "纸品实物": "paper object",
+    "印刷品": "printed matter",
+    "立体照片": "stereograph",
+    "版画": "print",
+    "彩色石版画": "colour lithograph",
+    "锡版": "tintype",
+    "玻璃底片": "glass negative",
+    "海报": "poster",
+    "石版画": "lithograph",
+    "木刻插图": "woodcut illustration",
+    "油画": "oil painting",
+    "蛋彩": "tempera",
+    "纸本设色": "ink and colour on paper",
+    "绢本设色": "ink and colour on silk",
+    "油画（布面）": "oil on canvas",
+    "木板油画": "oil on panel",
+    "纸本水墨": "ink on paper",
+    "绢本水墨": "ink on silk",
+    "铜版": "copper plate",
+    "细密画": "miniature",
+    "绘画": "painting",
+    "手抄本": "manuscript",
+    "湿壁画": "fresco",
+    "油画（木板）": "oil on panel",
+    "铜版画": "copperplate print",
+    "素描": "drawing",
+    "版画（彩色木刻）": "colour woodcut",
+    "木刻": "woodcut",
+    "布面油画": "oil on canvas",
+    "布面丙烯": "acrylic on canvas",
+    "壁画": "mural",
+    "木版画": "woodblock print",
+    "水彩": "watercolour",
+    "纸本水粉": "gouache on paper",
+    "蛋彩（木板）": "tempera on panel",
+    "油画（木板，后转布）": "oil on panel, transferred to canvas",
+    "蛋彩（布面）": "tempera on canvas",
+    "金箔": "gold leaf",
+    "油画（布）": "oil on canvas",
+    "油画（壁画转布面）": "oil on canvas, transferred from mural",
+    "油画（亚麻布）": "oil on linen",
+    "蚀刻版画": "etching",
+    "版画（手工上色木刻）": "hand-coloured woodcut",
+    "蛋彩与粉彩": "tempera and pastel",
+    "蛋彩与油彩（纸板）": "tempera and oil on board",
+    "油画（布面，金箔）": "oil and gold leaf on canvas",
+    "素描（石墨、毛笔、墨）": "drawing, graphite, brush and ink",
+    "石版画海报": "lithograph poster",
+    "素描（水粉、水彩、石墨）": "drawing, gouache, watercolour and graphite",
+    "彩色石版画": "colour lithograph",
+    "水彩与墨（纸）": "watercolour and ink on paper",
+    "拼贴": "collage",
+    "油画（纤维板）": "oil on fibreboard",
+    "水彩、石墨、钢笔与墨水": "watercolour, graphite, pen and ink",
+    "绘画（媒材未载）": "painting (medium not recorded)",
+    "器物": "object",
+    "文书": "document",
+}
+
+EN_REGION = {
+    "世界": "World",
+    "跨地域": "Cross-regional",
+    "北美": "North America",
+    "欧洲": "Europe",
+    "太空": "Space",
+    "南亚": "South Asia",
+    "西亚·北非": "West Asia and North Africa",
+    "中南美": "Latin America",
+    "中国": "China",
+    "中国台湾": "Taiwan, China",
+    "东南亚": "Southeast Asia",
+    "大洋洲": "Oceania",
+    "东亚": "East Asia",
+    "极地": "Polar regions",
+    "撒哈拉以南非洲": "Sub-Saharan Africa",
+    "中亚": "Central Asia",
+    "亚洲": "Asia",
+    "美洲": "Americas",
+}
+
+EN_SOURCE = {
+    "维基共享资源": "Wikimedia Commons",
+    "克利夫兰艺术博物馆": "Cleveland Museum of Art",
+    "史密森尼 非裔美国人历史文化馆": "Smithsonian National Museum of African American History and Culture",
+    "史密森尼 美国艺术博物馆": "Smithsonian American Art Museum",
+    "史密森尼 国家邮政博物馆": "Smithsonian National Postal Museum",
+    "史密森尼 美国国家历史博物馆": "Smithsonian National Museum of American History",
+    "切斯特·比蒂图书馆": "Chester Beatty Library",
+    "大都会艺术博物馆": "The Metropolitan Museum of Art",
+    "荷兰国立博物馆": "Rijksmuseum",
+    "惠康收藏": "Wellcome Collection",
+    "阿尔贝蒂娜博物馆": "Albertina",
+    "罗马尼亚遗产研究院": "Romanian Institute of National Heritage",
+    "芝加哥艺术博物馆": "Art Institute of Chicago",
+    "纽约现代艺术博物馆": "Museum of Modern Art, New York",
+    "蓬皮杜中心": "Centre Pompidou",
+    "Wikimedia Commons / 艺术家自发布": "Wikimedia Commons / artist release",
+}
+
+EN_LICENSE = {
+    "No known copyright restrictions（来源声明，非许可）": "No known copyright restrictions (source statement, not a licence)",
+    "Public Domain (美国政府作品)": "Public domain (U.S. Government work)",
+}
+
+EN_MOVEMENT = {
+    "文艺复兴版画": "Renaissance printmaking",
+    "印象主义": "Impressionism",
+    "现实主义": "Realism",
+    "后印象主义": "Post-Impressionism",
+    "新艺术": "Art Nouveau",
+    "象征主义": "Symbolism",
+    "表现主义": "Expressionism",
+    "立体主义": "Cubism",
+    "未来主义": "Futurism",
+    "抽象艺术": "Abstract art",
+    "超现实主义": "Surrealism",
+    "巴洛克": "Baroque",
+    "洛可可": "Rococo",
+    "新古典主义": "Neoclassicism",
+    "浪漫主义": "Romanticism",
+    "写实主义": "Realism",
+    "学院派": "Academic art",
+    "北方文艺复兴": "Northern Renaissance",
+    "威尼斯画派": "Venetian school",
+    "佛罗伦萨画派": "Florentine school",
+    "北宋山水": "Northern Song landscape",
+    "南宋山水": "Southern Song landscape",
+    "文人画": "Literati painting",
+    "院体画": "Court painting",
+    "浮世绘": "Ukiyo-e",
+    "日本画": "Nihonga",
+    "现代主义": "Modernism",
+    "抽象表现主义": "Abstract Expressionism",
+    "波普艺术": "Pop art",
+    "极简主义": "Minimalism",
+    "观念艺术": "Conceptual art",
+}
+
+EN_HOLDING = {
+    "未著录": "Not recorded",
+    "艺术家自发布（非博物馆馆藏）": "Artist release (not a museum collection)",
+    "多馆藏（版画多版）": "Multiple collections (print editions)",
+    "维基共享资源（原件藏地未著录）": "Wikimedia Commons (original holding not recorded)",
+}
+
+
+def meta_en(meta, key):
+    """Return one catalogue field in English, preferring an explicit *_en value."""
+    explicit = meta.get(key + "_en")
+    if explicit not in (None, ""):
+        return explicit
+    value = meta.get(key)
+    if value in (None, ""):
+        return ""
+    if key == "creator":
+        return EN_CREATOR.get(str(value), value)
+    if key == "medium":
+        return EN_MEDIUM.get(str(value), value)
+    if key == "region":
+        return EN_REGION.get(str(value), value)
+    if key == "source_short":
+        return EN_SOURCE.get(str(value), meta.get("source") or value)
+    if key == "license":
+        return EN_LICENSE.get(str(value), value)
+    if key == "holding":
+        return EN_HOLDING.get(str(value), EN_SOURCE.get(str(value), value))
+    if key == "movement":
+        return EN_MOVEMENT.get(str(value), value)
+    if key == "dimensions":
+        text = str(value).replace("厘米", "cm").replace("公分", "cm")
+        text = text.replace("尺寸依馆藏著录", "Dimensions not recorded")
+        text = text.replace("（图像）", " (image)").replace("（纸张）", " (sheet)")
+        return text
+    return value
+
+
+def record_title(meta, lang):
+    if lang == "en":
+        tr = EN_RECORDS.get(meta.get("id"), {})
+        return clean_title(tr.get("title") or meta.get("title_en") or meta.get("title") or meta.get("id", ""))
+    return clean_title(K.pick(meta, "title", "zh", meta.get("id", "")))
+
+
+def record_note(meta, lang):
+    if lang == "en":
+        tr = EN_RECORDS.get(meta.get("id"), {})
+        return tr.get("note") or meta.get("note_en") or meta.get("description_en") or ""
+    return ""
+
+
 def card_html(rec, lang, site_key):
     meta = rec["meta"]
-    title = clean_title(K.pick(meta, "title", lang, meta.get("id")))
-    year = meta.get("date_label") or year_of(meta) or ""
+    title = record_title(meta, lang)
+    year = (str(year_of(meta)) if lang == "en" and year_of(meta)
+            else meta.get("date_label") or year_of(meta) or "")
     image, thumb = image_url(rec, century_of(meta))
     href = K.origin("photo" if rec["collection"] == "links" else century_of(meta)) + K.lang_path(record_path(rec), lang)
     if image:
@@ -170,17 +504,49 @@ def page_intro(lang, zh, en):
 
 def write_site(site_key, files):
     base = RELEASE / site_key
+    hold = None
     if base.exists():
         import time
+
+        # Keep the deploy copy's git metadata out of the recursive delete. Moving
+        # it is instant even when pack files are large; deleting it is not.
+        gitdir = base / ".git"
+        if gitdir.exists():
+            hold = base.parent / (base.name + ".git-hold")
+            if hold.exists():
+                shutil.rmtree(hold, ignore_errors=True)
+            try:
+                os.replace(gitdir, hold)
+            except OSError:
+                hold = None
+
+        def _clear_readonly(func, path, _exc):
+            # Git pack files under release copies can be read-only on Windows.
+            try:
+                os.chmod(path, 0o777)
+                func(path)
+            except OSError:
+                pass
+
         for attempt in range(5):
             try:
-                shutil.rmtree(base)
-                break
+                shutil.rmtree(base, onerror=_clear_readonly)
+                if not base.exists():
+                    break
             except PermissionError:
                 time.sleep(1 + attempt)
-        else:
+        if base.exists():
             raise SystemExit("cannot clean release dir: %s" % base)
+    base.mkdir(parents=True, exist_ok=True)
+    if hold and hold.exists():
+        try:
+            os.replace(hold, base / ".git")
+        except OSError:
+            pass
     for rel, text in files.items():
+        rel = str(rel).lstrip("/")
+        if rel.endswith("/"):
+            rel += "index.html"
         p = base / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
@@ -274,9 +640,11 @@ def finish_site(site_key, files, paths):
     files["CNAME"] = K.site_meta(site_key)["domain"] + "\n"
     build_legal(site_key, files)
     build_404(site_key, files)
-    count = write_site(site_key, files)
+    write_site(site_key, files)
     build_assets(site_key)
-    return count
+    # Count only published HTML pages, so the build log matches the manifest
+    # and excludes robots.txt, sitemap.xml, CNAME, .nojekyll and other assets.
+    return sum(1 for rel in files if rel.endswith(".html"))
 
 
 # ---------------------------------------------------------------------------
@@ -288,8 +656,11 @@ AI_ARCHIVE_KICKER = ("记录层", "Record layer")
 AI_ORDER = {
     "methods": ["prompt-structure", "reading-ai-images", "disclosure", "model-drift"],
     "essays": ["why-aiera", "style-and-consent"],
-    "compare": ["prompt-vs-camera"],
-    "images": ["light-dust", "dust-glass", "paper-iron", "plaster-brass", "leaf-mirror", "cloth-stone"],
+    "stories": ["night-window-birth", "archive-boundary"],
+    "compare": ["model-runs-coal-steel", "prompt-vs-camera"],
+    "provenance": ["dust-and-light", "night-and-metal", "model-runs-coal-steel"],
+    "images": ["light-dust", "dust-glass", "paper-iron", "plaster-brass", "leaf-mirror", "cloth-stone",
+               "window-night", "coal-steel", "black-glass", "lamp-cloth", "wire-moon", "ash-salt"],
 }
 
 
@@ -358,10 +729,17 @@ def ai_series_href(meta, lang):
 
 def ai_meta_rows(meta, lang, series_names=None):
     rows = []
+    en_values = {
+        "2026-12 接口版本": "2026-12 API version",
+        "部分：seed 与采样器未由接口回传": "Partial: seed and sampler were not returned by the API",
+        "AI 生成 · 非历史记录": "AI-generated · not a historical record",
+    }
     def add(zh, en, key):
         v = meta.get(key)
         if v in (None, "", []):
             return
+        if lang == "en":
+            v = meta.get(key + "_en") or en_values.get(str(v), v)
         rows.append((zh, en, v))
     add("系列", "Series", "series")
     add("年份", "Year", "year")
@@ -377,7 +755,9 @@ def ai_meta_rows(meta, lang, series_names=None):
     for zh, en, v in rows:
         if zh == "系列" and series_names and v in series_names:
             v = series_names[v]
-        out.append("<div><b>%s：</b>%s</div>" % (K.esc(zh if lang == "zh" else en), K.esc(str(v))))
+        out.append("<div><b>%s%s</b>%s</div>" % (K.esc(zh if lang == "zh" else en),
+                                                 "：" if lang == "zh" else ": ",
+                                                 K.esc(str(v))))
     return "".join(out)
 
 
@@ -420,13 +800,15 @@ def ai_image_jsonld(meta, lang, path):
 def build_ai_site():
     methods = ai_sorted(ai_load("methods"), "methods")
     essays = ai_sorted(ai_load("essays"), "essays")
+    stories = ai_sorted(ai_load("stories"), "stories")
     compares = ai_sorted(ai_load("compare"), "compare")
+    provs = ai_sorted(ai_load("provenance"), "provenance")
     recipes = ai_sorted(ai_load("recipes"), "images")
     images = ai_sorted(ai_load("images"), "images")
     series = ai_load("series")
 
     files = {}
-    paths = ["/", "/methods/", "/essays/", "/compare/", "/recipes/"]
+    paths = ["/", "/methods/", "/essays/", "/stories/", "/compare/", "/recipes/", "/provenance/"]
 
     for lang in ("zh", "en"):
         title = "AI 画图" if lang == "zh" else "AI Images"
@@ -445,12 +827,13 @@ def build_ai_site():
                    K.esc(ai_title(feature["meta"], lang)),
                    K.esc(ai_image_href(feature["meta"], lang)),
                    "查看记录" if lang == "zh" else "View record"))
-        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章" % (len(images), len(recipes), len(methods) + len(essays) + len(compares))
+        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章 · %d 份来源记录" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs))
                  if lang == "zh" else
-                 "%d image records · %d recipes · %d essays" % (len(images), len(recipes), len(methods) + len(essays) + len(compares)))
+                 "%d image records · %d recipes · %d essays · %d provenance records" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs)))
         body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                 '<p class="s-lede">%s</p>%s'
                 '<p class="s-note">%s</p>'
+                '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
@@ -464,8 +847,10 @@ def build_ai_site():
                                    ai_title(it["meta"], lang).replace(" · 配方", "").replace(" · Recipe", ""),
                                    ai_dek(it["meta"], lang), ai_recipe_image(it["meta"]))
                            for it in recipes),
-                   "随笔与比较" if lang == "zh" else "Essays and comparisons",
-                   ai_article_cards("essays", essays, lang) + ai_article_cards("compare", compares, lang),
+                   "随笔、故事与比较" if lang == "zh" else "Essays, stories and comparisons",
+                   ai_article_cards("essays", essays, lang) + ai_article_cards("stories", stories, lang) + ai_article_cards("compare", compares, lang),
+                   "来源与复现记录" if lang == "zh" else "Provenance records",
+                   ai_article_cards("provenance", provs, lang),
                    "en/" if lang == "en" else "",
                    "进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"))
         files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("ai", lang, "/", title, desc, body)
@@ -473,7 +858,9 @@ def build_ai_site():
         for section, items, zh, en in (
                 ("methods", methods, "方法", "Methods"),
                 ("essays", essays, "随笔", "Essays"),
+                ("stories", stories, "故事", "Stories"),
                 ("compare", compares, "比较", "Comparisons"),
+                ("provenance", provs, "来源记录", "Provenance"),
                 ("recipes", recipes, "配方", "Recipes")):
             cards = []
             for it in items:
@@ -490,7 +877,8 @@ def build_ai_site():
                 "ai", lang, "/%s/" % section, "%s · %s" % (title, zh if lang == "zh" else en),
                 "%s · %s" % (title, zh if lang == "zh" else en), body)
 
-    for section, items in (("methods", methods), ("essays", essays), ("compare", compares)):
+    for section, items in (("methods", methods), ("essays", essays), ("stories", stories),
+                           ("compare", compares), ("provenance", provs)):
         for it in items:
             meta = it["meta"]
             path = "/%s/%s.html" % (section, meta["id"])
@@ -500,12 +888,15 @@ def build_ai_site():
                         '<p class="s-lede">%s</p><section class="s-note">%s</section>'
                         '<p class="s-note"><a href="%s">%s</a></p></main>'
                         % (AI_KICKER[0 if lang == "zh" else 1],
-                           K.esc({"methods": "方法", "essays": "随笔", "compare": "比较"}[section] if lang == "zh"
-                                 else {"methods": "Method", "essays": "Essay", "compare": "Comparison"}[section]),
+                           K.esc({"methods": "方法", "essays": "随笔", "stories": "故事",
+                                  "compare": "比较", "provenance": "来源记录"}[section] if lang == "zh"
+                                 else {"methods": "Method", "essays": "Essay", "stories": "Story",
+                                       "compare": "Comparison", "provenance": "Provenance"}[section]),
                            K.esc(ai_title(meta, lang)), K.esc(ai_dek(meta, lang)),
                            K.md_to_html(K.lang_section(it["body"], lang)),
                            K.esc(K.lang_path("/%s/" % section, lang)),
-                           "返回%s" % ("方法" if section == "methods" else "随笔" if section == "essays" else "比较") if lang == "zh"
+                           "返回%s" % ("方法" if section == "methods" else "随笔" if section == "essays" else
+                                      "故事" if section == "stories" else "比较" if section == "compare" else "来源记录") if lang == "zh"
                            else "Back to %s" % section))
                 files[K.lang_path(path, lang).lstrip("/")] = K.page(
                     "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
@@ -666,17 +1057,68 @@ def record_meta_rows(rec, lang):
         if value in (None, "", []):
             return
         rows.append((label_zh, label_en, value))
-    add("作者", "Creator", K.pick(m, "creator", lang))
-    add("流派", "Movement", K.pick(m, "movement", lang))
-    add("馆藏", "Collection", K.pick(m, "holding", lang))
-    add("尺寸", "Dimensions", K.pick(m, "dimensions", lang))
-    add("材质", "Medium", K.pick(m, "medium", lang))
-    add("来源", "Source", K.pick(m, "source_short", lang) or m.get("source"))
-    add("年代", "Date", K.pick(m, "date_label", lang) or year_of(m))
-    add("地域", "Region", K.pick(m, "region", lang))
-    add("许可", "Licence", m.get("license"))
-    add("权利状态", "Rights", m.get("rights_status"))
+    if lang == "en":
+        add("作者", "Creator", meta_en(m, "creator"))
+        add("流派", "Movement", meta_en(m, "movement"))
+        add("馆藏", "Collection", meta_en(m, "holding"))
+        add("尺寸", "Dimensions", meta_en(m, "dimensions"))
+        add("材质", "Medium", meta_en(m, "medium"))
+        add("来源", "Source", meta_en(m, "source_short"))
+        add("年代", "Date", m.get("date_label_en") or (str(year_of(m)) if year_of(m) else ""))
+        add("地域", "Region", meta_en(m, "region"))
+        add("许可", "Licence", meta_en(m, "license"))
+        add("权利状态", "Rights", m.get("rights_status"))
+    else:
+        add("作者", "Creator", K.pick(m, "creator", lang))
+        add("流派", "Movement", K.pick(m, "movement", lang))
+        add("馆藏", "Collection", K.pick(m, "holding", lang))
+        add("尺寸", "Dimensions", K.pick(m, "dimensions", lang))
+        add("材质", "Medium", K.pick(m, "medium", lang))
+        add("来源", "Source", K.pick(m, "source_short", lang) or m.get("source"))
+        add("年代", "Date", K.pick(m, "date_label", lang) or year_of(m))
+        add("地域", "Region", K.pick(m, "region", lang))
+        add("许可", "Licence", m.get("license"))
+        add("权利状态", "Rights", m.get("rights_status"))
     return rows
+
+
+def date_en(meta):
+    """Render a catalogue date in English without Chinese labels."""
+    explicit = meta.get("date_label_en")
+    if explicit:
+        return str(explicit)
+    label = str(meta.get("date_label") or "")
+    if not label:
+        return str(year_of(meta) or "")
+    if not re.search(r"[\u4e00-\u9fff]", label):
+        return label
+    m = re.match(r"^约\s*(\d{3,4})\s*[–-]\s*(\d{3,4})$", label)
+    if m:
+        return "c. %s–%s" % m.groups()
+    m = re.match(r"^约\s*(\d{3,4})$", label)
+    if m:
+        return "c. " + m.group(1)
+    months = ["", "January", "February", "March", "April", "May", "June",
+              "July", "August", "September", "October", "November", "December"]
+    m = re.match(r"^公元前\s*(\d+)\s*年(?:\s*(\d+)\s*月)?(?:\s*(\d+)\s*日)?$", label)
+    if m:
+        y, mo, d = m.groups()
+        out = "%s BCE" % y
+        if mo and 1 <= int(mo) <= 12:
+            out += ", %s" % months[int(mo)]
+        if d:
+            out += " %s" % d
+        return out
+    m = re.match(r"^公元\s*(\d+)\s*年(?:\s*(\d+)\s*月)?(?:\s*(\d+)\s*日)?$", label)
+    if m:
+        y, mo, d = m.groups()
+        out = y
+        if mo and 1 <= int(mo) <= 12:
+            out += ", %s" % months[int(mo)]
+        if d:
+            out += " %s" % d
+        return out
+    return re.sub(r"约\s*", "c. ", label)
 
 
 def record_page(rec, lang, all_records):
@@ -684,21 +1126,22 @@ def record_page(rec, lang, all_records):
     century = century_of(meta)
     site_key = "photo" if rec["collection"] == "links" else century
     path = record_path(rec)
-    title = clean_title(K.pick(meta, "title", lang, meta["id"]))
+    title = record_title(meta, lang)
     title_en = clean_title(meta.get("title_en") or title)
-    desc = K.pick(meta, "date_label", lang) + " · " + K.pick(meta, "creator", lang)
+    if lang == "en":
+        desc = " · ".join(str(x) for x in [str(year_of(meta) or ""), meta_en(meta, "creator")] if x)
+    else:
+        desc = K.pick(meta, "date_label", lang) + " · " + K.pick(meta, "creator", lang)
     image, thumb = image_url(rec, century)
     body_text = re.sub(r"!\[[^\]]*\]\([^)]+\)\s*", "", rec["body"]).strip()
     note = body_text if lang == "zh" else ""
     if lang == "en":
-        tr = EN_RECORDS.get(meta["id"], {})
-        note = tr.get("note") or ""
-        if tr.get("title"):
-            title = clean_title(tr["title"])
+        title = record_title(meta, lang)
+        note = record_note(meta, lang)
     if note:
         note_html = K.md_to_html(note)
     elif lang == "en":
-        note_html = "<p>%s</p>" % K.esc("An English note for this record has not been published yet. The object metadata below is authoritative.")
+        note_html = "<p>%s</p>" % K.esc("An English catalogue note for this record is not available; the object metadata below is authoritative.")
     else:
         note_html = ""
     fig = ""
@@ -707,7 +1150,9 @@ def record_page(rec, lang, all_records):
                '<img src="%s" alt="%s" fetchpriority="high" decoding="async"></a>'
                '<figcaption>%s</figcaption></figure>'
                % (K.esc(image), K.esc(thumb or image), K.esc(title),
-                  K.esc(" · ".join(str(x) for x in [K.pick(meta, "creator", lang), K.pick(meta, "source_short", lang), meta.get("license")] if x))))
+                  K.esc(" · ".join(str(x) for x in [meta_en(meta, "creator") if lang == "en" else K.pick(meta, "creator", lang),
+                                                     meta_en(meta, "source_short") if lang == "en" else K.pick(meta, "source_short", lang),
+                                                     meta_en(meta, "license") if lang == "en" else meta.get("license")] if x))))
     rows = "".join("<div><b>%s</b>%s</div>" % (K.esc(z if lang == "zh" else e), K.esc(v)) for z, e, v in record_meta_rows(rec, lang))
     actions = []
     if meta.get("page_url"):
@@ -733,9 +1178,12 @@ def record_page(rec, lang, all_records):
         "@type": "VisualArtwork" if rec["collection"] == "paintings" else ("Photograph" if rec["collection"] == "photos" else "CreativeWork"),
         "name": title_en if lang == "en" else title,
         "alternateName": title if lang == "en" else title_en,
-        "datePublished": str(meta.get("date_label") or year_of(meta) or ""),
-        "creator": K.pick(meta, "creator", "en"),
-        "creditText": " · ".join(str(x) for x in [K.pick(meta, "creator", "en"), K.pick(meta, "source_short", "en"), meta.get("license")] if x),
+        "datePublished": date_en(meta) if lang == "en" else str(meta.get("date_label") or year_of(meta) or ""),
+        "creator": meta_en(meta, "creator") if lang == "en" else K.pick(meta, "creator", "zh"),
+        "creditText": " · ".join(str(x) for x in [
+            meta_en(meta, "creator") if lang == "en" else K.pick(meta, "creator", "zh"),
+            meta_en(meta, "source_short") if lang == "en" else K.pick(meta, "source_short", "zh"),
+            meta_en(meta, "license") if lang == "en" else meta.get("license")] if x),
         "license": meta.get("license_url") or meta.get("license"),
         "isPartOf": K.origin(site_key) + "/",
         "inLanguage": ["zh-CN", "en"],
@@ -752,9 +1200,11 @@ def record_page(rec, lang, all_records):
             '<div class="s-note">%s</div>'
             '<div class="s-meta">%s</div>'
             '<div class="s-actions">%s</div>%s</main>'
-            % (kicker[0] if lang == "zh" else kicker[1], K.esc(meta.get("date_label") or year_of(meta) or ""),
+            % (kicker[0] if lang == "zh" else kicker[1], K.esc(date_en(meta) if lang == "en" else (meta.get("date_label") or year_of(meta) or "")),
                K.esc(title),
-               K.esc(" · ".join(str(x) for x in [K.pick(meta, "place", lang), K.pick(meta, "medium", lang)] if x)),
+               K.esc(" · ".join(str(x) for x in [
+                   (meta_en(meta, "region") if lang == "en" else K.pick(meta, "place", lang)),
+                   (meta_en(meta, "medium") if lang == "en" else K.pick(meta, "medium", lang))] if x)),
                fig, note_html, rows, "".join(actions), related_html))
     return K.page(site_key, lang, path, title, desc, body, extra, "article", image)
 
@@ -777,34 +1227,64 @@ def build_records(records):
         files = {}
         paths = ["/", "/records/"]
         items.sort(key=lambda r: (year_of(r["meta"]) or 0, r["meta"]["id"]))
+        page_size = 60
+        page_count = max(1, (len(items) + page_size - 1) // page_size)
         for lang in ("zh", "en"):
             title = SITE_TITLES.get(site_key, (K.site_meta(site_key)["zh"], K.site_meta(site_key)["en"]))[0 if lang == "zh" else 1]
             desc = ("%s 世纪的绘画、照片与器物记录" if lang == "zh" else "Painting, photograph and object records of the %s century") % site_key.replace("century", "")
-            cards = "".join(card_html(r, lang, site_key) for r in items)
+            # The century landing page is a curated entry point, not a dump of
+            # every record. Keep it small and point readers to the paginated
+            # catalogue; this also keeps the four large century sites fast.
+            latest = list(reversed(items))[:36]
+            cards = "".join(card_html(r, lang, site_key) for r in latest)
             body = ('<main class="s-main"><div class="s-kicker">%s</div>'
                     '<h1 class="s-title">%s</h1><p class="s-lede">%s</p>'
-                    '<div class="s-grid">%s</div></main>'
+                    '<p class="s-note">%s</p>'
+                    '<h2>%s</h2><div class="s-grid">%s</div>'
+                    '<p class="s-note"><a class="s-btn" href="%s">%s</a></p></main>'
                     % ("记录层" if lang == "zh" else "Record layer", K.esc(title),
-                       K.esc("%d 条记录" % len(items) if lang == "zh" else "%d records" % len(items)), cards))
+                       K.esc("%d 条记录 · 最近入藏" % len(items) if lang == "zh" else "%d records · recently added" % len(items)),
+                       K.esc("本页只展示最近 36 条；完整目录按 60 条一页分页，避免一次加载数千张图。" if lang == "zh"
+                             else "This page shows the latest 36 records only; the full catalogue is paginated at 60 records per page instead of loading thousands of images at once."),
+                       "最近记录" if lang == "zh" else "Recent records", cards,
+                       K.esc(K.lang_path("/records/", lang)),
+                       "进入完整目录（%d 页）" % page_count if lang == "zh" else "Open the full catalogue (%d pages)" % page_count))
             files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(site_key, lang, "/", title, desc, body)
-            # catalog
-            groups = {}
-            for r in items:
-                groups.setdefault(record_kind(r["collection"]), []).append(r)
-            parts = []
-            for kind in ("painting", "photo", "object"):
-                group = groups.get(kind)
-                if not group:
-                    continue
-                parts.append("<h2>%s</h2><div class='s-grid'>%s</div>" % (
-                    {"painting": "绘画" if lang == "zh" else "Painting",
-                     "photo": "照片" if lang == "zh" else "Photograph",
-                     "object": "器物" if lang == "zh" else "Object"}[kind],
-                    "".join(card_html(r, lang, site_key) for r in group)))
-            body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>%s</main>'
-                    % ("完整目录" if lang == "zh" else "Full catalogue",
-                       K.esc(title + ("目录" if lang == "zh" else " catalogue")), "".join(parts)))
-            files[K.lang_path("/records/", lang).lstrip("/") + "index.html"] = K.page(site_key, lang, "/records/", title, desc, body)
+
+            # Paginated catalogue. Page 1 keeps the historical /records/ URL;
+            # later pages live at /records/p2/, /records/p3/ ...
+            for page in range(page_count):
+                chunk = items[page * page_size:(page + 1) * page_size]
+                if page == 0:
+                    path = "/records/"
+                else:
+                    path = "/records/p%d/" % (page + 1)
+                    if path not in paths:
+                        paths.append(path)
+                page_cards = "".join(card_html(r, lang, site_key) for r in chunk)
+                nav = []
+                if page > 0:
+                    prev_path = "/records/" if page == 1 else "/records/p%d/" % page
+                    nav.append('<a class="s-btn" href="%s">%s</a>' % (
+                        K.esc(K.lang_path(prev_path, lang)), "上一页" if lang == "zh" else "Previous"))
+                nav.append('<span class="s-note">%s</span>' % K.esc(
+                    "%d / %d" % (page + 1, page_count)))
+                if page + 1 < page_count:
+                    nav.append('<a class="s-btn" href="%s">%s</a>' % (
+                        K.esc(K.lang_path("/records/p%d/" % (page + 2), lang)), "下一页" if lang == "zh" else "Next"))
+                body = ('<main class="s-main"><div class="s-kicker">%s</div>'
+                        '<h1 class="s-title">%s</h1><p class="s-lede">%s</p>'
+                        '<div class="s-grid">%s</div>'
+                        '<div class="s-actions" style="margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">%s</div>'
+                        '<p class="s-note"><a href="%s">%s</a></p></main>'
+                        % ("完整目录" if lang == "zh" else "Full catalogue",
+                           K.esc(title + ("目录" if lang == "zh" else " catalogue")),
+                           K.esc("第 %d / %d 页 · 每页 60 条" % (page + 1, page_count) if lang == "zh"
+                                 else "Page %d of %d · 60 records per page" % (page + 1, page_count)),
+                           page_cards, "".join(nav),
+                           K.esc(K.lang_path("/", lang)), "返回本世纪" if lang == "zh" else "Back to the century"))
+                files[K.lang_path(path, lang).lstrip("/") + ("index.html" if path.endswith("/") else "")] = K.page(
+                    site_key, lang, path, title + ("目录" if lang == "zh" else " catalogue"), desc, body)
         for r in items:
             for lang in ("zh", "en"):
                 path = record_path(r)
@@ -845,6 +1325,38 @@ def item_title(meta, lang):
     return meta.get("id", "")
 
 
+SOURCE_HOSTS = {
+    "clevelandart.org": "Cleveland Museum of Art · object page",
+    "metmuseum.org": "The Metropolitan Museum of Art · object page",
+    "commons.wikimedia.org": "Wikimedia Commons · file page",
+    "upload.wikimedia.org": "Wikimedia Commons · file",
+    "getty.edu": "Getty Conservation Institute",
+    "nasa.gov": "NASA",
+    "loc.gov": "Library of Congress",
+    "si.edu": "Smithsonian Institution",
+    "rijksmuseum.nl": "Rijksmuseum",
+    "artic.edu": "Art Institute of Chicago",
+    "moma.org": "Museum of Modern Art, New York",
+    "nga.gov": "National Gallery of Art, Washington",
+    "guggenheim.org": "Solomon R. Guggenheim Museum",
+    "tate.org.uk": "Tate",
+    "britishmuseum.org": "The British Museum",
+    "dpm.org.cn": "The Palace Museum",
+    "wikipedia.org": "Wikipedia",
+}
+
+
+def source_label(source, lang):
+    label = source.get("title_" + lang) or source.get("title") or source.get("url") or ""
+    if lang != "en" or not re.search(r"[\u4e00-\u9fff]", label):
+        return label
+    host = urlparse(source.get("url") or "").netloc.lower().replace("www.", "")
+    for suffix, name in SOURCE_HOSTS.items():
+        if host == suffix or host.endswith("." + suffix):
+            return name
+    return (host + " · source") if host else "Source"
+
+
 def item_years(meta, lang):
     return meta.get("years_" + lang) or meta.get("years") or meta.get("date_label") or meta.get("date") or ""
 
@@ -882,7 +1394,14 @@ def figure_html(fig, lang):
     if not image:
         return ""
     caption = fig.get("caption_" + lang) or fig.get("caption_zh") or ""
+    if lang == "en" and (not caption or re.search(r"[\u4e00-\u9fff]", caption)):
+        cap_title = record_title(rec["meta"], "en")
+        cap_creator = meta_en(rec["meta"], "creator")
+        caption = ("%s, %s" % (cap_creator, cap_title)) if cap_creator else cap_title
     credit = fig.get("credit_" + lang) or fig.get("credit") or ""
+    if lang == "en" and rec and (not credit or re.search(r"[\u4e00-\u9fff]", credit)):
+        credit = rec["meta"].get("image_credit_en") or " · ".join(
+            str(x) for x in [meta_en(rec["meta"], "source_short"), meta_en(rec["meta"], "license")] if x)
     record_url = K.origin(century_of(rec["meta"])) + K.lang_path(record_path(rec), lang)
     return ('<figure class="k-figure" id="fig-%s"><a href="%s"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
             '<figcaption>%s%s<a class="k-record-link" href="%s">%s</a></figcaption></figure>'
@@ -923,9 +1442,13 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
     facts = meta.get("key_facts") or []
     facts_html = ""
     if facts:
-        items = "".join("<li>%s</li>" % K.esc((f.get(lang) or f.get("zh") or "")) for f in facts if isinstance(f, dict))
-        facts_html = '<section class="k-facts"><h2>%s</h2><ul>%s</ul></section>' % (
-            "关键事实" if lang == "zh" else "Key facts", items)
+        items = "".join(
+            "<li>%s</li>" % K.esc(f.get(lang))
+            for f in facts if isinstance(f, dict) and f.get(lang)
+        )
+        if items:
+            facts_html = '<section class="k-facts"><h2>%s</h2><ul>%s</ul></section>' % (
+                "关键事实" if lang == "zh" else "Key facts", items)
 
     toc_html = ""
     if toc:
@@ -938,7 +1461,7 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
     if sources:
         rows = []
         for s in sources:
-            label = s.get("title") or s.get("url") or ""
+            label = source_label(s, lang)
             url = s.get("url") or ""
             rows.append('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (K.esc(url), K.esc(label)))
         sources_html = '<section class="k-sources"><h2>%s</h2><ol>%s</ol></section>' % (
@@ -947,6 +1470,7 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
     related = meta.get("related") or []
     related_html = ""
     if related:
+        content_titles = {str(it["meta"].get("id")): item_title(it["meta"], lang) for it in all_items}
         links = []
         for r in related:
             rid = r.get("id")
@@ -956,10 +1480,10 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
                 if not rec:
                     continue
                 href = K.origin(century_of(rec["meta"])) + K.lang_path(record_path(rec), lang)
-                label = K.pick(rec["meta"], "title", lang, rid)
+                label = record_title(rec["meta"], lang)
             else:
                 href = K.lang_path("/%s/%s/%s.html" % (section, rtype, rid), lang)
-                label = r.get("title") or rid
+                label = content_titles.get(str(rid)) or r.get("title") or rid
             links.append('<a class="s-card" href="%s"><div class="c"><b>%s</b></div></a>' % (K.esc(href), K.esc(label)))
         if links:
             related_html = '<section class="k-related"><h2>%s</h2><div class="s-grid">%s</div></section>' % (
@@ -1156,8 +1680,12 @@ def story_page(story, lang, records_by_id):
         for item in ch.get("items") or []:
             iid = item.get("id")
             img, th = story_image(iid, records_by_id)
-            cap = item.get("caption") or iid
             rec = records_by_id.get(iid)
+            cap = item.get("caption") or iid
+            if lang == "en":
+                cap = (item.get("caption_en")
+                       or (record_title(rec["meta"], "en") if rec else "")
+                       or cap)
             href = ""
             if rec and rec["collection"] in ("photos", "paintings", "objects"):
                 href = K.origin(century_of(rec["meta"])) + K.lang_path(record_path(rec), lang)
@@ -1169,7 +1697,7 @@ def story_page(story, lang, records_by_id):
     path = "/stories/%s.html" % sid
     body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
             '<div class="s-sub">%s%s</div>%s%s</main>'
-            % ("影像档案" if lang == "zh" else "Visual dossier", K.esc(date_label), K.esc(title),
+            % ("影像档案" if lang == "zh" else "Visual dossier", K.esc(date_en(meta) if lang == "en" else date_label), K.esc(title),
                K.esc(subtitle), (" · " + K.esc(place)) if place else "", fig, "".join(parts)))
     desc = subtitle if len(subtitle) >= 20 else title
     return K.page("photo", lang, path, title, desc, body, og_type="article", image=image)
@@ -1245,7 +1773,7 @@ def build_stories(records):
             pic = ('<img src="%s" alt="%s" loading="lazy" decoding="async">' % (K.esc(th or img), K.esc(title))) if img else ""
             cards.append('<a class="s-card" href="%s">%s<div class="c"><b>%s</b><span>%s</span></div></a>'
                          % (K.esc(K.lang_path("/stories/%s.html" % meta["id"], lang)), pic,
-                            K.esc(title), K.esc(meta.get("date_label") or meta.get("date") or "")))
+                            K.esc(title), K.esc(date_en(meta) if lang == "en" else (meta.get("date_label") or meta.get("date") or ""))))
         body = ('<main class="s-main"><h1 class="s-title">%s</h1><div class="s-grid">%s</div></main>'
                 % ("影像档案" if lang == "zh" else "Visual dossiers", "".join(cards)))
         files[K.lang_path("/stories/", lang).lstrip("/") + "index.html"] = K.page(
