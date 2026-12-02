@@ -222,6 +222,9 @@ def classify(rel: str):
             and core[1] in ("eras", "regions", "trails", "themes"):
         return site, "topic", lang
     if site in CONTENT_SITES:
+        base = name[:-5] if name.endswith(".html") else name
+        if "/craft/readings/" in "/" + rel or (site == "paint" and core and core[0] == "history" and base.startswith("reading-")):
+            return site, "reading", lang
         if "/craft/" in "/" + rel:
             return site, "glossary", lang
         if "/stories/" in "/" + rel:
@@ -360,6 +363,17 @@ def audit_one(page: Path, inventory: set[str]):
             add("P1", "few_sections")
         if not imgs:
             add("P1", "article_no_image")
+    if ptype == "reading":
+        if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+){1,}", h1 or "") and not CJK.search(h1 or ""):
+            add("P0", "placeholder_reading_h1")
+        if len(text) < 80:
+            add("P0", "placeholder_reading")
+        if (lang == "zh" and cjk < 200) or (lang == "en" and words < 100):
+            add("P1", "thin_reading")
+        if len(h2) < 2:
+            add("P1", "few_sections")
+        if not imgs:
+            add("P1", "reading_no_image")
     if ptype == "story":
         if (lang == "zh" and cjk < 300) or (lang == "en" and words < 150):
             add("P1", "thin_story")
@@ -387,6 +401,8 @@ def audit_one(page: Path, inventory: set[str]):
     score = max(0, 100 - 25 * p0 - 8 * p1 - 2 * p2)
     if ptype in ("article", "ai_article", "story"):
         ready = p0 == 0 and p1 <= 1 and score >= 84
+    elif ptype == "reading":
+        ready = p0 == 0 and p1 == 0 and score >= 84
     elif ptype in ("record", "ai_image", "entry"):
         ready = p0 == 0 and score >= 84
     else:
