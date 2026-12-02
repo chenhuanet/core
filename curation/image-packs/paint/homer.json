@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/homer",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "courbet-attributes-music-1863",
+   "kind": "record",
+   "record": "courbet-attributes-music-1863"
+  },
+  {
+   "id": "manet-dejeuner-sur-herbe-1863",
+   "kind": "record",
+   "record": "manet-dejeuner-sur-herbe-1863"
+  },
+  {
+   "id": "manet-olympia-1863",
+   "kind": "record",
+   "record": "manet-olympia-1863"
+  },
+  {
+   "id": "daumier-third-class-carriage-1864",
+   "kind": "record",
+   "record": "daumier-third-class-carriage-1864"
+  },
+  {
+   "id": "auto-9afb2e56",
+   "kind": "record",
+   "record": "auto-9afb2e56"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

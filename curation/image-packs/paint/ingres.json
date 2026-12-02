@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/ingres",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "ingres-grande-odalisque-1814",
+   "kind": "record",
+   "record": "ingres-grande-odalisque-1814"
+  },
+  {
+   "id": "ingres-antiochus-stratonice-1838",
+   "kind": "record",
+   "record": "ingres-antiochus-stratonice-1838"
+  },
+  {
+   "id": "goya-third-of-may-1814",
+   "kind": "record",
+   "record": "goya-third-of-may-1814"
+  },
+  {
+   "id": "auto-d49e9fd0",
+   "kind": "record",
+   "record": "auto-d49e9fd0"
+  },
+  {
+   "id": "david-cupid-psyche-1817",
+   "kind": "record",
+   "record": "david-cupid-psyche-1817"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

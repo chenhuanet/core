@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/renoir",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "renoir-bal-moulin-galette-1876",
+   "kind": "record",
+   "record": "renoir-bal-moulin-galette-1876"
+  },
+  {
+   "id": "auto-9afb2e56",
+   "kind": "record",
+   "record": "auto-9afb2e56"
+  },
+  {
+   "id": "monet-red-kerchief-1870",
+   "kind": "record",
+   "record": "monet-red-kerchief-1870"
+  },
+  {
+   "id": "whistler-arrangement-grey-black-1871",
+   "kind": "record",
+   "record": "whistler-arrangement-grey-black-1871"
+  },
+  {
+   "id": "courbet-cliff-etretat-1872",
+   "kind": "record",
+   "record": "courbet-cliff-etretat-1872"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

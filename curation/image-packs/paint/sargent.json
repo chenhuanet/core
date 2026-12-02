@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/sargent",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "sargent-madame-x-1884",
+   "kind": "record",
+   "record": "sargent-madame-x-1884"
+  },
+  {
+   "id": "renoir-bal-moulin-galette-1876",
+   "kind": "record",
+   "record": "renoir-bal-moulin-galette-1876"
+  },
+  {
+   "id": "caillebotte-paris-rainy-day-1877",
+   "kind": "record",
+   "record": "caillebotte-paris-rainy-day-1877"
+  },
+  {
+   "id": "courbet-alps-dents-midi-1877",
+   "kind": "record",
+   "record": "courbet-alps-dents-midi-1877"
+  },
+  {
+   "id": "monet-gare-saint-lazare-1877",
+   "kind": "record",
+   "record": "monet-gare-saint-lazare-1877"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

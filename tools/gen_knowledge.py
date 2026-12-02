@@ -143,7 +143,7 @@ def figure_entry(fid, rid, period=False):
     zh = caption_zh(meta)
     en = caption_en(meta)
     if period:
-        zh = "同期影像（非作者作品）：" + zh
+        zh = "同期图版（非作者作品）：" + zh
         en = "Period reference (not by the subject): " + en
     return {
         "id": fid,
@@ -292,7 +292,7 @@ def render(entry, check=False):
         auto_res, direct = auto_figures(entry, tier)
         for rid in auto_res:
             fid = rid
-            figures.append(figure_entry(fid, rid, period=(rid not in direct and column == "photographers")))
+            figures.append(figure_entry(fid, rid, period=(rid not in direct)))
             fig_records.append(rid)
     for fid, rid in entry.get("figures") or []:
         if rid not in RECORDS:
@@ -344,10 +344,10 @@ def render(entry, check=False):
     zh_parts = [entry["body_zh"].strip()]
     en_parts = [entry["body_en"].strip()]
     used = {hero}
-    ctx = [r for r in auto_res if r not in direct] if column == "photographers" else []
+    ctx = [r for r in auto_res if r not in direct]
     if ctx:
-        zh_parts.append("页末另附 %d 张同期影像，只作年代参照，不是这位作者的作品。" % len(ctx))
-        en_parts.append("The last %d plates are period reference images, not works by the subject." % len(ctx))
+        zh_parts.append("页末另附 %d 张同期图版（非本页作者作品），只作年代与风格参照。" % len(ctx))
+        en_parts.append("The last %d plates are period references, not works by the subject of this page." % len(ctx))
     for sec in entry.get("sections") or []:
         title_zh, title_en, text_zh, text_en = sec[:4]
         figs = sec[4] if len(sec) > 4 else []
@@ -362,8 +362,8 @@ def render(entry, check=False):
             continue
         zh_parts.append("{{figure:%s}}" % f["id"])
         en_parts.append("{{figure:%s}}" % f["id"])
-    owner = "均著录在这位作者名下" if column == "photographers" else "均著录在本栏目所讨论的对象名下"
-    zh_parts.append("本页图版取自站内记录，题名、年代、馆藏与许可均写在图注中；除标明“同期影像”者外，图版%s。全页共 %d 幅图，来源机构与许可状态见各图注。点击图片可看大图，图注末尾的记录链接可回到世纪站核对原件。" % (owner, len(figures)))
+    owner = "均著录在本页所讨论的对象名下"
+    zh_parts.append("本页图版取自站内记录，题名、年代、馆藏与许可均写在图注中；除标明“同期图版（非本页作者作品）”者外，图版%s。全页共 %d 幅图，来源机构与许可状态见各图注。点击图片可看大图，图注末尾的记录链接可回到世纪站核对原件。" % (owner, len(figures)))
     zh_parts.append(READING_NOTES[sum(ord(c) for c in entry["id"]) % len(READING_NOTES)])
     en_parts.append("All plates on this page come from the site's own records; title, date, holding and licence are given in each caption. Unless marked as period reference, they belong to the subject of this entry. Click a plate to enlarge it; the record link at the end of each caption leads back to the century site.")
 

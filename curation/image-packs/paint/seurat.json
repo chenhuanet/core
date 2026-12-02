@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/seurat",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "seurat-grande-jatte-1886",
+   "kind": "record",
+   "record": "seurat-grande-jatte-1886"
+  },
+  {
+   "id": "manet-bar-folies-bergere-1882",
+   "kind": "record",
+   "record": "manet-bar-folies-bergere-1882"
+  },
+  {
+   "id": "boecklin-isle-of-the-dead-1883",
+   "kind": "record",
+   "record": "boecklin-isle-of-the-dead-1883"
+  },
+  {
+   "id": "wenban-railroad-station-1883",
+   "kind": "record",
+   "record": "wenban-railroad-station-1883"
+  },
+  {
+   "id": "auto-0d3092e4",
+   "kind": "record",
+   "record": "auto-0d3092e4"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

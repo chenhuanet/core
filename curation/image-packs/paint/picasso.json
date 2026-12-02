@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/picasso",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-256d170f",
+   "kind": "record",
+   "record": "auto-256d170f"
+  },
+  {
+   "id": "auto-27bcc7d5",
+   "kind": "record",
+   "record": "auto-27bcc7d5"
+  },
+  {
+   "id": "auto-2df8ce6f",
+   "kind": "record",
+   "record": "auto-2df8ce6f"
+  },
+  {
+   "id": "auto-580fb4aa",
+   "kind": "record",
+   "record": "auto-580fb4aa"
+  },
+  {
+   "id": "auto-58575fef",
+   "kind": "record",
+   "record": "auto-58575fef"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

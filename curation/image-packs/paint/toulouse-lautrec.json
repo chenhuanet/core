@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/toulouse-lautrec",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "toulouse-lautrec-moulin-rouge-1895",
+   "kind": "record",
+   "record": "toulouse-lautrec-moulin-rouge-1895"
+  },
+  {
+   "id": "auto-ad61b00e",
+   "kind": "record",
+   "record": "auto-ad61b00e"
+  },
+  {
+   "id": "seurat-grande-jatte-1886",
+   "kind": "record",
+   "record": "seurat-grande-jatte-1886"
+  },
+  {
+   "id": "auto-aed4a918",
+   "kind": "record",
+   "record": "auto-aed4a918"
+  },
+  {
+   "id": "gauguin-vision-sermon-1888",
+   "kind": "record",
+   "record": "gauguin-vision-sermon-1888"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

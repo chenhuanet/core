@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/dali",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-c6739d13",
+   "kind": "record",
+   "record": "auto-c6739d13"
+  },
+  {
+   "id": "kandinsky-yellow-red-blue-1925",
+   "kind": "record",
+   "record": "kandinsky-yellow-red-blue-1925"
+  },
+  {
+   "id": "mondrian-composition-red-yellow-blue-1927",
+   "kind": "record",
+   "record": "mondrian-composition-red-yellow-blue-1927"
+  },
+  {
+   "id": "mondrian-composition-ii-1930",
+   "kind": "record",
+   "record": "mondrian-composition-ii-1930"
+  },
+  {
+   "id": "mondrian-composition-red-blue-yellow-1930",
+   "kind": "record",
+   "record": "mondrian-composition-red-blue-yellow-1930"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

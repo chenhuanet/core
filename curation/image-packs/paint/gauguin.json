@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/gauguin",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "gauguin-vision-sermon-1888",
+   "kind": "record",
+   "record": "gauguin-vision-sermon-1888"
+  },
+  {
+   "id": "gauguin-where-do-we-come-from-1898",
+   "kind": "record",
+   "record": "gauguin-where-do-we-come-from-1898"
+  },
+  {
+   "id": "manet-bar-folies-bergere-1882",
+   "kind": "record",
+   "record": "manet-bar-folies-bergere-1882"
+  },
+  {
+   "id": "boecklin-isle-of-the-dead-1883",
+   "kind": "record",
+   "record": "boecklin-isle-of-the-dead-1883"
+  },
+  {
+   "id": "wenban-railroad-station-1883",
+   "kind": "record",
+   "record": "wenban-railroad-station-1883"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

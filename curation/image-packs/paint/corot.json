@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/corot",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-78b2a883",
+   "kind": "record",
+   "record": "auto-78b2a883"
+  },
+  {
+   "id": "goya-saturn-1820",
+   "kind": "record",
+   "record": "goya-saturn-1820"
+  },
+  {
+   "id": "constable-hay-wain-1821",
+   "kind": "record",
+   "record": "constable-hay-wain-1821"
+  },
+  {
+   "id": "delacroix-liberty-1830",
+   "kind": "record",
+   "record": "delacroix-liberty-1830"
+  },
+  {
+   "id": "hokusai-great-wave-1831",
+   "kind": "record",
+   "record": "hokusai-great-wave-1831"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

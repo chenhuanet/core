@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/matisse",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "matisse-luxe-calme-volupte-1904",
+   "kind": "record",
+   "record": "matisse-luxe-calme-volupte-1904"
+  },
+  {
+   "id": "auto-e80436fe",
+   "kind": "record",
+   "record": "auto-e80436fe"
+  },
+  {
+   "id": "moreau-jupiter-semele-1895",
+   "kind": "record",
+   "record": "moreau-jupiter-semele-1895"
+  },
+  {
+   "id": "toulouse-lautrec-moulin-rouge-1895",
+   "kind": "record",
+   "record": "toulouse-lautrec-moulin-rouge-1895"
+  },
+  {
+   "id": "munch-evening-melancholy-1896",
+   "kind": "record",
+   "record": "munch-evening-melancholy-1896"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

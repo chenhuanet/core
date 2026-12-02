@@ -1,0 +1,35 @@
+{
+ "article": "paint/history/artists/caillebotte",
+ "site": "paint",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "caillebotte-paris-rainy-day-1877",
+   "kind": "record",
+   "record": "caillebotte-paris-rainy-day-1877"
+  },
+  {
+   "id": "monet-red-kerchief-1870",
+   "kind": "record",
+   "record": "monet-red-kerchief-1870"
+  },
+  {
+   "id": "whistler-arrangement-grey-black-1871",
+   "kind": "record",
+   "record": "whistler-arrangement-grey-black-1871"
+  },
+  {
+   "id": "courbet-cliff-etretat-1872",
+   "kind": "record",
+   "record": "courbet-cliff-etretat-1872"
+  },
+  {
+   "id": "monet-impression-sunrise-1872",
+   "kind": "record",
+   "record": "monet-impression-sunrise-1872"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}
