@@ -1,0 +1,35 @@
+{
+ "article": "painting/craft/techniques/negative-space",
+ "site": "painting",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-1939-507-1100",
+   "kind": "record",
+   "record": "cle-1939-507-1100"
+  },
+  {
+   "id": "dwelling-in-the-longmian-sleeping-dragon-mountains-1100",
+   "kind": "record",
+   "record": "dwelling-in-the-longmian-sleeping-dragon-mountains-1100"
+  },
+  {
+   "id": "one-hundred-children-at-play-1100",
+   "kind": "record",
+   "record": "one-hundred-children-at-play-1100"
+  },
+  {
+   "id": "zhang-zeduan-qingming-scroll-1100",
+   "kind": "record",
+   "record": "zhang-zeduan-qingming-scroll-1100"
+  },
+  {
+   "id": "wang-ximeng-thousand-li-1113",
+   "kind": "record",
+   "record": "wang-ximeng-thousand-li-1113"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

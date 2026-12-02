@@ -1,0 +1,35 @@
+{
+ "article": "painting/craft/techniques/palette-knife",
+ "site": "painting",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "aivazovsky-ninth-wave-1850",
+   "kind": "record",
+   "record": "aivazovsky-ninth-wave-1850"
+  },
+  {
+   "id": "auto-d713ad77",
+   "kind": "record",
+   "record": "auto-d713ad77"
+  },
+  {
+   "id": "courbet-burial-ornans-1850",
+   "kind": "record",
+   "record": "courbet-burial-ornans-1850"
+  },
+  {
+   "id": "courbet-painters-studio-1855",
+   "kind": "record",
+   "record": "courbet-painters-studio-1855"
+  },
+  {
+   "id": "hiroshige-moon-viewing-promontory-1857",
+   "kind": "record",
+   "record": "hiroshige-moon-viewing-promontory-1857"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

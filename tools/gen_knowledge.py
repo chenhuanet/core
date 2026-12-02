@@ -292,7 +292,7 @@ def render(entry, check=False):
         auto_res, direct = auto_figures(entry, tier)
         for rid in auto_res:
             fid = rid
-            figures.append(figure_entry(fid, rid, period=rid not in direct))
+            figures.append(figure_entry(fid, rid, period=(rid not in direct and column == "photographers")))
             fig_records.append(rid)
     for fid, rid in entry.get("figures") or []:
         if rid not in RECORDS:
@@ -344,7 +344,7 @@ def render(entry, check=False):
     zh_parts = [entry["body_zh"].strip()]
     en_parts = [entry["body_en"].strip()]
     used = {hero}
-    ctx = [r for r in auto_res if r not in direct]
+    ctx = [r for r in auto_res if r not in direct] if column == "photographers" else []
     if ctx:
         zh_parts.append("页末另附 %d 张同期影像，只作年代参照，不是这位作者的作品。" % len(ctx))
         en_parts.append("The last %d plates are period reference images, not works by the subject." % len(ctx))

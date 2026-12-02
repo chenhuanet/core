@@ -1,0 +1,35 @@
+{
+ "article": "painting/craft/techniques/gilding",
+ "site": "painting",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-1961-423-1200",
+   "kind": "record",
+   "record": "cle-1961-423-1200"
+  },
+  {
+   "id": "cle-1974-35-1200",
+   "kind": "record",
+   "record": "cle-1974-35-1200"
+  },
+  {
+   "id": "cle-1987-37-1200",
+   "kind": "record",
+   "record": "cle-1987-37-1200"
+  },
+  {
+   "id": "full-sail-on-the-misty-river-1200",
+   "kind": "record",
+   "record": "full-sail-on-the-misty-river-1200"
+  },
+  {
+   "id": "magpies-and-wild-rabbits-1200",
+   "kind": "record",
+   "record": "magpies-and-wild-rabbits-1200"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

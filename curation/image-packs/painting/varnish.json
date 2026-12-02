@@ -1,0 +1,35 @@
+{
+ "article": "painting/craft/techniques/varnish",
+ "site": "painting",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "adoration-of-the-magi-1500",
+   "kind": "record",
+   "record": "adoration-of-the-magi-1500"
+  },
+  {
+   "id": "bosch-garden-earthly-delights-1500",
+   "kind": "record",
+   "record": "bosch-garden-earthly-delights-1500"
+  },
+  {
+   "id": "calligraphy-of-chaghatai-turkish-poems-in-praise-of-wine-verso-1500",
+   "kind": "record",
+   "record": "calligraphy-of-chaghatai-turkish-poems-in-praise-of-wine-verso-1500"
+  },
+  {
+   "id": "cle-1924-746-1500",
+   "kind": "record",
+   "record": "cle-1924-746-1500"
+  },
+  {
+   "id": "cle-1989-67-1500",
+   "kind": "record",
+   "record": "cle-1989-67-1500"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

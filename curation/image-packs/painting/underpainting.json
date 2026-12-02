@@ -1,0 +1,35 @@
+{
+ "article": "painting/craft/techniques/underpainting",
+ "site": "painting",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "a-hundred-birds-and-the-three-friends-1400",
+   "kind": "record",
+   "record": "a-hundred-birds-and-the-three-friends-1400"
+  },
+  {
+   "id": "cle-1927-197-1400",
+   "kind": "record",
+   "record": "cle-1927-197-1400"
+  },
+  {
+   "id": "cle-1985-132-1400",
+   "kind": "record",
+   "record": "cle-1985-132-1400"
+  },
+  {
+   "id": "the-hermit-xu-you-resting-by-a-stream-1400",
+   "kind": "record",
+   "record": "the-hermit-xu-you-resting-by-a-stream-1400"
+  },
+  {
+   "id": "cle-2001-76-1420",
+   "kind": "record",
+   "record": "cle-2001-76-1420"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

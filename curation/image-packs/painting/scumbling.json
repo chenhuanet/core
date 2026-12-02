@@ -1,0 +1,35 @@
+{
+ "article": "painting/craft/techniques/scumbling",
+ "site": "painting",
+ "tier": "B",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "a-courtier-possibly-khan-alam-holding-a-spinel-and-a-deccan-sw-1600",
+   "kind": "record",
+   "record": "a-courtier-possibly-khan-alam-holding-a-spinel-and-a-deccan-sw-1600"
+  },
+  {
+   "id": "caravaggio-calling-of-matthew-1600",
+   "kind": "record",
+   "record": "caravaggio-calling-of-matthew-1600"
+  },
+  {
+   "id": "christ-on-the-cross-1600",
+   "kind": "record",
+   "record": "christ-on-the-cross-1600"
+  },
+  {
+   "id": "circumcision-ceremony-for-akbar-s-sons-painting-126-from-an-ak-1600",
+   "kind": "record",
+   "record": "circumcision-ceremony-for-akbar-s-sons-painting-126-from-an-ak-1600"
+  },
+  {
+   "id": "cle-1915-680-1600",
+   "kind": "record",
+   "record": "cle-1915-680-1600"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}
