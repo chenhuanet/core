@@ -385,7 +385,7 @@ def render(entry, check=False):
     zh_parts.append("本页图版取自站内记录，题名、年代、馆藏与许可均写在图注中；除标明“同期图版（非本页作者作品）”者外，图版%s。全页共 %d 幅图，来源机构与许可状态见各图注。点击图片可看大图，图注末尾的记录链接可回到世纪站核对原件。" % (owner, len(figures)))
     notes = MOVEMENT_NOTES if column == "movements" else READING_NOTES
     zh_parts.append(notes[sum(ord(c) for c in entry['id']) % len(notes)])
-    en_parts.append("All plates on this page come from the site's own records; title, date, holding and licence are given in each caption. Unless marked as period reference, they belong to the subject of this entry. Click a plate to enlarge it; the record link at the end of each caption leads back to the century site.")
+    en_parts.append("All plates on this page come from the site's own records; title, date, holding and licence are given in each caption. Plates are described as catalogued: unless marked as a period reference, a plate is a record relevant to the subject, not necessarily an autograph work by the same author. Click a plate to enlarge it; the record link at the end of each caption leads back to the century site.")
 
     body = "## 中文\n\n%s\n\n## English\n\n%s\n" % ("\n\n".join(zh_parts), "\n\n".join(en_parts))
     front = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=120)
