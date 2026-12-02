@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/albumen",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-09ea3bc0",
+   "kind": "record",
+   "record": "cle-09ea3bc0"
+  },
+  {
+   "id": "cle-0d92f1c7",
+   "kind": "record",
+   "record": "cle-0d92f1c7"
+  },
+  {
+   "id": "cle-26411205",
+   "kind": "record",
+   "record": "cle-26411205"
+  },
+  {
+   "id": "cle-30d7dd5e",
+   "kind": "record",
+   "record": "cle-30d7dd5e"
+  },
+  {
+   "id": "cle-39b9b5da",
+   "kind": "record",
+   "record": "cle-39b9b5da"
+  },
+  {
+   "id": "cle-43af4872",
+   "kind": "record",
+   "record": "cle-43af4872"
+  },
+  {
+   "id": "cle-7cbe18f0",
+   "kind": "record",
+   "record": "cle-7cbe18f0"
+  },
+  {
+   "id": "cle-1233d2c3",
+   "kind": "record",
+   "record": "cle-1233d2c3"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/photojournalism",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-0f736617",
+   "kind": "record",
+   "record": "auto-0f736617"
+  },
+  {
+   "id": "auto-1ee48dde",
+   "kind": "record",
+   "record": "auto-1ee48dde"
+  },
+  {
+   "id": "commons-1936-migrant",
+   "kind": "record",
+   "record": "commons-1936-migrant"
+  },
+  {
+   "id": "auto-66e78ded",
+   "kind": "record",
+   "record": "auto-66e78ded"
+  },
+  {
+   "id": "auto-13ff8082",
+   "kind": "record",
+   "record": "auto-13ff8082"
+  },
+  {
+   "id": "auto-0dcc1a55",
+   "kind": "record",
+   "record": "auto-0dcc1a55"
+  },
+  {
+   "id": "auto-874e13e3",
+   "kind": "record",
+   "record": "auto-874e13e3"
+  },
+  {
+   "id": "auto-1dc35f40",
+   "kind": "record",
+   "record": "auto-1dc35f40"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

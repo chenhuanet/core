@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/new-topography",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-11-01-img1",
+   "kind": "record",
+   "record": "today-11-01-img1"
+  },
+  {
+   "id": "today-11-01-img2",
+   "kind": "record",
+   "record": "today-11-01-img2"
+  },
+  {
+   "id": "today-11-01-img3",
+   "kind": "record",
+   "record": "today-11-01-img3"
+  },
+  {
+   "id": "today-11-01-img4",
+   "kind": "record",
+   "record": "today-11-01-img4"
+  },
+  {
+   "id": "today-11-01-img5",
+   "kind": "record",
+   "record": "today-11-01-img5"
+  },
+  {
+   "id": "today-11-01-img6",
+   "kind": "record",
+   "record": "today-11-01-img6"
+  },
+  {
+   "id": "newtopo-view",
+   "kind": "diagram",
+   "src": "/assets/diagrams/architecture-viewpoint.svg"
+  },
+  {
+   "id": "newtopo-perspective",
+   "kind": "diagram",
+   "src": "/assets/diagrams/one-point-perspective.svg"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

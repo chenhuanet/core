@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/street",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-e95e47a1",
+   "kind": "record",
+   "record": "cle-e95e47a1"
+  },
+  {
+   "id": "cle-05f027bb",
+   "kind": "record",
+   "record": "cle-05f027bb"
+  },
+  {
+   "id": "cle-2fc7fb34",
+   "kind": "record",
+   "record": "cle-2fc7fb34"
+  },
+  {
+   "id": "cle-62a7a7c2",
+   "kind": "record",
+   "record": "cle-62a7a7c2"
+  },
+  {
+   "id": "auto-d0a84352",
+   "kind": "record",
+   "record": "auto-d0a84352"
+  },
+  {
+   "id": "cle-93c7b623",
+   "kind": "record",
+   "record": "cle-93c7b623"
+  },
+  {
+   "id": "auto-84795fb0",
+   "kind": "record",
+   "record": "auto-84795fb0"
+  },
+  {
+   "id": "auto-0dcc1a55",
+   "kind": "record",
+   "record": "auto-0dcc1a55"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

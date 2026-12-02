@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/digital",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-38fb58fe",
+   "kind": "record",
+   "record": "auto-38fb58fe"
+  },
+  {
+   "id": "auto-413b012e",
+   "kind": "record",
+   "record": "auto-413b012e"
+  },
+  {
+   "id": "auto-762fbabc",
+   "kind": "record",
+   "record": "auto-762fbabc"
+  },
+  {
+   "id": "auto-9faed094",
+   "kind": "record",
+   "record": "auto-9faed094"
+  },
+  {
+   "id": "auto-e4307c61",
+   "kind": "record",
+   "record": "auto-e4307c61"
+  },
+  {
+   "id": "auto-e51085cd",
+   "kind": "record",
+   "record": "auto-e51085cd"
+  },
+  {
+   "id": "auto-3d26286d",
+   "kind": "record",
+   "record": "auto-3d26286d"
+  },
+  {
+   "id": "auto-938fd1ad",
+   "kind": "record",
+   "record": "auto-938fd1ad"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

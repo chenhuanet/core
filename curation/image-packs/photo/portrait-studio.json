@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/portrait-studio",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-01c605cf",
+   "kind": "record",
+   "record": "cle-01c605cf"
+  },
+  {
+   "id": "cle-aaf6defc",
+   "kind": "record",
+   "record": "cle-aaf6defc"
+  },
+  {
+   "id": "cle-efdf1086",
+   "kind": "record",
+   "record": "cle-efdf1086"
+  },
+  {
+   "id": "cle-2a244329",
+   "kind": "record",
+   "record": "cle-2a244329"
+  },
+  {
+   "id": "cle-cdf6856d",
+   "kind": "record",
+   "record": "cle-cdf6856d"
+  },
+  {
+   "id": "cle-b1cb925e",
+   "kind": "record",
+   "record": "cle-b1cb925e"
+  },
+  {
+   "id": "cle-16358f89",
+   "kind": "record",
+   "record": "cle-16358f89"
+  },
+  {
+   "id": "cle-275ae049",
+   "kind": "record",
+   "record": "cle-275ae049"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

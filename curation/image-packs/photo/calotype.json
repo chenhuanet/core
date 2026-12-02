@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/calotype",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-4b56ce58",
+   "kind": "record",
+   "record": "cle-4b56ce58"
+  },
+  {
+   "id": "cle-6dfde0ae",
+   "kind": "record",
+   "record": "cle-6dfde0ae"
+  },
+  {
+   "id": "cle-a5fa7c85",
+   "kind": "record",
+   "record": "cle-a5fa7c85"
+  },
+  {
+   "id": "cle-d73f3388",
+   "kind": "record",
+   "record": "cle-d73f3388"
+  },
+  {
+   "id": "cle-f127afde",
+   "kind": "record",
+   "record": "cle-f127afde"
+  },
+  {
+   "id": "cle-af3c7c10",
+   "kind": "record",
+   "record": "cle-af3c7c10"
+  },
+  {
+   "id": "cle-16358f89",
+   "kind": "record",
+   "record": "cle-16358f89"
+  },
+  {
+   "id": "cle-b2a7a767",
+   "kind": "record",
+   "record": "cle-b2a7a767"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/satellite",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-2c18eb8a",
+   "kind": "record",
+   "record": "auto-2c18eb8a"
+  },
+  {
+   "id": "auto-d4c0bef5",
+   "kind": "record",
+   "record": "auto-d4c0bef5"
+  },
+  {
+   "id": "auto-f83edb0e",
+   "kind": "record",
+   "record": "auto-f83edb0e"
+  },
+  {
+   "id": "auto-6bea2f0e",
+   "kind": "record",
+   "record": "auto-6bea2f0e"
+  },
+  {
+   "id": "auto-6eddacc9",
+   "kind": "record",
+   "record": "auto-6eddacc9"
+  },
+  {
+   "id": "auto-42a5b765",
+   "kind": "record",
+   "record": "auto-42a5b765"
+  },
+  {
+   "id": "sat-bands",
+   "kind": "diagram",
+   "src": "/assets/diagrams/orbit-bands.svg"
+  },
+  {
+   "id": "sat-pixel",
+   "kind": "diagram",
+   "src": "/assets/diagrams/pixel-scale.svg"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/naturalism",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-3910ea2e",
+   "kind": "record",
+   "record": "cle-3910ea2e"
+  },
+  {
+   "id": "cle-b5cd91a5",
+   "kind": "record",
+   "record": "cle-b5cd91a5"
+  },
+  {
+   "id": "cle-c6d5c037",
+   "kind": "record",
+   "record": "cle-c6d5c037"
+  },
+  {
+   "id": "cle-d745b7a4",
+   "kind": "record",
+   "record": "cle-d745b7a4"
+  },
+  {
+   "id": "cle-eae9c8e2",
+   "kind": "record",
+   "record": "cle-eae9c8e2"
+  },
+  {
+   "id": "cle-52808ce4",
+   "kind": "record",
+   "record": "cle-52808ce4"
+  },
+  {
+   "id": "cle-d278a949",
+   "kind": "record",
+   "record": "cle-d278a949"
+  },
+  {
+   "id": "auto-a84b38d7",
+   "kind": "record",
+   "record": "auto-a84b38d7"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

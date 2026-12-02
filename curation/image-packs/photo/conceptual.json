@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/conceptual",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-18bef42e",
+   "kind": "record",
+   "record": "auto-18bef42e"
+  },
+  {
+   "id": "auto-46800749",
+   "kind": "record",
+   "record": "auto-46800749"
+  },
+  {
+   "id": "auto-ad1dd333",
+   "kind": "record",
+   "record": "auto-ad1dd333"
+  },
+  {
+   "id": "auto-9565ffef",
+   "kind": "record",
+   "record": "auto-9565ffef"
+  },
+  {
+   "id": "auto-ec30368b",
+   "kind": "record",
+   "record": "auto-ec30368b"
+  },
+  {
+   "id": "auto-29488e99",
+   "kind": "record",
+   "record": "auto-29488e99"
+  },
+  {
+   "id": "auto-84795fb0",
+   "kind": "record",
+   "record": "auto-84795fb0"
+  },
+  {
+   "id": "cle-a04e11d2",
+   "kind": "record",
+   "record": "cle-a04e11d2"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

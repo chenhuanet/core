@@ -21,6 +21,12 @@ READING_NOTES = [
     "如果只打算细看一张，挑画面里有人物、且人物没有看镜头的那张。早期摄影的许多信息不在构图上，而在被拍者站着、等着、准备离开的那几秒里；姿势的僵硬，往往正是曝光时间留下的痕迹。",
 ]
 
+MOVEMENT_NOTES = [
+    "读一个流派，先别急着记年份：看它解决了什么技术问题，又得罪了谁。风格往往只是这些争论留在画面上的痕迹。",
+    "流派不是统一风格，而是一群人在某个时刻共享的敌人。看页面时不妨问：他们反对的是什么？谁被排除在这个名字之外？",
+    "把图版当作证据之前，先看它们的用途：委托、展览、杂志还是 family album。用途不同，同一时代也会长出完全不同的照片。",
+]
+
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -305,6 +311,19 @@ def render(entry, check=False):
             continue
         figures.append(figure_entry(fid, rid))
         fig_records.append(rid)
+    ctx_extra = []
+    for fid, rid in entry.get("context_figures") or []:
+        if rid not in RECORDS:
+            print("  !! %s: missing context record %s" % (ident, rid))
+            continue
+        if not has_image(rid):
+            print("  !! %s: context record %s has no registered image" % (ident, rid))
+            continue
+        if rid in fig_records:
+            continue
+        figures.append(figure_entry(fid, rid, period=True))
+        fig_records.append(rid)
+        ctx_extra.append(rid)
     for d in entry.get("diagrams") or []:
         figures.append(diagram_entry(*d))
     if not fig_records:
@@ -344,7 +363,7 @@ def render(entry, check=False):
     zh_parts = [entry["body_zh"].strip()]
     en_parts = [entry["body_en"].strip()]
     used = {hero}
-    ctx = [r for r in auto_res if r not in direct]
+    ctx = [r for r in auto_res if r not in direct] + ctx_extra
     if ctx:
         zh_parts.append("页末另附 %d 张同期图版（非本页作者作品），只作年代与风格参照。" % len(ctx))
         en_parts.append("The last %d plates are period references, not works by the subject of this page." % len(ctx))
@@ -364,7 +383,8 @@ def render(entry, check=False):
         en_parts.append("{{figure:%s}}" % f["id"])
     owner = "均著录在本页所讨论的对象名下"
     zh_parts.append("本页图版取自站内记录，题名、年代、馆藏与许可均写在图注中；除标明“同期图版（非本页作者作品）”者外，图版%s。全页共 %d 幅图，来源机构与许可状态见各图注。点击图片可看大图，图注末尾的记录链接可回到世纪站核对原件。" % (owner, len(figures)))
-    zh_parts.append(READING_NOTES[sum(ord(c) for c in entry["id"]) % len(READING_NOTES)])
+    notes = MOVEMENT_NOTES if column == "movements" else READING_NOTES
+    zh_parts.append(notes[sum(ord(c) for c in entry['id']) % len(notes)])
     en_parts.append("All plates on this page come from the site's own records; title, date, holding and licence are given in each caption. Unless marked as period reference, they belong to the subject of this entry. Click a plate to enlarge it; the record link at the end of each caption leads back to the century site.")
 
     body = "## 中文\n\n%s\n\n## English\n\n%s\n" % ("\n\n".join(zh_parts), "\n\n".join(en_parts))
@@ -419,3 +439,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+

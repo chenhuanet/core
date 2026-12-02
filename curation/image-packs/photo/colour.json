@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/colour",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-06fb6b4c",
+   "kind": "record",
+   "record": "auto-06fb6b4c"
+  },
+  {
+   "id": "auto-09600962",
+   "kind": "record",
+   "record": "auto-09600962"
+  },
+  {
+   "id": "auto-0b0252e5",
+   "kind": "record",
+   "record": "auto-0b0252e5"
+  },
+  {
+   "id": "auto-13bd4cec",
+   "kind": "record",
+   "record": "auto-13bd4cec"
+  },
+  {
+   "id": "auto-515427d2",
+   "kind": "record",
+   "record": "auto-515427d2"
+  },
+  {
+   "id": "auto-68a7e90a",
+   "kind": "record",
+   "record": "auto-68a7e90a"
+  },
+  {
+   "id": "auto-843ff6a2",
+   "kind": "record",
+   "record": "auto-843ff6a2"
+  },
+  {
+   "id": "auto-2901fe40",
+   "kind": "record",
+   "record": "auto-2901fe40"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

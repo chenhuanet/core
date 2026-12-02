@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/documentary",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-0f736617",
+   "kind": "record",
+   "record": "auto-0f736617"
+  },
+  {
+   "id": "auto-1ee48dde",
+   "kind": "record",
+   "record": "auto-1ee48dde"
+  },
+  {
+   "id": "auto-28c47b2e",
+   "kind": "record",
+   "record": "auto-28c47b2e"
+  },
+  {
+   "id": "auto-3e367596",
+   "kind": "record",
+   "record": "auto-3e367596"
+  },
+  {
+   "id": "auto-61da3366",
+   "kind": "record",
+   "record": "auto-61da3366"
+  },
+  {
+   "id": "auto-6d48cac4",
+   "kind": "record",
+   "record": "auto-6d48cac4"
+  },
+  {
+   "id": "auto-dd3553cd",
+   "kind": "record",
+   "record": "auto-dd3553cd"
+  },
+  {
+   "id": "auto-83ff94f5",
+   "kind": "record",
+   "record": "auto-83ff94f5"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

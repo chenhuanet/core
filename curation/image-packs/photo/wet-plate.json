@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/wet-plate",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "cle-2977eaf4",
+   "kind": "record",
+   "record": "cle-2977eaf4"
+  },
+  {
+   "id": "cle-e38612bb",
+   "kind": "record",
+   "record": "cle-e38612bb"
+  },
+  {
+   "id": "cle-38ffb70e",
+   "kind": "record",
+   "record": "cle-38ffb70e"
+  },
+  {
+   "id": "cle-89fa48fb",
+   "kind": "record",
+   "record": "cle-89fa48fb"
+  },
+  {
+   "id": "cle-e045b1b9",
+   "kind": "record",
+   "record": "cle-e045b1b9"
+  },
+  {
+   "id": "auto-6d276dd1",
+   "kind": "record",
+   "record": "auto-6d276dd1"
+  },
+  {
+   "id": "cle-0399160d",
+   "kind": "record",
+   "record": "cle-0399160d"
+  },
+  {
+   "id": "cle-1210bfd8",
+   "kind": "record",
+   "record": "cle-1210bfd8"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

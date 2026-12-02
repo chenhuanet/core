@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/war-photography",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-70c8121e",
+   "kind": "record",
+   "record": "auto-70c8121e"
+  },
+  {
+   "id": "auto-9373ce7f",
+   "kind": "record",
+   "record": "auto-9373ce7f"
+  },
+  {
+   "id": "cle-35c7b966",
+   "kind": "record",
+   "record": "cle-35c7b966"
+  },
+  {
+   "id": "auto-04e368e3",
+   "kind": "record",
+   "record": "auto-04e368e3"
+  },
+  {
+   "id": "auto-4bd19dbc",
+   "kind": "record",
+   "record": "auto-4bd19dbc"
+  },
+  {
+   "id": "auto-1dc35f40",
+   "kind": "record",
+   "record": "auto-1dc35f40"
+  },
+  {
+   "id": "auto-874e13e3",
+   "kind": "record",
+   "record": "auto-874e13e3"
+  },
+  {
+   "id": "auto-ccac2df7",
+   "kind": "record",
+   "record": "auto-ccac2df7"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

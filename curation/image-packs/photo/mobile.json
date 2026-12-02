@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/mobile",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "auto-938fd1ad",
+   "kind": "record",
+   "record": "auto-938fd1ad"
+  },
+  {
+   "id": "mobile-stack",
+   "kind": "diagram",
+   "src": "/assets/diagrams/mobile-camera-stack.svg"
+  },
+  {
+   "id": "mobile-vertical",
+   "kind": "diagram",
+   "src": "/assets/diagrams/vertical-frame.svg"
+  },
+  {
+   "id": "mobile-upload",
+   "kind": "diagram",
+   "src": "/assets/diagrams/upload-path.svg"
+  },
+  {
+   "id": "mobile-loop",
+   "kind": "diagram",
+   "src": "/assets/diagrams/platform-loop.svg"
+  },
+  {
+   "id": "mobile-meta",
+   "kind": "diagram",
+   "src": "/assets/diagrams/metadata-layers.svg"
+  },
+  {
+   "id": "mobile-screen",
+   "kind": "diagram",
+   "src": "/assets/diagrams/screen-light.svg"
+  },
+  {
+   "id": "mobile-archive",
+   "kind": "diagram",
+   "src": "/assets/diagrams/archive-loss.svg"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}

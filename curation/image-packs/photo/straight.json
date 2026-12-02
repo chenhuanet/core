@@ -1,0 +1,50 @@
+{
+ "article": "photo/history/movements/straight",
+ "site": "photo",
+ "tier": "A",
+ "updated": "2026-12-01",
+ "figures": [
+  {
+   "id": "today-11-01-img1",
+   "kind": "record",
+   "record": "today-11-01-img1"
+  },
+  {
+   "id": "today-11-01-img2",
+   "kind": "record",
+   "record": "today-11-01-img2"
+  },
+  {
+   "id": "today-11-01-img3",
+   "kind": "record",
+   "record": "today-11-01-img3"
+  },
+  {
+   "id": "today-11-01-img4",
+   "kind": "record",
+   "record": "today-11-01-img4"
+  },
+  {
+   "id": "auto-13ff8082",
+   "kind": "record",
+   "record": "auto-13ff8082"
+  },
+  {
+   "id": "auto-1c8b5c60",
+   "kind": "record",
+   "record": "auto-1c8b5c60"
+  },
+  {
+   "id": "auto-62bc4676",
+   "kind": "record",
+   "record": "auto-62bc4676"
+  },
+  {
+   "id": "auto-c448c198",
+   "kind": "record",
+   "record": "auto-c448c198"
+  }
+ ],
+ "gaps": [],
+ "notes": "由 gen_knowledge.py 生成，图版来自站内记录。"
+}
