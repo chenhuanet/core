@@ -21,6 +21,7 @@ PAINT = ROOT / "repos" / "painting-history-and-craft"
 PHOTO = ROOT / "repos" / "photography-history-and-craft"
 AI = ROOT / "repos" / "ai-image-generation-guide"
 CORE = ROOT / "repos" / "core"
+LEGACY_MOVEMENT = ROOT / "repos" / "photo" / "history" / "movement"
 
 RECORD_SITES = ("pre19century", "19century", "20century", "21century", "aiera")
 CONTENT_SITES = ("main", "paint", "painting", "photo", "photography", "ai")
@@ -207,6 +208,10 @@ def build_assets(site_key):
             shutil.copy2(p, diag_dst / p.name)
     if (CORE / "assets" / "hero-venus.jpg").exists():
         shutil.copy2(CORE / "assets" / "hero-venus.jpg", base / "hero-venus.jpg")
+    if site_key in ("ai", "aiera"):
+        img_src = ROOT / "repos" / site_key / "assets" / "img"
+        if img_src.exists():
+            shutil.copytree(img_src, base / "img", dirs_exist_ok=True)
 
 
 def legal_body(lang):
@@ -272,6 +277,386 @@ def finish_site(site_key, files, paths):
     count = write_site(site_key, files)
     build_assets(site_key)
     return count
+
+
+# ---------------------------------------------------------------------------
+# AI guide and AI image archive
+# ---------------------------------------------------------------------------
+
+AI_KICKER = ("方法层", "Method layer")
+AI_ARCHIVE_KICKER = ("记录层", "Record layer")
+AI_ORDER = {
+    "methods": ["prompt-structure", "reading-ai-images", "disclosure", "model-drift"],
+    "essays": ["why-aiera", "style-and-consent"],
+    "compare": ["prompt-vs-camera"],
+    "images": ["light-dust", "dust-glass", "paper-iron", "plaster-brass", "leaf-mirror", "cloth-stone"],
+}
+
+
+def ai_sorted(items, section):
+    order = AI_ORDER.get(section, [])
+    return sorted(items, key=lambda it: order.index(it["meta"]["id"]) if it["meta"]["id"] in order else 99)
+
+
+def ai_load(section):
+    root = AI / section
+    out = []
+    if not root.exists():
+        return out
+    for p in sorted(root.rglob("*.md")):
+        meta, body = K.read_md(p)
+        if not meta:
+            continue
+        meta.setdefault("id", p.stem)
+        out.append({"meta": meta, "body": body, "path": p})
+    return out
+
+
+def ai_title(meta, lang, fallback=""):
+    return K.pick(meta, "title", lang, fallback or meta.get("id", ""))
+
+
+def ai_dek(meta, lang):
+    return K.pick(meta, "dek", lang, "")
+
+
+def ai_lede(item, lang):
+    return ai_dek(item["meta"], lang) or first_para(item["body"], lang) or ai_title(item["meta"], lang)
+
+
+def ai_card(href, title, desc="", image="", lang="zh"):
+    img = ""
+    if image:
+        img = ('<img src="%s" alt="" loading="lazy" decoding="async" '
+               'style="width:100%%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block">' % K.esc(image))
+    sub = "<span>%s</span>" % K.esc(desc) if desc else ""
+    return ('<a class="s-card" href="%s">%s<div class="c"><b>%s</b>%s</div></a>'
+            % (K.esc(href), img, K.esc(title), sub))
+
+
+def ai_article_cards(section, items, lang):
+    cards = []
+    for it in items:
+        meta = it["meta"]
+        path = "/%s/%s.html" % (section, meta["id"])
+        cards.append(ai_card(K.lang_path(path, lang), ai_title(meta, lang),
+                             ai_dek(meta, lang)))
+    return "".join(cards)
+
+
+def ai_image_href(meta, lang):
+    return K.page_url("aiera", "/image/%s.html" % meta["id"], lang)
+
+
+def ai_recipe_image(meta):
+    return "/assets/img/%s.jpg" % (meta.get("image_id") or meta["id"])
+
+
+def ai_series_href(meta, lang):
+    return K.page_url("aiera", "/series/%s.html" % meta["id"], lang)
+
+
+def ai_meta_rows(meta, lang, series_names=None):
+    rows = []
+    def add(zh, en, key):
+        v = meta.get(key)
+        if v in (None, "", []):
+            return
+        rows.append((zh, en, v))
+    add("系列", "Series", "series")
+    add("年份", "Year", "year")
+    add("模型", "Model", "model")
+    add("模型版本", "Model version", "model_version")
+    add("尺寸", "Dimensions", "dimensions")
+    add("输出尺寸", "Output size", "size")
+    add("生成日期", "Generated", "created")
+    add("许可", "Licence", "license")
+    add("可复现性", "Reproducibility", "reproducibility")
+    add("权利状态", "Rights", "rights_status")
+    out = []
+    for zh, en, v in rows:
+        if zh == "系列" and series_names and v in series_names:
+            v = series_names[v]
+        out.append("<div><b>%s：</b>%s</div>" % (K.esc(zh if lang == "zh" else en), K.esc(str(v))))
+    return "".join(out)
+
+
+def ai_prompt_block(meta, lang):
+    p = K.pick(meta, "prompt", lang, "")
+    n = K.pick(meta, "negative", lang, "")
+    if not p:
+        return ""
+    neg = ('<p><b>%s</b></p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">%s</pre>'
+           % ("负向提示词" if lang == "zh" else "Negative prompt", K.esc(n))) if n else ""
+    return ('<div class="s-prompt"><h2>%s</h2>'
+            '<pre style="white-space:pre-wrap;overflow-wrap:anywhere">%s</pre>%s</div>'
+            % ("提示词" if lang == "zh" else "Prompt", K.esc(p), neg))
+
+
+def ai_image_jsonld(meta, lang, path):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ImageObject",
+        "name": ai_title(meta, lang),
+        "description": K.pick(meta, "alt", lang, "") or ai_title(meta, lang),
+        "contentUrl": "https://aiera.chenhua.net" + str(meta.get("image", "")),
+        "mainEntityOfPage": K.page_url("aiera", path, lang),
+        "datePublished": str(meta.get("created", "")),
+        "encodingFormat": "image/jpeg",
+        "width": 1024,
+        "height": 1280,
+        "creator": {"@type": "Organization", "name": "尘画 / Frame & Grain"},
+        "creditText": "AI-generated image · Seedream · 尘画",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "additionalProperty": [
+            {"@type": "PropertyValue", "name": "model", "value": str(meta.get("model", ""))},
+            {"@type": "PropertyValue", "name": "modelVersion", "value": str(meta.get("model_version", ""))},
+            {"@type": "PropertyValue", "name": "disclosure", "value": K.pick(meta, "disclosure", lang, "")},
+        ],
+    }
+    return '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False)
+
+
+def build_ai_site():
+    methods = ai_sorted(ai_load("methods"), "methods")
+    essays = ai_sorted(ai_load("essays"), "essays")
+    compares = ai_sorted(ai_load("compare"), "compare")
+    recipes = ai_sorted(ai_load("recipes"), "images")
+    images = ai_sorted(ai_load("images"), "images")
+    series = ai_load("series")
+
+    files = {}
+    paths = ["/", "/methods/", "/essays/", "/compare/", "/recipes/"]
+
+    for lang in ("zh", "en"):
+        title = "AI 画图" if lang == "zh" else "AI Images"
+        desc = ("AI 生成图像的方法、配方与声明；生成图与历史记录严格分开。"
+                if lang == "zh" else
+                "Methods, recipes and disclosure for AI-generated images; generated images are kept apart from historical records.")
+        feature = next((x for x in images if x["meta"].get("id") == "light-dust"), images[0] if images else None)
+        feature_html = ""
+        if feature:
+            feature_html = (
+                '<figure class="s-hero" style="margin:0 0 28px">'
+                '<img src="%s" alt="%s" loading="lazy" decoding="async" style="width:100%%;max-height:420px;object-fit:cover;border-radius:10px">'
+                '<figcaption class="s-note">%s · <a href="%s">%s</a></figcaption></figure>'
+                % (K.esc(feature["meta"].get("image", "")),
+                   K.esc(K.pick(feature["meta"], "alt", lang, "")),
+                   K.esc(ai_title(feature["meta"], lang)),
+                   K.esc(ai_image_href(feature["meta"], lang)),
+                   "查看记录" if lang == "zh" else "View record"))
+        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章" % (len(images), len(recipes), len(methods) + len(essays) + len(compares))
+                 if lang == "zh" else
+                 "%d image records · %d recipes · %d essays" % (len(images), len(recipes), len(methods) + len(essays) + len(compares)))
+        body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                '<p class="s-lede">%s</p>%s'
+                '<p class="s-note">%s</p>'
+                '<h2>%s</h2><div class="s-grid">%s</div>'
+                '<h2>%s</h2><div class="s-grid">%s</div>'
+                '<h2>%s</h2><div class="s-grid">%s</div>'
+                '<p class="s-note"><a href="https://aiera.chenhua.net/%s">%s</a></p></main>'
+                % (AI_KICKER[0 if lang == "zh" else 1], K.esc(title), K.esc(stats), feature_html,
+                   K.esc("本页只讲方法与声明；具体影像、提示词与配方在 AI 影像库。" if lang == "zh"
+                         else "This site covers methods and disclosure only; images, prompts and recipes live in the AI archive."),
+                   "方法" if lang == "zh" else "Methods", ai_article_cards("methods", methods, lang),
+                   "配方" if lang == "zh" else "Recipes",
+                   "".join(ai_card(K.lang_path("/recipes/%s.html" % it["meta"]["id"], lang),
+                                   ai_title(it["meta"], lang).replace(" · 配方", "").replace(" · Recipe", ""),
+                                   ai_dek(it["meta"], lang), ai_recipe_image(it["meta"]))
+                           for it in recipes),
+                   "随笔与比较" if lang == "zh" else "Essays and comparisons",
+                   ai_article_cards("essays", essays, lang) + ai_article_cards("compare", compares, lang),
+                   "en/" if lang == "en" else "",
+                   "进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"))
+        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("ai", lang, "/", title, desc, body)
+
+        for section, items, zh, en in (
+                ("methods", methods, "方法", "Methods"),
+                ("essays", essays, "随笔", "Essays"),
+                ("compare", compares, "比较", "Comparisons"),
+                ("recipes", recipes, "配方", "Recipes")):
+            cards = []
+            for it in items:
+                meta = it["meta"]
+                path = "/%s/%s.html" % (section, meta["id"])
+                cards.append(ai_card(K.lang_path(path, lang), ai_title(meta, lang),
+                                     ai_dek(meta, lang), ai_recipe_image(meta) if section == "recipes" else meta.get("image", "")))
+            body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
+                    % (K.esc(zh if lang == "zh" else en), K.esc(zh if lang == "zh" else en),
+                       K.esc("%d 篇" % len(items) if lang == "zh" else "%d items" % len(items)),
+                       "".join(cards)))
+            files[K.lang_path("/%s/" % section, lang).lstrip("/") + "index.html"] = K.page(
+                "ai", lang, "/%s/" % section, "%s · %s" % (title, zh if lang == "zh" else en),
+                "%s · %s" % (title, zh if lang == "zh" else en), body)
+
+    for section, items in (("methods", methods), ("essays", essays), ("compare", compares)):
+        for it in items:
+            meta = it["meta"]
+            path = "/%s/%s.html" % (section, meta["id"])
+            paths.append(path)
+            for lang in ("zh", "en"):
+                body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
+                        '<p class="s-lede">%s</p><section class="s-note">%s</section>'
+                        '<p class="s-note"><a href="%s">%s</a></p></main>'
+                        % (AI_KICKER[0 if lang == "zh" else 1],
+                           K.esc({"methods": "方法", "essays": "随笔", "compare": "比较"}[section] if lang == "zh"
+                                 else {"methods": "Method", "essays": "Essay", "compare": "Comparison"}[section]),
+                           K.esc(ai_title(meta, lang)), K.esc(ai_dek(meta, lang)),
+                           K.md_to_html(K.lang_section(it["body"], lang)),
+                           K.esc(K.lang_path("/%s/" % section, lang)),
+                           "返回%s" % ("方法" if section == "methods" else "随笔" if section == "essays" else "比较") if lang == "zh"
+                           else "Back to %s" % section))
+                files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                    "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
+
+    for it in recipes:
+        meta = it["meta"]
+        path = "/recipes/%s.html" % meta["id"]
+        paths.append(path)
+        iid = meta.get("image_id") or meta["id"]
+        image = "/assets/img/%s.jpg" % iid
+        for lang in ("zh", "en"):
+            rows = ai_meta_rows(meta, lang)
+            body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p>'
+                    '<figure style="margin:0 0 24px"><img src="%s" alt="%s" loading="lazy" decoding="async" '
+                    'style="width:100%%;max-height:520px;object-fit:cover;border-radius:10px">'
+                    '<figcaption class="s-note">%s</figcaption></figure>'
+                    '<section class="s-note">%s</section>'
+                    '<section class="s-note">%s</section>'
+                    '<section class="s-note">%s</section>'
+                    '<p class="s-note"><a href="%s">%s</a> · <a href="%s">%s</a></p></main>'
+                    % (AI_KICKER[0 if lang == "zh" else 1], "配方" if lang == "zh" else "Recipe",
+                       K.esc(ai_title(meta, lang)), K.esc(ai_lede(it, lang)),
+                       K.esc(image), K.esc(ai_title(meta, lang)),
+                       K.esc("生成图；不是历史照片。" if lang == "zh" else "Generated image; not a historical photograph."),
+                       rows, ai_prompt_block(meta, lang), K.md_to_html(K.lang_section(it["body"], lang)),
+                       K.esc(ai_image_href({"id": iid}, lang)),
+                       "查看影像记录" if lang == "zh" else "View image record",
+                       K.esc(K.lang_path("/recipes/", lang)), "全部配方" if lang == "zh" else "All recipes"))
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                "ai", lang, path, ai_title(meta, lang), ai_lede(it, lang), body)
+
+    return finish_site("ai", files, paths)
+
+
+def build_aiera_site():
+    images = ai_sorted(ai_load("images"), "images")
+    series = ai_load("series")
+    files = {}
+    paths = ["/", "/records/", "/series/"]
+
+    def image_cards(lang):
+        return "".join(
+            ai_card(ai_image_href(it["meta"], lang), ai_title(it["meta"], lang),
+                    "%s · %s" % (it["meta"].get("year", ""), it["meta"].get("model", "")),
+                    it["meta"].get("image", ""))
+            for it in images)
+
+    for lang in ("zh", "en"):
+        title = "AI 影像库" if lang == "zh" else "AI Image Archive"
+        desc = ("AI 生成图像的记录、提示词与配方；与历史照片严格分开。"
+                if lang == "zh" else
+                "Records, prompts and recipes for AI-generated images, kept strictly apart from historical photographs.")
+        count = "%d 条记录 · %d 个系列" % (len(images), len(series)) if lang == "zh" else "%d records · %d series" % (len(images), len(series))
+        series_cards = "".join(ai_card(ai_series_href(it["meta"], lang), ai_title(it["meta"], lang),
+                                       ai_dek(it["meta"], lang),
+                                       "/assets/img/%s.jpg" % it["meta"]["cover"] if it["meta"].get("cover") else "")
+                               for it in series)
+        body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                '<p class="s-lede">%s</p><p class="s-note">%s</p>'
+                '<h2>%s</h2><div class="s-grid">%s</div>'
+                '<h2>%s</h2><div class="s-grid">%s</div>'
+                '<p class="s-note"><a href="https://ai.chenhua.net/%s">%s</a></p></main>'
+                % (AI_ARCHIVE_KICKER[0 if lang == "zh" else 1], K.esc(title), K.esc(count),
+                   K.esc("本库只收 AI 生成图像。每张图都有模型、日期、提示词、负向提示词与许可；不进入摄影史或绘画史序列。" if lang == "zh"
+                         else "This archive holds AI-generated images only. Each image names its model, date, prompt, negative prompt and licence; none enters the photography or painting history sequences."),
+                   "系列" if lang == "zh" else "Series", series_cards,
+                   "全部记录" if lang == "zh" else "All records", image_cards(lang),
+                   "en/" if lang == "en" else "",
+                   "阅读方法与声明" if lang == "zh" else "Read methods and disclosure"))
+        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("aiera", lang, "/", title, desc, body)
+
+        records_body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                        '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
+                        % ("完整目录" if lang == "zh" else "Full catalogue",
+                           K.esc(("AI 影像库目录" if lang == "zh" else "AI image archive catalogue")),
+                           K.esc(count), image_cards(lang)))
+        files[K.lang_path("/records/", lang).lstrip("/") + "index.html"] = K.page(
+            "aiera", lang, "/records/", "%s · %s" % (title, "目录" if lang == "zh" else "catalogue"),
+            "%s · %s" % (title, "目录" if lang == "zh" else "catalogue"), records_body)
+
+        series_body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                       '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
+                       % ("系列" if lang == "zh" else "Series", K.esc("系列" if lang == "zh" else "Series"),
+                          K.esc("%d 个系列" % len(series) if lang == "zh" else "%d series" % len(series)),
+                          series_cards))
+        files[K.lang_path("/series/", lang).lstrip("/") + "index.html"] = K.page(
+            "aiera", lang, "/series/", "%s · %s" % (title, "系列" if lang == "zh" else "series"),
+            "%s · %s" % (title, "系列" if lang == "zh" else "series"), series_body)
+
+    for it in series:
+        meta = it["meta"]
+        path = "/series/%s.html" % meta["id"]
+        paths.append(path)
+        members = [x for x in images if x["meta"].get("series") == meta["id"]]
+        for lang in ("zh", "en"):
+            cover = ""
+            if members:
+                cover = ('<figure style="margin:0 0 24px"><img src="%s" alt="%s" loading="lazy" decoding="async" '
+                         'style="width:100%%;max-height:480px;object-fit:cover;border-radius:10px"></figure>'
+                         % (K.esc(members[0]["meta"].get("image", "")),
+                            K.esc(K.pick(members[0]["meta"], "alt", lang, ""))))
+            cards = "".join(ai_card(ai_image_href(x["meta"], lang), ai_title(x["meta"], lang),
+                                    "%s · %s" % (x["meta"].get("year", ""), x["meta"].get("model", "")),
+                                    x["meta"].get("image", "")) for x in members)
+            body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p>%s<section class="s-note">%s</section>'
+                    '<h2>%s</h2><div class="s-grid">%s</div>'
+                    '<p class="s-note"><a href="%s">%s</a></p></main>'
+                    % (AI_ARCHIVE_KICKER[0 if lang == "zh" else 1], K.esc(ai_title(meta, lang)),
+                       K.esc(ai_dek(meta, lang)), cover,
+                       K.md_to_html(K.lang_section(it["body"], lang)),
+                       "系列中的记录" if lang == "zh" else "Records in this series", cards,
+                       K.esc(K.lang_path("/series/", lang)), "全部系列" if lang == "zh" else "All series"))
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                "aiera", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
+
+    for it in images:
+        meta = it["meta"]
+        path = "/image/%s.html" % meta["id"]
+        paths.append(path)
+        series_id = meta.get("series", "")
+        for lang in ("zh", "en"):
+            series_names = {s["meta"]["id"]: ai_title(s["meta"], lang) for s in series}
+            body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p>'
+                    '<figure style="margin:0 0 24px"><img src="%s" alt="%s" loading="lazy" decoding="async" '
+                    'width="1024" height="1280" style="width:100%%;max-width:820px;border-radius:10px">'
+                    '<figcaption class="s-note">%s</figcaption></figure>'
+                    '<section class="s-note">%s</section>'
+                    '<section class="s-note">%s</section>'
+                    '<section class="s-note">%s</section>'
+                    '<p class="s-note"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a></p></main>'
+                    % (AI_ARCHIVE_KICKER[0 if lang == "zh" else 1], "记录" if lang == "zh" else "Record",
+                       K.esc(ai_title(meta, lang)), K.esc(ai_lede(it, lang)),
+                       K.esc(meta.get("image", "")), K.esc(K.pick(meta, "alt", lang, "")),
+                       K.esc(K.pick(meta, "disclosure", lang, "")),
+                       ai_meta_rows(meta, lang, series_names),
+                       K.md_to_html(K.lang_section(it["body"], lang)),
+                       ai_prompt_block(meta, lang),
+                       K.esc(ai_series_href({"id": series_id}, lang)) if series_id else K.esc(K.lang_path("/series/", lang)),
+                       "所属系列" if lang == "zh" else "Series",
+                       K.esc(K.page_url("ai", "/recipes/%s.html" % (meta.get("recipe") or meta["id"]), lang)),
+                       "完整配方" if lang == "zh" else "Full recipe",
+                       K.esc(K.lang_path("/records/", lang)), "全部记录" if lang == "zh" else "All records"))
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                "aiera", lang, path, ai_title(meta, lang), ai_lede(it, lang), body,
+                extra_head=ai_image_jsonld(meta, lang, path))
+
+    return finish_site("aiera", files, paths)
+
 
 
 def record_meta_rows(rec, lang):
@@ -790,6 +1175,59 @@ def story_page(story, lang, records_by_id):
     return K.page("photo", lang, path, title, desc, body, og_type="article", image=image)
 
 
+def build_legacy_movement_pages():
+    """Keep the 21 pre-existing /history/movement/<id>/ URLs as full-shell redirects.
+
+    The release audit requires the normal app shell, one H1, canonical and
+    hreflang on every page, so a thin redirect is not allowed. These pages are
+    noindex, canonical to the legacy URL, and immediately refresh to the current
+    movement page.
+    """
+    if not LEGACY_MOVEMENT.exists():
+        return 0
+    ids = sorted(p.name for p in LEGACY_MOVEMENT.iterdir() if p.is_dir())
+    count = 0
+    for mid in ids:
+        md = PHOTO / "history" / "movements" / (mid + ".md")
+        if not md.exists():
+            continue
+        meta, _ = K.read_md(md)
+        tz = K.pick(meta, "title", "zh", mid)
+        te = K.pick(meta, "title", "en", mid)
+        for lang in ("zh", "en"):
+            legacy = "/history/movement/%s/" % mid
+            new = "/history/movements/%s.html" % mid
+            target = K.page_url("photo", new, lang)
+            title = ("已迁移：%s" if lang == "zh" else "Moved: %s") % (tz if lang == "zh" else te)
+            desc = ("本页是旧地址，已迁移到新的摄影史流派页。" if lang == "zh"
+                    else "This is the old address; the page has moved to the current photography movement page.")
+            lead = ("《%s》现在位于新的流派页。" % tz) if lang == "zh" else ("“%s” now lives at the current movement page." % te)
+            more = ("如果没有自动跳转，请点击上面的链接。" if lang == "zh"
+                    else "If you are not redirected automatically, use the link above.")
+            body = (
+                '<main class="s-main"><div class="s-kicker">%s</div>'
+                '<h1 class="s-title">%s</h1><p class="s-lede">%s</p>'
+                '<p class="s-note"><a href="%s">%s</a></p>'
+                '<p class="s-note">%s</p></main>'
+                % ("旧地址" if lang == "zh" else "Old address",
+                   "已迁移" if lang == "zh" else "This page has moved",
+                   lead, target,
+                   "前往新页面" if lang == "zh" else "Go to the current page",
+                   more)
+            )
+            extra = ('<meta http-equiv="refresh" content="0;url=%s">'
+                     '<meta name="robots" content="noindex,follow">' % K.esc(target))
+            html = K.page("photo", lang, legacy, title, desc, body, extra_head=extra)
+            rel = legacy.lstrip("/")
+            if lang == "en":
+                rel = "en/" + rel
+            out = RELEASE / "photo" / rel / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(html, encoding="utf-8")
+            count += 1
+    return count
+
+
 def build_stories(records):
     global STORY_EN
     STORY_EN = load_story_en()
@@ -851,20 +1289,14 @@ def main():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
 
-    # ai guide placeholder
-    files = {}
-    for lang in ("zh", "en"):
-        title = SITE_TITLES["ai"][0 if lang == "zh" else 1]
-        body = ('<main class="s-main"><h1 class="s-title">%s</h1><p class="s-lede">%s</p>'
-                '<div class="s-grid"><a class="s-card" href="https://aiera.chenhua.net/%s"><div class="c"><b>%s</b><span>%s</span></div></a></div></main>'
-                % (K.esc(title),
-                   K.esc("AI 生成图像的方法、配方与声明。首批内容整理中。" if lang == "zh"
-                         else "Methods, recipes and disclosure for AI-generated images. The first batch is in preparation."),
-                   "en/" if lang == "en" else "",
-                   K.esc("AI 影像库" if lang == "zh" else "AI image archive"),
-                   K.esc("记录与配方" if lang == "zh" else "Records and recipes")))
-        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("ai", lang, "/", title, title, body)
-    finish_site("ai", files, ["/"])
+    legacy_files = build_legacy_movement_pages()
+    print("legacy movement pages", legacy_files)
+
+    # AI guide + AI image archive
+    ai_files = build_ai_site()
+    aiera_files = build_aiera_site()
+    counts["aiera"] = aiera_files
+    print("ai sites", ai_files, aiera_files)
 
     # main portal
     files = {}
