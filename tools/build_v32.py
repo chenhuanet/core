@@ -575,6 +575,15 @@ def build_assets(site_key):
         diag_dst.mkdir(parents=True, exist_ok=True)
         for p in diag_src.glob("*.svg"):
             shutil.copy2(p, diag_dst / p.name)
+    # Site-specific diagrams (for example the photography movements'
+    # aperture / zone-system figures) are still canonical assets, even when
+    # the legacy HTML that introduced them has been retired.
+    site_diag = ROOT / "repos" / site_key / "assets" / "diagrams"
+    if site_diag.is_dir():
+        diag_dst = base / "diagrams"
+        diag_dst.mkdir(parents=True, exist_ok=True)
+        for p in site_diag.glob("*.svg"):
+            shutil.copy2(p, diag_dst / p.name)
     if (CORE / "assets" / "hero-venus.jpg").exists():
         shutil.copy2(CORE / "assets" / "hero-venus.jpg", base / "hero-venus.jpg")
     if site_key in ("ai", "aiera"):
@@ -1843,6 +1852,133 @@ def _library_card(site_key, lang, count, rec=None, ai_meta=None):
                K.esc(count_text), K.esc(tagline), K.esc(title), K.esc(tagline), K.esc(go)))
 
 
+def _today_articles():
+    path = ROOT / "repos" / "core" / "data" / "today_articles.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _sentence_chunks(text, max_chars=900, chunk_chars=280):
+    """Split a long paragraph into readable blocks without cutting mid-sentence."""
+    text = (text or "").strip()
+    if not text:
+        return []
+    parts = [x.strip() for x in re.split(r"(?<=[。！？.!?])\s*", text) if x.strip()]
+    out, cur = [], ""
+    for part in parts:
+        if cur and len(cur) + len(part) > chunk_chars:
+            out.append(cur)
+            cur = part
+        else:
+            cur = (cur + part).strip()
+        if sum(len(x) for x in out) + len(cur) >= max_chars:
+            break
+    if cur and sum(len(x) for x in out) < max_chars:
+        out.append(cur)
+    return out
+
+
+def build_today_pages():
+    """New canonical /today/ pages.
+
+    The old story URLs are retired; these pages keep the daily image, title
+    and description in a compact, image-led page of their own. No legacy
+    redirect pages are generated.
+    """
+    files = {}
+    paths = ["/today/"]
+    articles = _today_articles()
+    month_names_zh = ["一月", "二月", "三月", "四月", "五月", "六月",
+                      "七月", "八月", "九月", "十月", "十一月", "十二月"]
+    month_names_en = ["January", "February", "March", "April", "May", "June",
+                      "July", "August", "September", "October", "November", "December"]
+    for lang in ("zh", "en"):
+        days = HD.today_days(lang)
+        if not days:
+            continue
+        months = {}
+        for item in days:
+            mm = int(item["d"][:2])
+            months.setdefault(mm, []).append(item)
+
+        month_cards = []
+        for mm in range(1, 13):
+            items = months.get(mm, [])
+            if not items:
+                continue
+            pick = next((x for x in items if x.get("i")), items[0])
+            img = ('<img src="%s" alt="%s" loading="lazy" decoding="async">'
+                   % (K.esc(pick.get("i") or ""), K.esc(pick.get("t") or ""))) if pick.get("i") else ""
+            name = (month_names_zh if lang == "zh" else month_names_en)[mm - 1]
+            href = K.lang_path("/today/%s.html" % pick["d"], lang)
+            count_text = ("%d 天" if lang == "zh" else "%d days") % len(items)
+            month_cards.append(
+                '<a class="today-month" href="%s">%s<div class="today-month-c">'
+                '<b>%s</b><span>%s</span></div></a>'
+                % (K.esc(href), img, K.esc(name), K.esc(count_text)))
+        body = ('<main class="s-main today-index"><p class="s-kicker">%s</p>'
+                '<h1 class="s-title">%s</h1><p class="s-lede">%s</p>'
+                '<div class="today-months">%s</div></main>'
+                % (K.esc("366 DAYS · ON THIS DAY" if lang == "en" else "366 天 · 历史上的今天"),
+                   K.esc("历史上的今天" if lang == "zh" else "On this day"),
+                   K.esc("按月份进入每天的影像；每一天只保留一张主图与一段说明。"
+                         if lang == "zh" else
+                         "Enter each day by month; every day keeps one lead image and a short note."),
+                   "".join(month_cards)))
+        first_img = next((x.get("i") for x in days if x.get("i")), "")
+        files[K.lang_path("/today/", lang).lstrip("/") + "index.html"] = K.page(
+            "main", lang, "/today/", "历史上的今天" if lang == "zh" else "On this day",
+            "366 天，每天一张影像与一段说明。" if lang == "zh"
+            else "366 days, each with one image and a short note.",
+            body, image=first_img)
+
+        for item in days:
+            path = "/today/%s.html" % item["d"]
+            paths.append(path)
+            title = item.get("t") or ("历史上的今天" if lang == "zh" else "On this day")
+            article = (articles.get(item["d"]) or {}).get(lang) or {}
+            desc = (article.get("intro") or item.get("desc") or "").strip()
+            if title and desc.startswith(title):
+                desc = desc[len(title):].lstrip("。:： ")
+            if not desc:
+                desc = ("这一天的一张影像与一段说明。" if lang == "zh"
+                        else "One image and a short note for this day.")
+            mm, dd = item["d"].split("-")
+            date_caption = (("%d 月 %d 日" % (int(mm), int(dd))) if lang == "zh"
+                            else ("%s %d" % (month_names_en[int(mm) - 1], int(dd))))
+            figure = ('<figure class="s-figure"><img src="%s" alt="%s" loading="eager" decoding="async">'
+                      '<figcaption>%s</figcaption></figure>'
+                      % (K.esc(item.get("i") or ""), K.esc(title), K.esc(date_caption))) if item.get("i") else ""
+            article_html = ""
+            full = (article.get("full") or "").strip()
+            rest = full[len(desc):].strip() if full.startswith(desc) else ""
+            paras = _sentence_chunks(rest)
+            if paras:
+                article_html += "".join("<p>%s</p>" % K.esc(p) for p in paras)
+            for idx, sec in enumerate((article.get("sections") or [])[:2]):
+                p = (sec.get("p") or "").strip()
+                if not p:
+                    continue
+                label = (("背景" if idx == 0 else "经过") if lang == "zh"
+                         else ("Background" if idx == 0 else "What happened"))
+                article_html += '<h2 class="today-subhead">%s</h2><p>%s</p>' % (
+                    K.esc(label), K.esc(p[:1200]))
+            if article_html:
+                article_html = '<div class="today-article">%s</div>' % article_html
+            body = ('<main class="s-main today-main"><p class="s-kicker">%s</p>'
+                    '<h1 class="s-title">%s</h1><p class="s-lede">%s</p>%s%s'
+                    '<p class="s-note"><a href="%s">%s →</a></p></main>'
+                    % (K.esc("ON THIS DAY · %s" % item["d"]),
+                       K.esc(title), K.esc(desc), figure, article_html,
+                       K.esc(K.lang_path("/images/", lang)),
+                       K.esc("进入图片库" if lang == "zh" else "Enter the image library")))
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                "main", lang, path, title, desc, body, image=item.get("i") or "")
+    return files, paths
+
+
 def main():
     records = load_records()
     RECORD_INDEX.clear()
@@ -1873,8 +2009,8 @@ def main():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
 
-    legacy_files = build_legacy_movement_pages()
-    print("legacy movement pages", legacy_files)
+    # Legacy movement redirect pages are intentionally retired. Old URLs
+    # return 404; no thin redirect or old-page shell is generated.
 
     # AI guide + AI image archive
     ai_files = build_ai_site()
@@ -1884,6 +2020,8 @@ def main():
 
     # main portal
     files = {}
+    today_files, today_paths = build_today_pages()
+    files.update(today_files)
     cards = [
         ("paint", "绘画史", "Painting History", "章节、流派、艺术家与作品目录"),
         ("painting", "学画画", "Learn to Paint", "材料、技法、修复与观看"),
@@ -1895,9 +2033,9 @@ def main():
         home = HD.home_main(lang, records, IMAGES)
         if home:
             home_body, home_og = home
-            home_desc = ("每天一张画、一张照片、历史上的今天与三节短课；从图像进入历史，也从技法进入观看。"
+            home_desc = ("每天一张画、一张照片、历史上的今天与一节短课；从图像进入历史，也从技法进入观看。"
                          if lang == "zh" else
-                         "A painting, a photograph, an on-this-day page and three short lessons every day; enter history through images and technique through looking.")
+                         "A painting, a photograph, an on-this-day page and a short lesson every day; enter history through images and technique through looking.")
             files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
                 "main", lang, "/", "尘画" if lang == "zh" else "Frame & Grain",
                 home_desc, home_body, extra_head=HD.HOME_HEAD, image=home_og)
@@ -1941,7 +2079,7 @@ def main():
                                                                                 "按世纪与来源进入五个影像库；每个入口以一张当日选取的代表作品为封面，先看图像，再读记录。"
                                                                                 if lang == "zh" else
                                                                                 "Enter five image libraries by century or source; each door opens with a representative work selected for the day. Look first, then read the record.", body)
-    finish_site("main", files, ["/", "/images/"])
+    finish_site("main", files, ["/", "/images/"] + today_paths)
 
     # merge photo links paths into photo sitemap by regenerating
     photo_paths = ["/"] + ["/history/"]

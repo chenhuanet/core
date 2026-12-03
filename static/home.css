@@ -81,6 +81,18 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
 .hd-card .go{margin-top:10px;font-size:10px;letter-spacing:.1em;color:var(--dim)}
 .hd-card:hover .go{color:var(--accent)}
 
+/* one featured daily lesson */
+.hd-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:320px;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);isolation:isolate}
+.hd-feature .pic{position:relative;min-height:260px;background:var(--pic-bg)}
+.hd-feature .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.hd-feature:hover .pic img{transform:scale(1.035)}
+.hd-feature .body{padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hd-feature .eyebrow{font-size:9px;letter-spacing:.18em;color:var(--accent)}
+.hd-feature h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.6vw,34px);line-height:1.25;margin:7px 0 10px}
+.hd-feature p{font-size:12px;line-height:1.85;color:var(--muted);margin:0}
+.hd-feature .go{margin-top:14px;font-size:10px;letter-spacing:.12em;color:var(--accent)}
+
 /* text list (today events) */
 .hd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .hd-row{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;
@@ -120,6 +132,9 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
   .hd-card .pic{width:38%;aspect-ratio:auto;flex:none}
   .hd-card .pic img{height:100%}
   .hd-card .body{padding:11px 12px 12px}
+  .hd-feature{grid-template-columns:1fr;min-height:0}
+  .hd-feature .pic{min-height:0;aspect-ratio:16/9}
+  .hd-feature .body{padding:18px 16px 16px}
 }
 @media(max-width:640px){
   .hd-hero{min-height:min(80vh,600px)}

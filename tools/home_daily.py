@@ -181,7 +181,14 @@ def _meta_line(meta, lang, parts=("creator", "date_label", "medium")):
 # ---------------------------------------------------------------- data pools
 
 def calendar_days(lang="zh"):
-    """366 editorial painting slots from the legacy calendar page."""
+    """366 editorial painting slots, with a self-contained data snapshot."""
+    snapshot = ROOT / "repos" / "core" / "data" / "calendar_days.json"
+    try:
+        data = json.loads(snapshot.read_text(encoding="utf-8"))
+        if data.get(lang):
+            return data[lang]
+    except (OSError, ValueError):
+        pass
     path = ROOT / "repos" / "paint" / "history" / "calendar.html"
     if not path.exists():
         path = PAINT / "history" / "calendar.html"
@@ -477,7 +484,7 @@ def _ai_learning_items(lang):
 
 
 def _learning_section(lang, records, images):
-    """Three short, image-led lessons: painting, photography and AI."""
+    """One featured lesson each day, rotating painting, photography and AI."""
     records_by_id = {r["meta"].get("id"): r for r in records}
     tech = _craft_pages(PAINT / "craft" / "techniques", ("craft", "techniques"),
                         lang, images, records_by_id)
@@ -490,14 +497,13 @@ def _learning_section(lang, records, images):
         (proc, "photography", "学拍照 · 工艺" if lang == "zh" else "LEARN PHOTOGRAPHY"),
         (ai, "aiera", "AI · 生成笔记" if lang == "zh" else "AI · GENERATIVE NOTE"),
     )
-    cards = []
-    for items, site, eyebrow in specs:
-        # Every lesson must carry an image; a few process pages have no hero,
-        # so skip those rather than render a text-only card.
+    selected = None
+    for offset in range(len(specs)):
+        items, site, eyebrow = specs[(day + offset) % len(specs)]
         items = [it for it in items if it.get("i")]
         if not items:
             continue
-        item = dict(items[day % len(items)])
+        item = dict(items[(day // 3) % len(items)])
         url = item.get("u") or ""
         if not url.startswith("http"):
             # Craft page URLs already include /en/ in English; page_url adds
@@ -514,21 +520,66 @@ def _learning_section(lang, records, images):
                          or item.get("e")
                          or ("点开读完整工艺与步骤。" if lang == "zh"
                              else "Open the full process and steps."))
-        cards.append(_card_html(item, eyebrow))
-    if not cards:
+        selected = (item, eyebrow)
+        break
+    if not selected:
         return ""
+    item, eyebrow = selected
+    feature = ('<a class="hd-feature" href="%s"><div class="pic"><img src="%s" alt="%s" loading="eager" decoding="async"></div>'
+               '<div class="body"><div class="eyebrow">%s</div><h3>%s</h3>'
+               '<p>%s</p><div class="go">%s</div></div></a>'
+               % (esc(item.get("u") or "#"), esc(item.get("i") or ""), esc(item.get("t") or ""),
+                  esc(eyebrow), esc(item.get("t") or ""), esc(_clean(item.get("d") or "", 180)),
+                  esc(item.get("go") or "")))
     return ('<section class="hd-sec hd-learning"><div class="hd-sec-head"><h2>%s</h2>'
-            '<span class="more">%s</span></div><p class="hd-note">%s</p>'
-            '<div class="hd-three">%s</div></section>'
+            '<span class="more">%s</span></div><p class="hd-note">%s</p>%s</section>'
             % (esc("今日学习" if lang == "zh" else "Learn today"),
-               esc("三节短课 · 每天轮换" if lang == "zh" else "Three short lessons · daily rotation"),
-               esc("每一节都有图、有正文，点进去可以继续读。" if lang == "zh"
-                   else "Each lesson has an image and a full page to continue reading."),
-               "".join(cards)))
+               esc("每天轮换 · 学画画 / 学拍照 / AI" if lang == "zh"
+                   else "Daily rotation · painting / photography / AI"),
+               esc("今天这一节有图、有正文，点进去可以继续读。" if lang == "zh"
+                   else "Today's lesson has an image and a full page to continue reading."),
+               feature))
+
+
+def _today_description_map():
+    path = ROOT / "repos" / "core" / "data" / "today_descriptions.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+TODAY_DESCRIPTIONS = _today_description_map()
+
+
+def _today_article_map():
+    path = ROOT / "repos" / "core" / "data" / "today_articles.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+TODAY_ARTICLES = _today_article_map()
+
+
+def _apply_today_article(item, lang):
+    article = (TODAY_ARTICLES.get(item.get("d")) or {}).get(lang) or {}
+    intro = (article.get("intro") or "").strip()
+    if intro:
+        item["desc"] = intro
+    return item
 
 
 def today_days(lang="zh"):
-    """366 days of legacy 'on this day' pages."""
+    """366 daily entries, with a self-contained data snapshot for clean builds."""
+    snapshot = ROOT / "repos" / "core" / "data" / "today_days.json"
+    try:
+        data = json.loads(snapshot.read_text(encoding="utf-8"))
+        if data.get(lang):
+            return [_apply_today_article(dict(x), lang) for x in data[lang]]
+    except (OSError, ValueError):
+        pass
     base = MAIN / "today"
     days = []
     if not base.exists():
@@ -556,13 +607,22 @@ def today_days(lang="zh"):
             if not cover and card.group(2):
                 cover = H.unescape(card.group(2))
             title = _span_text(card.group(3), lang) or _span_text(card.group(3), "zh")
+        desc = (TODAY_DESCRIPTIONS.get(path.stem) or {}).get(lang, "")
+        if not desc:
+            m = re.search(r'<meta name="description" content="([^"]*)"', text)
+            if m:
+                desc = H.unescape(m.group(1)).strip()
         days.append({
             "d": path.stem,
             "t": title or ("历史上的今天" if lang == "zh" else "On this day"),
-            "u": href or ("https://chenhua.net/today/%s" % path.name),
+            # The old story URLs are deliberately retired. Every daily entry
+            # now points at its own new image-led /today/ page.
+            "u": "https://chenhua.net%s/today/%s.html"
+                 % ("/en" if lang == "en" else "", path.stem),
             "i": cover,
+            "desc": desc,
         })
-    return days
+    return [_apply_today_article(dict(x), lang) for x in days]
 
 
 def _span_text(fragment, lang):
@@ -741,10 +801,10 @@ def home_paint(lang, records, images):
     secs = []
     if gallery:
         secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
-                    '<a class="more" href="/history/calendar.html">%s →</a></div>'
+                    '<a class="more" href="/history/">%s →</a></div>'
                     '<p class="hd-note">%s</p>%s</section>'
                     % (esc(("今日主题 · " + topic_name) if lang == "zh" else ("Today's theme · " + topic_name)),
-                       esc("全年日历" if lang == "zh" else "Full calendar"),
+                       esc("绘画史" if lang == "zh" else "Painting history"),
                        esc("同一主题下的几张画，按观看顺序排列。" if lang == "zh"
                            else "A few works under the same theme, in viewing order."),
                        _strip_html(gallery)))
@@ -767,9 +827,9 @@ def home_paint(lang, records, images):
                       "换一张" if lang == "zh" else "Another", date_line(lang),
                       "每天一件作品；跨天自动更新。" if lang == "zh" else "One work a day; updates with the date.")
     bar = ('<div class="hd-bar"><span class="l"><span class="dot"></span>%s</span>'
-           '<a href="/history/calendar.html">%s →</a></div>'
+           '<a href="/history/">%s →</a></div>'
            % (esc("366 天排期 · 488 件绘画" if lang == "zh" else "366 slots · 488 paintings"),
-              esc("打开日历" if lang == "zh" else "Open the calendar")))
+              esc("浏览绘画史" if lang == "zh" else "Browse painting history")))
     data = {"days": days, "sets": {s["k"]: s["items"] for s in sets}}
     body = _shell(lang, hero, "".join(secs), data, doors, bar)
     og = today.get("i") or ""
@@ -887,9 +947,9 @@ def home_photo(lang, records, images):
                        "".join(_text_card(x, "%s-%s" % (x["d"][:2], x["d"][3:]), "") for x in same_day)))
     if gallery:
         secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
-                    '<a class="more" href="/history/themes/">%s →</a></div><p class="hd-note">%s</p>%s</section>'
+                    '<a class="more" href="/history/">%s →</a></div><p class="hd-note">%s</p>%s</section>'
                     % (esc("今日主题影像" if lang == "zh" else "Today's theme"),
-                       esc("主题库" if lang == "zh" else "Themes"),
+                       esc("摄影史" if lang == "zh" else "Photography history"),
                        esc("同一主题下的照片，按年代排列。" if lang == "zh"
                            else "Photographs under one theme, ordered by date."),
                        _strip_html(gallery)))
@@ -914,9 +974,10 @@ def home_photo(lang, records, images):
                       "换一张" if lang == "zh" else "Another", date_line(lang),
                       "每天都有一张照片。" if lang == "zh" else "A photograph every day.")
     bar = ('<div class="hd-bar"><span class="l"><span class="dot"></span>%s</span>'
-           '<a href="/today/">%s →</a></div>'
-           % (esc("380 篇影像档案 · 按日期排列" if lang == "zh" else "380 dossiers, ordered by date"),
-              esc("全年日历" if lang == "zh" else "Full calendar")))
+           '<a href="https://chenhua.net%s/today/">%s →</a></div>'
+           % ("/en" if lang == "en" else "",
+              esc("380 篇影像档案 · 按日期排列" if lang == "zh" else "380 dossiers, ordered by date"),
+              esc("主站日历" if lang == "zh" else "Calendar on the main site")))
     data = {"days": days, "items": pool, "sets": {s["k"]: s["items"] for s in sets}}
     return _shell(lang, hero, "".join(secs), data, doors, bar), today.get("i") or ""
 
@@ -1072,10 +1133,11 @@ def home_main(lang, records, images):
                       "" , date_line(lang),
                       "每天一页，跨天自动更新。" if lang == "zh" else "A new page every day, updated with the date.")
     bar = ('<div class="hd-bar"><span class="l"><span class="dot"></span>%s</span>'
-           '<a href="/today/">%s →</a></div>'
+           '<a href="https://chenhua.net%s/today/">%s →</a></div>'
            % (esc("尘画 · 每天一件作品、一张照片、一条线索" if lang == "zh"
                   else "Frame & Grain · one painting, one photograph, one thread a day"),
-              esc("全年日历" if lang == "zh" else "Full calendar")))
+              "/en" if lang == "en" else "",
+              esc("主站日历" if lang == "zh" else "Calendar on the main site")))
     data = {"days": days, "sets": {s["k"]: s["items"] for s in sets}}
     return _shell(lang, hero, "".join(secs), data, doors, bar), day.get("i") or ""
 
