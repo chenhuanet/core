@@ -211,6 +211,10 @@ body.static-body :where(a,button,input,summary):focus-visible{
 
 html[data-theme="dark"] .s-appbar .brand .wm-lite{color:#b8ad9c}
 
+/* Long editorial titles should never leave a one-character last line. */
+.story-hero h1,.s-story-hero h1{text-wrap:balance;line-break:strict}
+@media(max-width:420px){.story-hero h1,.s-story-hero h1{font-size:24px}}
+
 /* Light theme still needs a cinematic veil behind the daily hero. */html[data-theme="light"] .hd-hero:after{
   background:linear-gradient(180deg,rgba(10,9,8,.46) 0%,rgba(10,9,8,.58) 36%,rgba(10,9,8,.84) 72%,rgba(10,9,8,.9) 95%,var(--bg) 100%)}
 html[data-theme="light"] .hd-hero-in{color:#f2ebde}
