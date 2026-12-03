@@ -18,6 +18,7 @@ ROOT = K.ROOT
 PAINT = ROOT / "repos" / "painting-history-and-craft"
 PHOTO = ROOT / "repos" / "photography-history-and-craft"
 MAIN = ROOT / "repos" / "main"
+AI = ROOT / "repos" / "ai-image-generation-guide"
 
 HOME_HEAD = '<link rel="stylesheet" href="/assets/home.css?v=%s">' % K.BUILD_ID
 
@@ -389,6 +390,7 @@ def _craft_pages(base, section, lang, images, records_by_id=None):
             "id": meta.get("id"),
             "t": _pick(meta, "title", lang, meta.get("id")),
             "e": _pick(meta, "years", lang, ""),
+            "dek": _pick(meta, "dek", lang, ""),
             "i": img,
             "u": page_path,
             "d": _clean(summary, 190),
@@ -426,6 +428,103 @@ def _clean(text, limit):
     text = re.sub(r"<[^>]+>", "", str(text or ""))
     text = re.sub(r"\s+", " ", text).strip()
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def _first_paragraph(text, limit=150):
+    """First readable paragraph from a markdown section, without headings."""
+    for block in re.split(r"\n\s*\n", str(text or "")):
+        block = block.strip()
+        if not block or block.startswith("#") or re.match(r"^[-*]\s", block):
+            continue
+        block = re.sub(r"^>\s?", "", block)
+        block = re.sub(r"\*\*|__", "", block)
+        block = _clean(block, limit)
+        if block:
+            return block
+    return ""
+
+
+def _ai_learning_items(lang):
+    """AI image notes used as the daily 'AI lesson' on the main homepage."""
+    base = AI / "images"
+    out = []
+    if not base.exists():
+        return out
+    for path in sorted(base.rglob("*.md")):
+        meta, body = K.read_md(path)
+        if not meta or not meta.get("image"):
+            continue
+        part = K.lang_section(body, lang) or K.lang_section(body, "zh")
+        desc = ""
+        headings = (("### 看什么", "### 怎么做") if lang == "zh"
+                    else ("### What to look at", "### How it was made"))
+        for heading in headings:
+            if heading in part:
+                desc = _first_paragraph(part.split(heading, 1)[1], 150)
+                if desc:
+                    break
+        image = str(meta.get("image") or "")
+        if image.startswith("/"):
+            image = "https://aiera.chenhua.net" + image
+        out.append({
+            "t": _pick(meta, "title", lang, meta.get("id")),
+            "d": desc or ("AI 生成图像笔记" if lang == "zh" else "Notes on an AI-generated image"),
+            "i": image,
+            "u": K.page_url("aiera", "/image/%s.html" % meta.get("id"), lang),
+            "go": "读这一节" if lang == "zh" else "Read this note",
+        })
+    return out
+
+
+def _learning_section(lang, records, images):
+    """Three short, image-led lessons: painting, photography and AI."""
+    records_by_id = {r["meta"].get("id"): r for r in records}
+    tech = _craft_pages(PAINT / "craft" / "techniques", ("craft", "techniques"),
+                        lang, images, records_by_id)
+    proc = _craft_pages(PHOTO / "craft" / "processes", ("craft", "processes"),
+                        lang, images)
+    ai = _ai_learning_items(lang)
+    day = _today().timetuple().tm_yday
+    specs = (
+        (tech, "painting", "学画画 · 技法" if lang == "zh" else "LEARN TO PAINT"),
+        (proc, "photography", "学拍照 · 工艺" if lang == "zh" else "LEARN PHOTOGRAPHY"),
+        (ai, "aiera", "AI · 生成笔记" if lang == "zh" else "AI · GENERATIVE NOTE"),
+    )
+    cards = []
+    for items, site, eyebrow in specs:
+        # Every lesson must carry an image; a few process pages have no hero,
+        # so skip those rather than render a text-only card.
+        items = [it for it in items if it.get("i")]
+        if not items:
+            continue
+        item = dict(items[day % len(items)])
+        url = item.get("u") or ""
+        if not url.startswith("http"):
+            # Craft page URLs already include /en/ in English; page_url adds
+            # the language prefix, so use the neutral form for that case.
+            if url.startswith("/en/"):
+                url = K.page_url(site, url, "zh")
+            else:
+                url = K.page_url(site, url, lang)
+        item["u"] = url
+        item["go"] = "读这一节" if lang == "zh" else "Read this note"
+        if not item.get("d"):
+            item["d"] = (item.get("dek")
+                         or " · ".join(item.get("steps") or [])
+                         or item.get("e")
+                         or ("点开读完整工艺与步骤。" if lang == "zh"
+                             else "Open the full process and steps."))
+        cards.append(_card_html(item, eyebrow))
+    if not cards:
+        return ""
+    return ('<section class="hd-sec hd-learning"><div class="hd-sec-head"><h2>%s</h2>'
+            '<span class="more">%s</span></div><p class="hd-note">%s</p>'
+            '<div class="hd-three">%s</div></section>'
+            % (esc("今日学习" if lang == "zh" else "Learn today"),
+               esc("三节短课 · 每天轮换" if lang == "zh" else "Three short lessons · daily rotation"),
+               esc("每一节都有图、有正文，点进去可以继续读。" if lang == "zh"
+                   else "Each lesson has an image and a full page to continue reading."),
+               "".join(cards)))
 
 
 def today_days(lang="zh"):
@@ -499,18 +598,19 @@ def _hero_html(item, lang, kicker, primary_label, secondary, date_text, note="")
 
 def _tile_html(item):
     sub = item.get("s") or item.get("m", [""])[0] if item.get("m") else item.get("s", "")
-    return ('<a class="hd-tile" href="%s"><img src="%s" alt="%s" loading="lazy" decoding="async">'
+    return ('<a class="hd-tile" href="%s"><img src="%s" alt="%s" loading="eager" decoding="async">'
             '<span class="cap"><b>%s</b><span>%s</span></span></a>'
             % (esc(item.get("u") or "#"), esc(item.get("i") or ""), esc(item.get("t") or ""),
                esc(item.get("t") or ""), esc(sub)))
 
 
 def _strip_html(items):
+    items = [x for x in items if x.get("u") and x.get("i") and x.get("t")]
     return '<div class="hd-strip" data-hd-strip>%s</div>' % "".join(_tile_html(x) for x in items)
 
 
 def _card_html(item, eyebrow):
-    pic = ('<div class="pic"><img src="%s" alt="%s" loading="lazy" decoding="async"></div>'
+    pic = ('<div class="pic"><img src="%s" alt="%s" loading="eager" decoding="async"></div>'
            % (esc(item.get("i") or ""), esc(item.get("t") or ""))) if item.get("i") else ""
     return ('<a class="hd-card" href="%s">%s<div class="body"><div class="eyebrow">%s</div>'
             '<h3>%s</h3><p>%s</p><div class="go">%s</div></div></a>'
@@ -526,15 +626,13 @@ def _text_card(item, eyebrow, cta):
 
 
 def _doors(lang, keys):
-    out = []
-    for key, label_zh, label_en, desc_zh, desc_en in keys:
-        meta = K.site_meta(key)
-        url = K.page_url(key, "/", lang)
-        out.append('<a class="hd-door" href="%s"><i>%s</i><b>%s</b><span>%s</span></a>'
-                   % (esc(url), esc("SITE" if key != "images" else "INDEX"),
-                      esc(label_zh if lang == "zh" else label_en),
-                      esc(desc_zh if lang == "zh" else desc_en)))
-    return '<div class="hd-doors">%s</div>' % "".join(out)
+    """Cross-site door cards are intentionally retired.
+
+    Navigation already carries the five sites; a second block of five large
+    cards at the bottom of every daily page only repeated the header and pushed
+    the actual editorial content off the first screen.
+    """
+    return ""
 
 
 def _data_script(data):
@@ -573,7 +671,7 @@ _JS = r"""
     if(!list||!list.length)return;
     strip.innerHTML=list.map(function(x){
       var sub=x.s||(x.m&&x.m[0])||'';
-      return '<a class="hd-tile" href="'+esc(x.u||'#')+'"><img src="'+esc(x.i)+'" alt="'+esc(x.t)+'" loading="lazy" decoding="async"><span class="cap"><b>'+esc(x.t)+'</b><span>'+esc(sub)+'</span></span></a>';
+      return '<a class="hd-tile" href="'+esc(x.u||'#')+'"><img src="'+esc(x.i)+'" alt="'+esc(x.t)+'" loading="eager" decoding="async"><span class="cap"><b>'+esc(x.t)+'</b><span>'+esc(sub)+'</span></span></a>';
     }).join('');
   }
   function pick(off){
@@ -948,16 +1046,20 @@ def home_main(lang, records, images):
                     % (esc("同一天的其他影像" if lang == "zh" else "More from this day"),
                        "/en" if lang == "en" else "", esc(key),
                        esc("当天全部" if lang == "zh" else "The full day"),
-                       "".join(_text_card(x, x["d"], "") for x in other)))
+                       "".join(_card_html(x, x["d"]) for x in other)))
     if sets:
         group = sets[now.timetuple().tm_yday % len(sets)]
         secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
-                    '<a class="more" href="https://chenhua.net/images/">%s →</a></div>'
+                    '<a class="more" href="https://chenhua.net%s/images/">%s →</a></div>'
                     '<p class="hd-note">%s</p>%s</section>'
                     % (esc("今日主题 · " + group["n"]),
+                       "/en" if lang == "en" else "",
                        esc("图片库" if lang == "zh" else "Image library"),
                        esc("同一主题下的五张影像。" if lang == "zh" else "Five images under one theme."),
                        _strip_html(group["items"])))
+    learning = _learning_section(lang, records, images)
+    if learning:
+        secs.append(learning)
     doors = _doors(lang, [
         ("paint", "绘画史", "Painting History", "章节、流派、艺术家与作品目录", "Chapters, movements, artists"),
         ("painting", "学画画", "Learn to Paint", "材料、技法与观看方法", "Materials, technique, looking"),

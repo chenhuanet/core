@@ -6,9 +6,11 @@ Reads the three content repos, assigns records to century sites, renders
 """
 import json
 import os
+import random
 import re
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -1541,25 +1543,24 @@ def article_page(site_key, lang, section, type_key, item, all_items):
 
 
 def century_cards(lang):
-    out = []
-    for key in ("pre19century", "19century", "20century", "21century", "aiera"):
-        meta = K.site_meta(key)
-        out.append('<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
-                   % (K.esc(K.page_url(key, "/", lang)), K.esc(meta["zh"] if lang == "zh" else meta["en"]),
-                      K.esc(meta["tagline_zh"] if lang == "zh" else meta["tagline_en"])))
-    return ('<h2>%s</h2><div class="s-grid">%s</div>'
-            % ("作品记录" if lang == "zh" else "Image records", "".join(out)))
+    """Retired cross-site directory block.
+
+    The shared header already exposes every site; repeating five large site
+    cards on content indexes made the pages look like a portal rather than a
+    reading surface. Keep the helper as a no-op for older callers.
+    """
+    return ""
 
 
 HOME_DESCS = {
-    "paint": ("每天一张画，按编辑排期轮换；章节、流派、艺术家与作品目录。",
-              "A painting a day on an editorial schedule, plus chapters, movements and artists."),
-    "painting": ("每天一种技法，配作品图版与三步要点；从起稿到罩染。",
-                 "A technique a day with plates and three steps, from underpainting to glazing."),
-    "photo": ("每天一张照片与一段影像档案；时代、摄影家、展览与主题。",
-              "A photograph and a dossier a day, plus eras, photographers, exhibitions and themes."),
-    "photography": ("每天一道工艺，配示例影像与步骤；从银版到数字传感器。",
-                    "A process a day with sample images and steps, from daguerreotype to digital."),
+    "paint": ("每天一张画，按编辑排期轮换；章节、流派、艺术家与作品目录，按年代与主题整理成可读的绘画史。",
+              "A painting a day on an editorial schedule, plus chapters, movements, artists and a readable history of painting by period and theme."),
+    "painting": ("每天一种技法，配作品图版与三步要点；从起稿、罩染到修复，把画室里的做法讲成可以上手的一节。",
+                 "A technique a day with plates and three steps, from underpainting and glazing to conservation, explained as a lesson you can try."),
+    "photo": ("每天一张照片与一段影像档案；时代、摄影家、展览与主题并置，让照片回到它被拍下和传播的现场。",
+              "A photograph and a dossier a day, with eras, photographers, exhibitions and themes set beside the moment the image was made and circulated."),
+    "photography": ("每天一道工艺，配示例影像与步骤；从银版、蓝晒到数字传感器，把摄影的技术路径拆成可复现的一节。",
+                    "A process a day with sample images and steps, from daguerreotype and cyanotype to digital sensors, broken into reproducible lessons."),
 }
 
 
@@ -1592,7 +1593,7 @@ def build_content_site(site_key, repo, section, types, label_zh, label_en, recor
             files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
                 site_key, lang, "/", title, desc, body, extra_head=HD.HOME_HEAD, image=og)
             files[K.lang_path("/%s/" % section, lang).lstrip("/") + "index.html"] = K.page(
-                site_key, lang, "/%s/" % section, title, title, body, extra_head=HD.HOME_HEAD, image=og)
+                site_key, lang, "/%s/" % section, title, desc, body, extra_head=HD.HOME_HEAD, image=og)
         else:
             cards = []
             for type_key, group in by_type.items():
@@ -1795,6 +1796,53 @@ def build_stories(records):
     return files, paths
 
 
+def _library_pick(items, salt):
+    """A deterministic daily image pick for a collection card."""
+    candidates = []
+    for rec in items:
+        image, _thumb = image_url(rec, century_of(rec["meta"]))
+        if image:
+            candidates.append(rec)
+    if not candidates:
+        return None
+    return random.Random(date.today().toordinal() * 131 + salt).choice(candidates)
+
+
+def _library_ai_pick(items):
+    """Prefer AI images with a readable subject over near-black studies."""
+    preferred = {"light-dust", "dust-glass", "ash-salt", "paper-iron", "leaf-mirror", "window-night"}
+    pool = [x for x in items if x.get("meta", {}).get("id") in preferred] or items
+    return random.Random(date.today().toordinal() * 131 + 99).choice(pool) if pool else None
+
+
+def _library_card(site_key, lang, count, rec=None, ai_meta=None):
+    meta = K.site_meta(site_key)
+    title = meta["zh"] if lang == "zh" else meta["en"]
+    tagline = meta["tagline_zh"] if lang == "zh" else meta["tagline_en"]
+    href = K.page_url(site_key, "/", lang)
+    image = ""
+    alt = title
+    if ai_meta:
+        image = str(ai_meta.get("image") or "")
+        if image.startswith("/"):
+            image = "https://aiera.chenhua.net" + image
+        alt = K.pick(ai_meta, "alt", lang, title)
+    elif rec:
+        image, _thumb = image_url(rec, century_of(rec["meta"]))
+        alt = record_title(rec["meta"], lang) or title
+    pic = ('<img class="lib-card-img" src="%s" alt="%s" loading="eager" decoding="async">'
+           % (K.esc(image), K.esc(alt))) if image else '<span class="lib-card-img lib-card-fallback"></span>'
+    count_text = ("%d 条记录" if lang == "zh" else "%d records") % count
+    go = "进入影像库 →" if lang == "zh" else "Enter collection →"
+    return ('<a class="lib-card" href="%s" aria-label="%s">%s<div class="lib-card-copy">'
+            '<span class="lib-card-kicker">%s · %s</span>'
+            '<span class="lib-card-title">%s</span>'
+            '<span class="lib-card-desc">%s</span>'
+            '<span class="lib-card-go">%s</span></div></a>'
+            % (K.esc(href), K.esc(title + " · " + count_text), pic,
+               K.esc(count_text), K.esc(tagline), K.esc(title), K.esc(tagline), K.esc(go)))
+
+
 def main():
     records = load_records()
     RECORD_INDEX.clear()
@@ -1847,9 +1895,9 @@ def main():
         home = HD.home_main(lang, records, IMAGES)
         if home:
             home_body, home_og = home
-            home_desc = ("每天一张画、一张照片与历史上的今天；五个站点从这里进入。"
+            home_desc = ("每天一张画、一张照片、历史上的今天与三节短课；从图像进入历史，也从技法进入观看。"
                          if lang == "zh" else
-                         "A painting, a photograph and an on-this-day page every day; five sites from here.")
+                         "A painting, a photograph, an on-this-day page and three short lessons every day; enter history through images and technique through looking.")
             files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
                 "main", lang, "/", "尘画" if lang == "zh" else "Frame & Grain",
                 home_desc, home_body, extra_head=HD.HOME_HEAD, image=home_og)
@@ -1866,16 +1914,33 @@ def main():
                        grid))
             files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("main", lang, "/", "尘画" if lang == "zh" else "Frame & Grain",
                                                                               "历史影像索引" if lang == "zh" else "Historical image index", body)
-        # images portal
-        lib = "".join(
-            '<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
-            % (K.esc(K.page_url(k, "/", lang)), K.esc(K.site_meta(k)["zh"] if lang == "zh" else K.site_meta(k)["en"]),
-               K.esc("%d 条" % len(by_site[k]) if lang == "zh" else "%d records" % len(by_site[k])))
-            for k in RECORD_SITES)
-        body = ('<main class="s-main"><h1 class="s-title">%s</h1><div class="s-grid">%s</div></main>'
-                % ("图片库" if lang == "zh" else "Image Library", lib))
+        # images portal: one full-bleed image per collection, chosen daily
+        ai_images = ai_load("images")
+        library_picks = {
+            key: _library_pick(by_site[key], idx)
+            for idx, key in enumerate(RECORD_SITES) if key != "aiera"
+        }
+        ai_pick = _library_ai_pick(ai_images)
+        lib_cards = []
+        for key in RECORD_SITES:
+            if key == "aiera":
+                lib_cards.append(_library_card(key, lang, len(ai_images), ai_meta=(ai_pick["meta"] if ai_pick else None)))
+            else:
+                rec = library_picks.get(key)
+                lib_cards.append(_library_card(key, lang, len(by_site[key]), rec=rec))
+        lib = "".join(lib_cards)
+        body = ('<main class="s-main lib-main"><div class="lib-head">'
+                '<p class="lib-kicker">%s</p><h1 class="lib-title">%s</h1>'
+                '<p class="lib-lede">%s</p></div><div class="lib-grid">%s</div></main>'
+                % (K.esc("INDEX · FIVE COLLECTIONS"),
+                   K.esc("图片库" if lang == "zh" else "Image Library"),
+                   K.esc("按世纪与来源进入。每个入口都用一张当日选取的代表影像作为封面。" if lang == "zh"
+                         else "Enter by century or source. Each door uses a representative image selected for the day."),
+                   lib))
         files[K.lang_path("/images/", lang).lstrip("/") + "index.html"] = K.page("main", lang, "/images/", "图片库" if lang == "zh" else "Image Library",
-                                                                                "按世纪进入记录站" if lang == "zh" else "Enter the record sites by century", body)
+                                                                                "按世纪与来源进入五个影像库；每个入口以一张当日选取的代表作品为封面，先看图像，再读记录。"
+                                                                                if lang == "zh" else
+                                                                                "Enter five image libraries by century or source; each door opens with a representative work selected for the day. Look first, then read the record.", body)
     finish_site("main", files, ["/", "/images/"])
 
     # merge photo links paths into photo sitemap by regenerating

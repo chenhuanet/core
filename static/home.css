@@ -50,11 +50,11 @@ html[data-lang="en"] .hd-hero h1{font-size:clamp(27px,4.6vw,56px);line-height:1.
 .hd-sec-head .more:hover{color:var(--accent)}
 .hd-note{font-size:11px;line-height:1.8;color:var(--dim);margin:-4px 0 14px}
 
-/* horizontal image strip */
-.hd-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,1fr);gap:10px;
-  overflow-x:auto;padding:1px 1px 7px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+/* image grid: every tile stays in the page; no horizontal drag */
+.hd-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;
+  padding:1px 1px 0;overflow:visible}
 .hd-tile{position:relative;display:block;border-radius:12px;overflow:hidden;background:var(--surface);
-  border:1px solid var(--line);scroll-snap-align:start}
+  border:1px solid var(--line)}
 .hd-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
 .hd-tile:hover img{transform:scale(1.055)}
 .hd-tile .cap{position:absolute;inset:auto 0 0 0;padding:30px 10px 9px;
@@ -82,23 +82,13 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
 .hd-card:hover .go{color:var(--accent)}
 
 /* text list (today events) */
-.hd-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .hd-row{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;
   overflow:hidden;background:var(--surface)}
 .hd-row .b{padding:13px 14px 14px}
 .hd-row .b .eyebrow{font-size:9px;letter-spacing:.16em;color:var(--accent)}
 .hd-row h3{font-family:var(--serif);font-weight:400;font-size:15px;line-height:1.45;margin:4px 0 5px}
 .hd-row p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
-
-/* doors */
-.hd-doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.hd-door{border:1px solid var(--line);border-radius:12px;padding:15px 14px;min-height:108px;
-  background:linear-gradient(155deg,var(--surface),var(--surface2));
-  transition:border-color .25s ease,transform .25s ease}
-.hd-door:hover{border-color:#4a4238;transform:translateY(-2px)}
-.hd-door b{display:block;font-family:var(--serif);font-weight:400;font-size:15.5px;letter-spacing:.02em}
-.hd-door span{display:block;font-size:10px;line-height:1.65;color:var(--dim);margin-top:6px}
-.hd-door i{display:block;font-style:normal;font-size:9px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
 
 /* daily bar under hero for inner pages */
 .hd-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -117,12 +107,10 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
 .hd-in.d2{animation-delay:.12s}
 .hd-in.d3{animation-delay:.18s}
 @keyframes hd-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hd-card,.hd-tile,.hd-door{animation:hd-in .6s cubic-bezier(.2,.7,.2,1) both}
+.hd-card,.hd-tile{animation:hd-in .6s cubic-bezier(.2,.7,.2,1) both}
 
 @media(max-width:1023px){
-  .hd-doors{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hd-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hd-list .hd-row:nth-child(3){display:none}
 }
 @media(max-width:899px){
   .hd-hero{min-height:min(78vh,620px);margin:0 -23.5px}
@@ -132,7 +120,6 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
   .hd-card .pic{width:38%;aspect-ratio:auto;flex:none}
   .hd-card .pic img{height:100%}
   .hd-card .body{padding:11px 12px 12px}
-  .hd-strip{grid-auto-columns:44%}
 }
 @media(max-width:640px){
   .hd-hero{min-height:min(80vh,600px)}
@@ -140,13 +127,11 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
   .hd-dek{font-size:12.5px;line-height:1.8}
   .hd-actions{gap:8px}
   .hd-hint{display:none}
-  .hd-doors{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hd-list{grid-template-columns:1fr}
-  .hd-list .hd-row:nth-child(3){display:flex}
   .hd-sec{margin-top:28px}
-  .hd-strip{grid-auto-columns:52%}
+  .hd-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
   .hd-hero-media img{animation:none}
-  .hd-tile img,.hd-card img,.hd-card,.hd-door,.hd-in{transition:none;animation:none}
+  .hd-tile img,.hd-card img,.hd-card,.hd-tile,.hd-in{transition:none;animation:none}
 }
