@@ -130,6 +130,8 @@ html[data-theme="light"] .hd-tile .cap{background:linear-gradient(transparent,rg
   .hd-list{grid-template-columns:1fr}
   .hd-sec{margin-top:28px}
   .hd-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hd-strip>.hd-tile:last-child:nth-child(odd){grid-column:1/-1}
+  .hd-strip>.hd-tile:last-child:nth-child(odd) img{aspect-ratio:16/9}
 }
 @media(prefers-reduced-motion:reduce){
   .hd-hero-media img{animation:none}
