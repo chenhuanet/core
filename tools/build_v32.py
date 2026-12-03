@@ -833,30 +833,40 @@ def build_ai_site():
         desc = ("AI 生成图像的方法、配方与声明；生成图与历史记录严格分开。"
                 if lang == "zh" else
                 "Methods, recipes and disclosure for AI-generated images; generated images are kept apart from historical records.")
-        feature = next((x for x in images if x["meta"].get("id") == "light-dust"), images[0] if images else None)
-        feature_html = ""
-        if feature:
-            feature_html = (
-                '<figure class="s-hero" style="margin:0 0 28px">'
-                '<img src="%s" alt="%s" loading="lazy" decoding="async" style="width:100%%;max-height:420px;object-fit:cover;border-radius:10px">'
-                '<figcaption class="s-note">%s · <a href="%s">%s</a></figcaption></figure>'
-                % (K.esc(feature["meta"].get("image", "")),
-                   K.esc(K.pick(feature["meta"], "alt", lang, "")),
-                   K.esc(ai_title(feature["meta"], lang)),
-                   K.esc(ai_image_href(feature["meta"], lang)),
-                   "查看记录" if lang == "zh" else "View record"))
         stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章 · %d 份来源记录" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs))
                  if lang == "zh" else
                  "%d image records · %d recipes · %d essays · %d provenance records" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs)))
-        body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
-                '<p class="s-lede">%s</p>%s'
+        feature = next((x for x in images if x["meta"].get("id") == "light-dust"), images[0] if images else None)
+        hero_media = ""
+        hero_link = "https://aiera.chenhua.net/%s" % ("en/" if lang == "en" else "")
+        if feature:
+            hero_media = ('<div class="hd-hero-media"><img src="%s" alt="%s" '
+                          'fetchpriority="high" decoding="async"></div>'
+                          % (K.esc(feature["meta"].get("image", "")),
+                             K.esc(K.pick(feature["meta"], "alt", lang, ""))))
+            hero_link = ai_image_href(feature["meta"], lang)
+        hero = ('<section class="hd-hero ai-hero">%s<div class="hd-hero-in">'
+                '<div class="hd-kicker">%s</div><h1>%s</h1>'
+                '<p class="hd-dek">%s</p><div class="hd-meta"><span>%s</span></div>'
+                '<div class="hd-actions"><a class="hd-btn gold" href="%s">%s <span class="ar">→</span></a>'
+                '<a class="hd-btn ghost" href="#methods">%s</a></div></div></section>'
+                % (hero_media, K.esc(AI_KICKER[0 if lang == "zh" else 1]),
+                   K.esc(title),
+                   K.esc("从方法到作品：把提示词、失败与可复现边界一起放在台面上。"
+                         if lang == "zh" else
+                         "From method to image: prompts, failures, and the limits of reproducibility, laid out in the open."),
+                   K.esc(stats),
+                   K.esc(hero_link),
+                   K.esc("进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"),
+                   K.esc("先看方法" if lang == "zh" else "Start with methods")))
+        body = ('<main class="hd ai-home">%s<div class="s-main ai-main">'
                 '<p class="s-note">%s</p>'
+                '<h2 id="methods">%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
-                '<h2>%s</h2><div class="s-grid">%s</div>'
-                '<p class="s-note"><a href="https://aiera.chenhua.net/%s">%s</a></p></main>'
-                % (AI_KICKER[0 if lang == "zh" else 1], K.esc(title), K.esc(stats), feature_html,
+                '<p class="s-note"><a href="https://aiera.chenhua.net/%s">%s</a></p></div></main>'
+                % (hero,
                    K.esc("本页只讲方法与声明；具体影像、提示词与配方在 AI 影像库。" if lang == "zh"
                          else "This site covers methods and disclosure only; images, prompts and recipes live in the AI archive."),
                    "方法" if lang == "zh" else "Methods", ai_article_cards("methods", methods, lang),
@@ -871,7 +881,9 @@ def build_ai_site():
                    ai_article_cards("provenance", provs, lang),
                    "en/" if lang == "en" else "",
                    "进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"))
-        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page("ai", lang, "/", title, desc, body)
+        files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
+            "ai", lang, "/", title, desc, body,
+            extra_head='<link rel="stylesheet" href="/assets/home.css">')
 
         for section, items, zh, en in (
                 ("methods", methods, "方法", "Methods"),
@@ -2013,18 +2025,45 @@ def main():
                 rec = library_picks.get(key)
                 lib_cards.append(_library_card(key, lang, len(by_site[key]), rec=rec))
         lib = "".join(lib_cards)
-        body = ('<main class="s-main lib-main"><div class="lib-head">'
-                '<p class="lib-kicker">%s</p><h1 class="lib-title">%s</h1>'
-                '<p class="lib-lede">%s</p></div><div class="lib-grid">%s</div></main>'
-                % (K.esc("INDEX · FIVE COLLECTIONS"),
+        hero_pics = []
+        for key in RECORD_SITES:
+            if key == "aiera":
+                if not ai_pick:
+                    continue
+                src = str(ai_pick["meta"].get("image") or "")
+                if src.startswith("/"):
+                    src = "https://aiera.chenhua.net" + src
+                alt = K.pick(ai_pick["meta"], "alt", lang, K.site_meta(key)["zh" if lang == "zh" else "en"])
+            else:
+                rec = library_picks.get(key)
+                if not rec:
+                    continue
+                src, _thumb = image_url(rec, century_of(rec["meta"]))
+                alt = record_title(rec["meta"], lang)
+            if src:
+                hero_pics.append((src, alt))
+        hero_pic = (hero_pics[date.today().toordinal() % len(hero_pics)]
+                    if hero_pics else None)
+        hero_media = ('<div class="hd-hero-media lib-hero-media"><img src="%s" alt="%s" '
+                      'fetchpriority="high" decoding="async"></div>'
+                      % (K.esc(hero_pic[0]), K.esc(hero_pic[1]))) if hero_pic else ""
+        hero = ('<section class="hd-hero lib-hero">%s<div class="hd-hero-in">'
+                '<div class="hd-kicker">%s</div><h1>%s</h1>'
+                '<p class="hd-dek">%s</p><div class="hd-meta"><span>%s</span></div>'
+                '</div></section>'
+                % (hero_media, K.esc("INDEX · FIVE COLLECTIONS"),
                    K.esc("图片库" if lang == "zh" else "Image Library"),
                    K.esc("按世纪与来源进入。每个入口都用一张当日选取的代表影像作为封面。" if lang == "zh"
                          else "Enter by century or source. Each door uses a representative image selected for the day."),
-                   lib))
-        files[K.lang_path("/images/", lang).lstrip("/") + "index.html"] = K.page("main", lang, "/images/", "图片库" if lang == "zh" else "Image Library",
-                                                                                "按世纪与来源进入五个影像库；每个入口以一张当日选取的代表作品为封面，先看图像，再读记录。"
-                                                                                if lang == "zh" else
-                                                                                "Enter five image libraries by century or source; each door opens with a representative work selected for the day. Look first, then read the record.", body)
+                   K.esc("5 个影像库 · 每天更换封面" if lang == "zh" else "5 collections · new covers each day")))
+        body = ('<main class="hd lib-home">%s<div class="s-main lib-main">'
+                '<div class="lib-grid">%s</div></div></main>' % (hero, lib))
+        files[K.lang_path("/images/", lang).lstrip("/") + "index.html"] = K.page(
+            "main", lang, "/images/", "图片库" if lang == "zh" else "Image Library",
+            "按世纪与来源进入五个影像库；每个入口以一张当日选取的代表作品为封面，先看图像，再读记录。"
+            if lang == "zh" else
+            "Enter five image libraries by century or source; each door opens with a representative work selected for the day. Look first, then read the record.",
+            body, extra_head='<link rel="stylesheet" href="/assets/home.css">')
     finish_site("main", files, ["/", "/images/"] + today_paths)
 
     # merge photo links paths into photo sitemap by regenerating

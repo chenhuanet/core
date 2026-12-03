@@ -10,6 +10,36 @@ import json
 import re
 from pathlib import Path
 
+try:
+    from opencc import OpenCC
+    _T2S = OpenCC("t2s")
+except Exception:  # keep builds usable on a machine without the optional package
+    _T2S = None
+
+# Mainland-style names for a handful of Hong Kong/Taiwan transliterations that
+# character-only conversion leaves untouched.
+_NAME_FIX = {
+    "艾维斯·皮礼士利": "埃尔维斯·普雷斯利",
+    "约翰·甘迺迪": "约翰·肯尼迪",
+    "蒙特娄-杜鲁道": "蒙特利尔-特鲁多",
+    "波士尼亚": "波斯尼亚",
+    "发现号太空梭": "发现号航天飞机",
+    "圣多默大学": "圣托马斯大学",
+    "法尔肯·史考特": "法尔肯·斯科特",
+    "伊利沙伯皇后号": "伊丽莎白皇后号",
+    "安托诺夫": "安东诺夫",
+    "北岛 (纽西兰)": "北岛（新西兰）",
+}
+
+
+def to_simplified(text):
+    """Normalize generated Chinese copy to simplified characters and names."""
+    if _T2S is not None:
+        text = _T2S.convert(text)
+    for old, new in _NAME_FIX.items():
+        text = text.replace(old, new)
+    return text
+
 ROOT = Path(__file__).resolve().parents[3]
 CORE = ROOT / "repos" / "core"
 MANIFEST = json.loads((CORE / "ui-manifest.json").read_text(encoding="utf-8"))
@@ -259,10 +289,10 @@ def footer_html(site_key, lang):
 
 
 def page(site_key, lang, path, title, description, body, extra_head="", og_type="website", image=""):
-    return (head_html(site_key, lang, path, title, description, extra_head, og_type, image)
-            + header_html(site_key, lang, path)
-            + body
-            + footer_html(site_key, lang))
+    return to_simplified(head_html(site_key, lang, path, title, description, extra_head, og_type, image)
+                         + header_html(site_key, lang, path)
+                         + body
+                         + footer_html(site_key, lang))
 
 
 INLINE_BOLD = re.compile(r"\*\*(.+?)\*\*")

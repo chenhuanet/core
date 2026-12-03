@@ -39,7 +39,20 @@ html[data-lang="en"] .hd-hero h1{font-size:clamp(27px,4.6vw,56px);line-height:1.
 .hd-btn .ar{font-family:var(--sans);font-size:12px;transform:translateY(-.5px)}
 .hd-hint{margin-left:4px;font-size:10px;letter-spacing:.08em;color:rgba(222,213,198,.6)}
 
-/* sections */
+/* AI / image-library cover heroes: image first, copy on the image. */
+.lib-hero{min-height:clamp(460px,72vh,760px)}
+.lib-hero-media img{object-position:center 42%}
+.lib-main{padding:22px 0 0}
+.ai-main{padding:24px 0 0}
+@media(max-width:899px){
+  .lib-hero{min-height:min(70vh,560px)}
+  .lib-main{padding-top:18px}
+  .ai-main{padding-top:20px}
+}
+@media(max-width:520px){
+  .lib-hero-media img{object-position:center}
+}
+
 .hd-sec{margin:36px 0 0}
 .hd-sec:first-of-type{margin-top:30px}
 .hd-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
