@@ -29,9 +29,9 @@ RECORD_SITES = ("pre19century", "19century", "20century", "21century", "aiera")
 CONTENT_SITES = ("main", "paint", "painting", "photo", "photography", "ai")
 SITE_TITLES = {
     "paint": ("绘画史", "Painting History"),
-    "painting": ("学习绘画", "Learn Painting"),
+    "painting": ("学画画", "Learn to Paint"),
     "photo": ("摄影史", "Photography History"),
-    "photography": ("学习摄影", "Learn Photography"),
+    "photography": ("学拍照", "Learn Photography"),
     "ai": ("AI 画图", "AI Images"),
 }
 TYPE_LABELS = {
@@ -557,6 +557,7 @@ def build_assets(site_key):
     base = RELEASE / site_key / "assets"
     base.mkdir(parents=True, exist_ok=True)
     shutil.copy2(CORE / "assets" / "app.css", base / "app.css")
+    shutil.copy2(CORE / "assets" / "ui.css", base / "ui.css")
     shutil.copy2(CORE / "assets" / "site.js", base / "site.js")
     shutil.copy2(CORE / "static" / "static.css", base / "static.css")
     shutil.copy2(CORE / "static" / "history.css", base / "history.css")
@@ -603,14 +604,21 @@ def build_legal(site_key, files):
 def build_404(site_key, files):
     html = """<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · 尘画</title>
-<link rel="stylesheet" href="/assets/app.css?v=%s"><link rel="stylesheet" href="/assets/static.css?v=%s">
+<link rel="stylesheet" href="/assets/app.css?v=%s"><link rel="stylesheet" href="/assets/static.css?v=%s"><link rel="stylesheet" href="/assets/ui.css?v=%s">
 </head><body class="static-body"><main class="s-main" style="padding:12vh 24px;text-align:center">
 <p style="letter-spacing:.2em;color:var(--dim)">404</p>
 <h1 class="s-title" id="t">页面不存在</h1><p id="p">站点已重建，请从图片库或搜索进入。</p>
 <p><a class="s-btn" href="https://chenhua.net/images/">图片库</a> <a class="s-btn" href="https://chenhua.net/">主站</a></p>
 <script>if(location.pathname.indexOf("/en/")===0){document.documentElement.lang="en";document.getElementById("t").textContent="Page not found";document.getElementById("p").textContent="This site has been rebuilt. Please enter through the image library or search."}</script>
-</main></body></html>""" % (K.BUILD_ID, K.BUILD_ID)
+</main></body></html>""" % (K.BUILD_ID, K.BUILD_ID, K.BUILD_ID)
     files["404.html"] = html
+    en_body = """<main class="s-main" style="padding:12vh 24px;text-align:center">
+<p style="letter-spacing:.2em;color:var(--dim)">404</p>
+<h1 class="s-title">Page not found</h1><p>This site has been rebuilt. Please enter through the image library or search.</p>
+<p><a class="s-btn" href="https://chenhua.net/images/">Image Library</a> <a class="s-btn" href="https://chenhua.net/">Home</a></p>
+</main>"""
+    files["en/404.html"] = K.page(site_key, "en", "/404.html", "404",
+        "This page does not exist. Return to the image library or the home page.", en_body)
 
 
 def sitemap(site_key, paths):
@@ -1799,13 +1807,13 @@ def main():
                                      "绘画史", "Painting history", records=records)
     painting_files = build_content_site("painting", PAINT, "craft",
                                         ("techniques", "readings", "dialogues", "exercises", "glossary", "materials", "conservation", "looking"),
-                                        "学习绘画", "Learn painting", records=records)
+                                        "学画画", "Learn painting", records=records)
     photo_files = build_content_site("photo", PHOTO, "history",
                                      ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"),
                                      "摄影史", "Photography history", records=records)
     photography_files = build_content_site("photography", PHOTO, "craft",
                                            ("processes", "readings", "exercises", "glossary", "gear", "exposure", "printing", "color", "digital", "workflow"),
-                                           "学习摄影", "Learn photography", records=records)
+                                           "学拍照", "Learn photography", records=records)
     print("content sites", paint_files, painting_files, photo_files, photography_files)
 
     # photo links and stories are merged into the photo site output
@@ -1830,9 +1838,9 @@ def main():
     files = {}
     cards = [
         ("paint", "绘画史", "Painting History", "章节、流派、艺术家与作品目录"),
-        ("painting", "学习绘画", "Learn Painting", "材料、技法、修复与观看"),
+        ("painting", "学画画", "Learn to Paint", "材料、技法、修复与观看"),
         ("photo", "摄影史", "Photography History", "时代、摄影家、展览与作品目录"),
-        ("photography", "学习摄影", "Learn Photography", "工艺、曝光、冲洗与数字工作流"),
+        ("photography", "学拍照", "Learn Photography", "工艺、曝光、冲洗与数字工作流"),
         ("ai", "AI 画图", "AI Images", "生成方法、配方与声明"),
     ]
     for lang in ("zh", "en"):

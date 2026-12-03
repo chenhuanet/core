@@ -28,6 +28,36 @@ MOON = ('<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentC
         'stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>')
 LEAF = ('<img class="leaf-mark brand-mark" src="/assets/leaf/curious.svg" width="30" height="30" '
         'alt="" aria-hidden="true" decoding="async">')
+LEAF_BY_SITE = {
+    "main": "curious",
+    "paint": "proud",
+    "painting": "joy",
+    "photo": "curious",
+    "photography": "surprised",
+    "ai": "joy",
+    "aiera": "proud",
+    "pre19century": "think",
+    "19century": "calm",
+    "20century": "shy",
+    "21century": "sleepy",
+}
+ICONS = {
+    "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>',
+    "frame": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="m21 15-4.5-4.5L7 20"/></svg>',
+    "brush": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 6-8.8 8.8a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2L14 4Z"/><path d="m5 19 3-3"/></svg>',
+    "camera": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.4"/></svg>',
+    "aperture": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 3.7 3.5 6.1M3.7 8.4l6.1 3.5M3.7 15.6l6.1-3.5M8.4 20.3l3.5-6.1M15.6 20.3l-3.5-6.1M20.3 15.6l-6.1-3.5M20.3 8.4l-6.1 3.5M15.6 3.7l-3.5 6.1"/></svg>',
+    "sparkles": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>',
+    "images": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="m21 15-5-5L5 21"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>',
+}
+
+
+def leaf_mark(site_key):
+    name = LEAF_BY_SITE.get(site_key, "curious")
+    return ('<img class="leaf-mark brand-mark" src="/assets/leaf/%s.svg" width="30" height="30" '
+            'alt="" aria-hidden="true" decoding="async">') % name
+
 
 
 def esc(value):
@@ -89,8 +119,10 @@ def nav_html(site_key, lang):
     out = []
     for item in NAV:
         label = item["en"] if lang == "en" else item["zh"]
-        cls = ' class="on"' if item["key"] == active else ""
-        out.append('<a href="%s"%s>%s</a>' % (esc(nav_href(item, lang)), cls, esc(label)))
+        on = item["key"] == active
+        cls = ' class="on"' if on else ""
+        aria = ' aria-current="page"' if on else ""
+        out.append('<a href="%s"%s%s>%s</a>' % (esc(nav_href(item, lang)), cls, aria, esc(label)))
     return "".join(out)
 
 
@@ -99,9 +131,15 @@ def footer_nav_html(site_key, lang):
     out = []
     for item in FOOTER:
         label = item["en"] if lang == "en" else item["zh"]
-        cls = ' class="on"' if item["key"] == active else ""
-        out.append('<a href="%s"%s>%s</a>' % (esc(nav_href(item, lang)), cls, esc(label)))
+        on = item["key"] == active
+        cls = ' class="on"' if on else ""
+        aria = ' aria-current="page"' if on else ""
+        out.append('<a href="%s"%s%s>%s</a>' % (esc(nav_href(item, lang)), cls, aria, esc(label)))
     return "".join(out)
+
+
+def _tab_icon(name):
+    return '<span class="tab-ico" aria-hidden="true">%s</span>' % ICONS.get(name, ICONS["compass"])
 
 
 def tabbar_html(site_key, lang):
@@ -109,8 +147,11 @@ def tabbar_html(site_key, lang):
     out = []
     for item in TABBAR:
         label = item["en"] if lang == "en" else item["zh"]
-        cls = ' class="tab on"' if item["key"] == active else ' class="tab"'
-        out.append('<a href="%s"%s>%s</a>' % (esc(nav_href(item, lang)), cls, esc(label)))
+        on = item["key"] == active
+        cls = ' class="tab on"' if on else ' class="tab"'
+        aria = ' aria-current="page"' if on else ""
+        out.append('<a href="%s"%s%s>%s<span class="tab-label">%s</span></a>'
+                   % (esc(nav_href(item, lang)), cls, aria, _tab_icon(item.get("icon", "compass")), esc(label)))
     return "".join(out)
 
 
@@ -153,6 +194,7 @@ def head_html(site_key, lang, path, title, description, extra_head="", og_type="
 %s<script>(function(){try{var t=localStorage.getItem("chenhua-theme")||"";if(t!=="light"&&t!=="dark"){var m=document.cookie.match(/(?:^|; )chenhua-theme=([^;]*)/);t=m?decodeURIComponent(m[1]):""}if(t!=="light"&&t!=="dark")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 %s<link rel="stylesheet" href="/assets/app.css?v=%s">
 <link rel="stylesheet" href="/assets/static.css?v=%s">
+<link rel="stylesheet" href="/assets/ui.css?v=%s">
 </head>
 <body class="static-body" data-site="%s" data-lang="%s">
 """ % (
@@ -161,34 +203,36 @@ def head_html(site_key, lang, path, title, description, extra_head="", og_type="
         og_type, esc(full_title), esc(description), esc(canonical),
         "en_US" if lang == "en" else "zh_CN", "zh_CN" if lang == "en" else "en_US",
         og_image, extra_head,
-        BUILD_ID, BUILD_ID, esc(site_key), "en" if lang == "en" else "zh",
+        BUILD_ID, BUILD_ID, BUILD_ID, esc(site_key), "en" if lang == "en" else "zh",
     )
 
 
-def header_html(site_key, lang, path):
+def header_block(site_key, lang, path):
     meta = site_meta(site_key)
-    name = meta["en"] if lang == "en" else meta["zh"]
     tagline = meta["tagline_en"] if lang == "en" else meta["tagline_zh"]
     other = counterpart(path, lang)
     lang_label = "中文" if lang == "en" else "EN"
     lang_aria = "Switch to Chinese" if lang == "en" else "切换到英文"
     home = origin(site_key) + ("/en/" if lang == "en" else "/")
-    return """<div class="s-shell">
-<header class="appbar s-appbar">
-<a class="brand" href="%s">%s<span class="wm"><span class="wm-lite">出</span><span class="wm-strong">尘</span><span class="wm-lite">入</span><span class="wm-strong">画</span></span><span class="wm-en">Frame &amp; Grain</span><span class="sub">%s</span></a>
+    return """<header class="appbar s-appbar">
+<a class="brand" href="%s" aria-label="%s">%s<span class="wm"><span class="wm-lite">出</span><span class="wm-strong">尘</span><span class="wm-lite">入</span><span class="wm-strong">画</span></span><span class="wm-en">Frame &amp; Grain</span><span class="sub">%s</span></a>
 <nav class="desknav" aria-label="%s">%s</nav>
 <div class="right">
-<a class="langbtn" href="%s" data-lang-link aria-label="%s">%s</a>
-<button class="iconbtn themebtn" type="button" data-themebtn aria-label="%s">%s%s</button>
+<a class="langbtn" href="%s" data-lang-link aria-label="%s" title="%s"><span class="langbtn-txt">%s</span></a>
+<button class="iconbtn themebtn" type="button" data-themebtn aria-label="%s" title="%s">%s%s</button>
 </div>
-</header>
-""" % (
-        esc(home), LEAF, esc(tagline),
+</header>""" % (
+        esc(home), esc(meta["en"] if lang == "en" else meta["zh"]), leaf_mark(site_key), esc(tagline),
         "Site navigation" if lang == "en" else "站内导航",
         nav_html(site_key, lang),
-        esc(other), esc(lang_aria), esc(lang_label),
+        esc(other), esc(lang_aria), esc(lang_aria), esc(lang_label),
+        "Switch theme" if lang == "en" else "切换明暗",
         "Switch theme" if lang == "en" else "切换明暗", SUN, MOON,
     )
+
+
+def header_html(site_key, lang, path):
+    return '<div class="s-shell">\n%s\n' % header_block(site_key, lang, path)
 
 
 def footer_html(site_key, lang):

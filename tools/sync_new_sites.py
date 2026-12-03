@@ -11,8 +11,8 @@ RELEASE = ROOT / "workspace" / "release"
 TEMPLATE = ROOT / "repos" / "main" / ".github" / "workflows" / "pages.yml"
 SITES = ("painting", "photography", "ai", "aiera")
 DESC = {
-    "painting": ("学习绘画", "painting.chenhua.net"),
-    "photography": ("学习摄影", "photography.chenhua.net"),
+    "painting": ("学画画", "painting.chenhua.net"),
+    "photography": ("学拍照", "photography.chenhua.net"),
     "ai": ("AI 画图", "ai.chenhua.net"),
     "aiera": ("AI 影像库", "aiera.chenhua.net"),
 }

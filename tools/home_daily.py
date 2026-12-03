@@ -659,9 +659,9 @@ def home_paint(lang, records, images):
                        "".join(_card_html(x, "CHAPTER" if lang == "en" else "章节") for x in picks)))
     doors = _doors(lang, [
         ("paint", "绘画史", "Painting History", "章节、流派、艺术家与作品目录", "Chapters, movements, artists"),
-        ("painting", "学习绘画", "Learn Painting", "材料、技法与观看方法", "Materials, technique, looking"),
+        ("painting", "学画画", "Learn to Paint", "材料、技法与观看方法", "Materials, technique, looking"),
         ("photo", "摄影史", "Photography History", "时代、摄影家与展览", "Eras, photographers, exhibitions"),
-        ("photography", "学习摄影", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
+        ("photography", "学拍照", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
         ("main", "主站", "Main", "每日一图与历史上的今天", "Daily image and on this day"),
     ])
     hero = _hero_html(today, lang, "今日一画 · 编辑排期" if lang == "zh" else "PAINTING OF THE DAY",
@@ -719,10 +719,10 @@ def home_painting(lang, records, images, records_by_id):
                    esc("全部" if lang == "zh" else "All"),
                    "".join(_card_html(x, "TECHNIQUE" if lang == "en" else "技法") for x in picks)))
     doors = _doors(lang, [
-        ("painting", "学习绘画", "Learn Painting", "技法、阅读与对话", "Technique, readings, dialogues"),
+        ("painting", "学画画", "Learn to Paint", "技法、阅读与对话", "Technique, readings, dialogues"),
         ("paint", "绘画史", "Painting History", "章节、流派与艺术家", "Chapters, movements, artists"),
         ("photo", "摄影史", "Photography History", "时代、摄影家与展览", "Eras, photographers, exhibitions"),
-        ("photography", "学习摄影", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
+        ("photography", "学拍照", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
         ("main", "主站", "Main", "每日一图与历史上的今天", "Daily image and on this day"),
     ])
     hero = _hero_html(item, lang, "今日技法 · 一天一则" if lang == "zh" else "TECHNIQUE OF THE DAY",
@@ -804,10 +804,10 @@ def home_photo(lang, records, images):
                        "".join(_card_html(x, "PHOTOGRAPH" if lang == "en" else "照片") for x in picks)))
     doors = _doors(lang, [
         ("photo", "摄影史", "Photography History", "时代、摄影家与展览", "Eras, photographers, exhibitions"),
-        ("photography", "学习摄影", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
+        ("photography", "学拍照", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
         ("main", "主站", "Main", "每日一图与历史上的今天", "Daily image and on this day"),
         ("paint", "绘画史", "Painting History", "章节、流派与艺术家", "Chapters, movements, artists"),
-        ("painting", "学习绘画", "Learn Painting", "技法、阅读与对话", "Technique, readings, dialogues"),
+        ("painting", "学画画", "Learn to Paint", "技法、阅读与对话", "Technique, readings, dialogues"),
     ])
     kicker = ("历史上的今天" if same_day else "今日一影") if lang == "zh" else (
         "ON THIS DAY" if same_day else "PHOTOGRAPH OF THE DAY")
@@ -870,11 +870,11 @@ def home_photography(lang, records, images):
                    esc("全部" if lang == "zh" else "All"),
                    "".join(_card_html(x, "PROCESS" if lang == "en" else "工艺") for x in picks)))
     doors = _doors(lang, [
-        ("photography", "学习摄影", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
+        ("photography", "学拍照", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
         ("photo", "摄影史", "Photography History", "时代、摄影家与展览", "Eras, photographers, exhibitions"),
         ("main", "主站", "Main", "每日一图与历史上的今天", "Daily image and on this day"),
         ("paint", "绘画史", "Painting History", "章节、流派与艺术家", "Chapters, movements, artists"),
-        ("painting", "学习绘画", "Learn Painting", "技法、阅读与对话", "Technique, readings, dialogues"),
+        ("painting", "学画画", "Learn to Paint", "技法、阅读与对话", "Technique, readings, dialogues"),
     ])
     hero = _hero_html(item, lang, "今日工艺 · 一天一种" if lang == "zh" else "PROCESS OF THE DAY",
                       "读这道工艺" if lang == "zh" else "Read the process",
@@ -960,9 +960,9 @@ def home_main(lang, records, images):
                        _strip_html(group["items"])))
     doors = _doors(lang, [
         ("paint", "绘画史", "Painting History", "章节、流派、艺术家与作品目录", "Chapters, movements, artists"),
-        ("painting", "学习绘画", "Learn Painting", "材料、技法与观看方法", "Materials, technique, looking"),
+        ("painting", "学画画", "Learn to Paint", "材料、技法与观看方法", "Materials, technique, looking"),
         ("photo", "摄影史", "Photography History", "时代、摄影家与展览", "Eras, photographers, exhibitions"),
-        ("photography", "学习摄影", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
+        ("photography", "学拍照", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
         ("main", "主站", "Main", "历史上的今天与每日一图", "On this day and the daily image"),
     ])
     hero = _hero_html(day, lang, "历史上的今天 · ON THIS DAY" if lang == "zh" else "ON THIS DAY",

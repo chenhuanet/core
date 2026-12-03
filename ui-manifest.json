@@ -1,5 +1,5 @@
 {
- "version": "v3.2",
+ "version": "v3.3",
  "build_id": "20261202n",
  "nav": [
   {
@@ -16,8 +16,8 @@
   },
   {
    "key": "painting",
-   "zh": "学习绘画",
-   "en": "Learn Painting",
+   "zh": "学画画",
+   "en": "Learn to Paint",
    "url": "https://painting.chenhua.net/"
   },
   {
@@ -28,7 +28,7 @@
   },
   {
    "key": "photography",
-   "zh": "学习摄影",
+   "zh": "学拍照",
    "en": "Learn Photography",
    "url": "https://photography.chenhua.net/"
   },
@@ -66,8 +66,8 @@
   },
   {
    "key": "painting",
-   "zh": "学习绘画",
-   "en": "Learn Painting",
+   "zh": "学画画",
+   "en": "Learn to Paint",
    "url": "https://painting.chenhua.net/"
   },
   {
@@ -78,7 +78,7 @@
   },
   {
    "key": "photography",
-   "zh": "学习摄影",
+   "zh": "学拍照",
    "en": "Learn Photography",
    "url": "https://photography.chenhua.net/"
   },
@@ -104,51 +104,59 @@
  "tabbar": [
   {
    "key": "main",
-   "zh": "主站",
+   "zh": "首页",
    "en": "Home",
-   "url": "https://chenhua.net/"
+   "url": "https://chenhua.net/",
+   "icon": "home"
   },
   {
    "key": "paint",
    "zh": "绘画史",
    "en": "Painting",
-   "url": "https://paint.chenhua.net/"
+   "url": "https://paint.chenhua.net/",
+   "icon": "frame"
   },
   {
    "key": "painting",
-   "zh": "学习绘画",
+   "zh": "学画画",
    "en": "Learn",
-   "url": "https://painting.chenhua.net/"
+   "url": "https://painting.chenhua.net/",
+   "icon": "brush"
   },
   {
    "key": "photo",
    "zh": "摄影史",
-   "en": "Photo Hist.",
-   "url": "https://photo.chenhua.net/"
+   "en": "Photo",
+   "url": "https://photo.chenhua.net/",
+   "icon": "camera"
   },
   {
    "key": "photography",
-   "zh": "学习摄影",
-   "en": "Photo Learn",
-   "url": "https://photography.chenhua.net/"
+   "zh": "学拍照",
+   "en": "Shoot",
+   "url": "https://photography.chenhua.net/",
+   "icon": "aperture"
   },
   {
    "key": "ai",
    "zh": "AI 画图",
    "en": "AI",
-   "url": "https://ai.chenhua.net/"
+   "url": "https://ai.chenhua.net/",
+   "icon": "sparkles"
   },
   {
    "key": "images",
    "zh": "图片库",
    "en": "Images",
-   "url": "https://chenhua.net/images/"
+   "url": "https://chenhua.net/images/",
+   "icon": "images"
   },
   {
    "key": "directory",
    "zh": "导航",
-   "en": "Directory",
-   "url": "https://netcn.org/"
+   "en": "Sites",
+   "url": "https://netcn.org/",
+   "icon": "compass"
   }
  ],
  "sites": {
@@ -167,8 +175,8 @@
    "domain": "paint.chenhua.net"
   },
   "painting": {
-   "zh": "学习绘画",
-   "en": "Learn Painting",
+   "zh": "学画画",
+   "en": "Learn to Paint",
    "tagline_zh": "材料、技法与观看",
    "tagline_en": "Materials, craft and looking",
    "domain": "painting.chenhua.net"
@@ -181,7 +189,7 @@
    "domain": "photo.chenhua.net"
   },
   "photography": {
-   "zh": "学习摄影",
+   "zh": "学拍照",
    "en": "Learn Photography",
    "tagline_zh": "工艺、曝光与色彩",
    "tagline_en": "Process, exposure and colour",
@@ -232,6 +240,7 @@
  },
  "assets": [
   "assets/app.css",
+  "assets/ui.css",
   "assets/site.js",
   "assets/leaf/favicon.svg",
   "static/static.css",
