@@ -113,6 +113,8 @@ html[data-theme="light"]{
 }
 html[data-lang="en"] .langbtn-txt{font-size:9px;letter-spacing:0}
 .iconbtn.themebtn svg{width:15px;height:15px;display:block;margin:0}
+html[data-theme="dark"] .iconbtn.themebtn svg.icon-sun{display:none}
+html[data-theme="light"] .iconbtn.themebtn svg.icon-moon{display:none}
 .iconbtn.themebtn .icon-sun{transform:translateY(-.2px)}
 .iconbtn.themebtn .icon-moon{transform:translateY(.3px)}
 

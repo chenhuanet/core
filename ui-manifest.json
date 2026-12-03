@@ -1,6 +1,6 @@
 {
  "version": "v3.4",
- "build_id": "20261203d",
+ "build_id": "20261203e",
  "nav": [
   {
    "key": "main",
@@ -9,10 +9,10 @@
    "url": "https://chenhua.net/"
   },
   {
-   "key": "paint",
-   "zh": "绘画史",
-   "en": "Painting History",
-   "url": "https://paint.chenhua.net/"
+   "key": "ai",
+   "zh": "AI 画图",
+   "en": "AI Images",
+   "url": "https://ai.chenhua.net/"
   },
   {
    "key": "painting",
@@ -21,10 +21,10 @@
    "url": "https://painting.chenhua.net/"
   },
   {
-   "key": "photo",
-   "zh": "摄影史",
-   "en": "Photography History",
-   "url": "https://photo.chenhua.net/"
+   "key": "paint",
+   "zh": "绘画史",
+   "en": "Painting History",
+   "url": "https://paint.chenhua.net/"
   },
   {
    "key": "photography",
@@ -33,10 +33,10 @@
    "url": "https://photography.chenhua.net/"
   },
   {
-   "key": "ai",
-   "zh": "AI 画图",
-   "en": "AI Images",
-   "url": "https://ai.chenhua.net/"
+   "key": "photo",
+   "zh": "摄影史",
+   "en": "Photography History",
+   "url": "https://photo.chenhua.net/"
   },
   {
    "key": "images",
@@ -59,10 +59,10 @@
    "url": "https://chenhua.net/"
   },
   {
-   "key": "paint",
-   "zh": "绘画史",
-   "en": "Painting History",
-   "url": "https://paint.chenhua.net/"
+   "key": "ai",
+   "zh": "AI 画图",
+   "en": "AI Images",
+   "url": "https://ai.chenhua.net/"
   },
   {
    "key": "painting",
@@ -71,10 +71,10 @@
    "url": "https://painting.chenhua.net/"
   },
   {
-   "key": "photo",
-   "zh": "摄影史",
-   "en": "Photography History",
-   "url": "https://photo.chenhua.net/"
+   "key": "paint",
+   "zh": "绘画史",
+   "en": "Painting History",
+   "url": "https://paint.chenhua.net/"
   },
   {
    "key": "photography",
@@ -83,10 +83,10 @@
    "url": "https://photography.chenhua.net/"
   },
   {
-   "key": "ai",
-   "zh": "AI 画图",
-   "en": "AI Images",
-   "url": "https://ai.chenhua.net/"
+   "key": "photo",
+   "zh": "摄影史",
+   "en": "Photography History",
+   "url": "https://photo.chenhua.net/"
   },
   {
    "key": "images",
@@ -104,17 +104,17 @@
  "tabbar": [
   {
    "key": "main",
-   "zh": "首页",
-   "en": "Home",
+   "zh": "主站",
+   "en": "Main",
    "url": "https://chenhua.net/",
    "icon": "home"
   },
   {
-   "key": "paint",
-   "zh": "绘画史",
-   "en": "Painting",
-   "url": "https://paint.chenhua.net/",
-   "icon": "frame"
+   "key": "ai",
+   "zh": "AI 画图",
+   "en": "AI",
+   "url": "https://ai.chenhua.net/",
+   "icon": "sparkles"
   },
   {
    "key": "painting",
@@ -124,11 +124,11 @@
    "icon": "brush"
   },
   {
-   "key": "photo",
-   "zh": "摄影史",
-   "en": "Photo",
-   "url": "https://photo.chenhua.net/",
-   "icon": "camera"
+   "key": "paint",
+   "zh": "绘画史",
+   "en": "Painting",
+   "url": "https://paint.chenhua.net/",
+   "icon": "frame"
   },
   {
    "key": "photography",
@@ -138,11 +138,11 @@
    "icon": "aperture"
   },
   {
-   "key": "ai",
-   "zh": "AI 画图",
-   "en": "AI",
-   "url": "https://ai.chenhua.net/",
-   "icon": "sparkles"
+   "key": "photo",
+   "zh": "摄影史",
+   "en": "Photo",
+   "url": "https://photo.chenhua.net/",
+   "icon": "camera"
   },
   {
    "key": "images",
@@ -247,4 +247,3 @@
   "static/history.css"
  ]
 }
-

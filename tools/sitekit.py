@@ -140,12 +140,15 @@ def nav_href(item, lang):
     return urlunsplit((parts.scheme, parts.netloc, path, "", ""))
 
 
-def _active_key(site_key):
+def _active_key(site_key, path=""):
+    p = path or "/"
+    if site_key == "main" and (p.startswith("/images/") or p.startswith("/en/images/") or p in ("/images", "/en/images")):
+        return "images"
     return "images" if site_key in ("pre19century", "19century", "20century", "21century", "aiera") else site_key
 
 
-def nav_html(site_key, lang):
-    active = _active_key(site_key)
+def nav_html(site_key, lang, path=""):
+    active = _active_key(site_key, path)
     out = []
     for item in NAV:
         label = item["en"] if lang == "en" else item["zh"]
@@ -156,8 +159,8 @@ def nav_html(site_key, lang):
     return "".join(out)
 
 
-def footer_nav_html(site_key, lang):
-    active = _active_key(site_key)
+def footer_nav_html(site_key, lang, path=""):
+    active = _active_key(site_key, path)
     out = []
     for item in FOOTER:
         label = item["en"] if lang == "en" else item["zh"]
@@ -172,8 +175,8 @@ def _tab_icon(name):
     return '<span class="tab-ico" aria-hidden="true">%s</span>' % ICONS.get(name, ICONS["compass"])
 
 
-def tabbar_html(site_key, lang):
-    active = _active_key(site_key)
+def tabbar_html(site_key, lang, path=""):
+    active = _active_key(site_key, path)
     out = []
     for item in TABBAR:
         label = item["en"] if lang == "en" else item["zh"]
@@ -254,7 +257,7 @@ def header_block(site_key, lang, path):
 </header>""" % (
         esc(home), esc(meta["en"] if lang == "en" else meta["zh"]), leaf_mark(site_key), esc(tagline),
         "Site navigation" if lang == "en" else "站内导航",
-        nav_html(site_key, lang),
+        nav_html(site_key, lang, path),
         esc(other), esc(lang_aria), esc(lang_aria), esc(lang_label),
         "Switch theme" if lang == "en" else "切换明暗",
         "Switch theme" if lang == "en" else "切换明暗", SUN, MOON,
@@ -265,7 +268,7 @@ def header_html(site_key, lang, path):
     return '<div class="s-shell">\n%s\n' % header_block(site_key, lang, path)
 
 
-def footer_html(site_key, lang):
+def footer_html(site_key, lang, path=""):
     year = "2026"
     brand = "Frame &amp; Grain" if lang == "en" else "尘画"
     legal = "/en/legal/" if lang == "en" else "/legal/"
@@ -281,10 +284,10 @@ def footer_html(site_key, lang):
 """ % (
         year, brand,
         "Site navigation" if lang == "en" else "站内导航",
-        footer_nav_html(site_key, lang),
+        footer_nav_html(site_key, lang, path),
         legal, "Disclaimer" if lang == "en" else "免责条款",
         "Mobile navigation" if lang == "en" else "移动导航",
-        tabbar_html(site_key, lang), BUILD_ID,
+        tabbar_html(site_key, lang, path), BUILD_ID,
     )
 
 
@@ -292,7 +295,7 @@ def page(site_key, lang, path, title, description, body, extra_head="", og_type=
     return to_simplified(head_html(site_key, lang, path, title, description, extra_head, og_type, image)
                          + header_html(site_key, lang, path)
                          + body
-                         + footer_html(site_key, lang))
+                         + footer_html(site_key, lang, path))
 
 
 INLINE_BOLD = re.compile(r"\*\*(.+?)\*\*")
