@@ -63,7 +63,7 @@ def main():
             "assets": assets,
         }
     manifest = {
-        "version": "v3.3",
+        "version": "v3.4",
         "build_id": K.BUILD_ID,
         "ui_manifest_hash": sha(K.CORE / "ui-manifest.json"),
         "sites": sites,
