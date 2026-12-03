@@ -25,7 +25,6 @@ PAINT = ROOT / "repos" / "painting-history-and-craft"
 PHOTO = ROOT / "repos" / "photography-history-and-craft"
 AI = ROOT / "repos" / "ai-image-generation-guide"
 CORE = ROOT / "repos" / "core"
-LEGACY_MOVEMENT = ROOT / "repos" / "photo" / "history" / "movement"
 
 RECORD_SITES = ("pre19century", "19century", "20century", "21century", "aiera")
 CONTENT_SITES = ("main", "paint", "painting", "photo", "photography", "ai")
@@ -1719,59 +1718,6 @@ def story_page(story, lang, records_by_id):
                K.esc(subtitle), (" · " + K.esc(place)) if place else "", fig, "".join(parts)))
     desc = subtitle if len(subtitle) >= 20 else title
     return K.page("photo", lang, path, title, desc, body, og_type="article", image=image)
-
-
-def build_legacy_movement_pages():
-    """Keep the 21 pre-existing /history/movement/<id>/ URLs as full-shell redirects.
-
-    The release audit requires the normal app shell, one H1, canonical and
-    hreflang on every page, so a thin redirect is not allowed. These pages are
-    noindex, canonical to the legacy URL, and immediately refresh to the current
-    movement page.
-    """
-    if not LEGACY_MOVEMENT.exists():
-        return 0
-    ids = sorted(p.name for p in LEGACY_MOVEMENT.iterdir() if p.is_dir())
-    count = 0
-    for mid in ids:
-        md = PHOTO / "history" / "movements" / (mid + ".md")
-        if not md.exists():
-            continue
-        meta, _ = K.read_md(md)
-        tz = K.pick(meta, "title", "zh", mid)
-        te = K.pick(meta, "title", "en", mid)
-        for lang in ("zh", "en"):
-            legacy = "/history/movement/%s/" % mid
-            new = "/history/movements/%s.html" % mid
-            target = K.page_url("photo", new, lang)
-            title = ("已迁移：%s" if lang == "zh" else "Moved: %s") % (tz if lang == "zh" else te)
-            desc = ("本页是旧地址，已迁移到新的摄影史流派页。" if lang == "zh"
-                    else "This is the old address; the page has moved to the current photography movement page.")
-            lead = ("《%s》现在位于新的流派页。" % tz) if lang == "zh" else ("“%s” now lives at the current movement page." % te)
-            more = ("如果没有自动跳转，请点击上面的链接。" if lang == "zh"
-                    else "If you are not redirected automatically, use the link above.")
-            body = (
-                '<main class="s-main"><div class="s-kicker">%s</div>'
-                '<h1 class="s-title">%s</h1><p class="s-lede">%s</p>'
-                '<p class="s-note"><a href="%s">%s</a></p>'
-                '<p class="s-note">%s</p></main>'
-                % ("旧地址" if lang == "zh" else "Old address",
-                   "已迁移" if lang == "zh" else "This page has moved",
-                   lead, target,
-                   "前往新页面" if lang == "zh" else "Go to the current page",
-                   more)
-            )
-            extra = ('<meta http-equiv="refresh" content="0;url=%s">'
-                     '<meta name="robots" content="noindex,follow">' % K.esc(target))
-            html = K.page("photo", lang, legacy, title, desc, body, extra_head=extra)
-            rel = legacy.lstrip("/")
-            if lang == "en":
-                rel = "en/" + rel
-            out = RELEASE / "photo" / rel / "index.html"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(html, encoding="utf-8")
-            count += 1
-    return count
 
 
 def build_stories(records):
