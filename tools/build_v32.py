@@ -883,7 +883,7 @@ def build_ai_site():
                    "进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"))
         files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
             "ai", lang, "/", title, desc, body,
-            extra_head='<link rel="stylesheet" href="/assets/home.css">')
+            extra_head='<link rel="stylesheet" href="/assets/home.css?v=%s">' % K.BUILD_ID)
 
         for section, items, zh, en in (
                 ("methods", methods, "方法", "Methods"),
@@ -2063,7 +2063,7 @@ def main():
             "按世纪与来源进入五个影像库；每个入口以一张当日选取的代表作品为封面，先看图像，再读记录。"
             if lang == "zh" else
             "Enter five image libraries by century or source; each door opens with a representative work selected for the day. Look first, then read the record.",
-            body, extra_head='<link rel="stylesheet" href="/assets/home.css">')
+            body, extra_head='<link rel="stylesheet" href="/assets/home.css?v=%s">' % K.BUILD_ID)
     finish_site("main", files, ["/", "/images/"] + today_paths)
 
     # merge photo links paths into photo sitemap by regenerating
