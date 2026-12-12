@@ -175,14 +175,16 @@ def clean_body_text(body):
         text = re.sub(r"\s+", " ", text).strip()
     markers = ("Unknown author", "derivative work", "Photographe", "Fonction ind",
                "Flickr:", "http://", "https://", ".jpg", "www.")
-    if not any(m in text for m in markers):
+    # Word-boundary match: substring hits false-positive on ordinary English words
+    # containing a noise fragment (e.g. "Photographers" contains "Photographe").
+    if not any(re.search(re.escape(m) + r"\b", text) for m in markers):
         return text
     if "；来源：" in text:
         head, rest = text.split("；来源：", 1)
         first = head.split("。", 1)[0].strip()
         if first:
             return first.rstrip("。；， ") + "。来源：" + rest
-    text = re.sub(r"[^.]*?(?:Flickr:|Photographe|photographe|derivative work|Unknown author|Fonction ind)[^.]*?\.\s*", "", text)
+    text = re.sub(r"[^.]*?(?:Flickr:|Photographe\b|photographe\b|derivative work\b|Unknown author\b|Fonction ind\b)[^.]*?\.\s*", "", text)
     return re.sub(r"\s{2,}", " ", text).strip()
 
 
@@ -674,7 +676,10 @@ def record_note(meta, lang):
         note = tr.get("note") or meta.get("note_en") or meta.get("description_en") or ""
         noise = ("Unknown author", "derivative work", "Photographe", "Fonction ind",
                  "Flickr:", "http://", "https://", ".jpg", "www.")
-        if any(m in note for m in noise):
+        # Word-boundary match: plain substring hits false-positive on ordinary English
+        # words that merely contain a noise fragment (e.g. "Photographers" contains
+        # "Photographe"). Require the fragment to end at a word boundary.
+        if any(re.search(re.escape(m) + r"\b", note) for m in noise):
             bits = []
             title = clean_title(meta.get("title_en") or meta.get("title") or "")
             year = year_of(meta)
@@ -1317,8 +1322,14 @@ def record_meta_rows(rec, lang):
         add("年代", "Date", K.pick(m, "date_label", lang) or year_of(m))
         add("地域", "Region", K.pick(m, "region", lang))
         add("许可", "Licence", m.get("license"))
-        add("权利状态", "Rights", m.get("rights_status"))
+        add("权利状态", "Rights", RIGHTS_ZH_NOTE.get(str(m.get("rights_status")), m.get("rights_status")))
     return rows
+
+
+# rights_status 枚举的中文解释性标注（合规清单 P1：NKCR 需标注"来源声明、非许可"）
+RIGHTS_ZH_NOTE = {
+    "NKCR": "NKCR（来源声明，非许可）",
+}
 
 
 def date_en(meta):
