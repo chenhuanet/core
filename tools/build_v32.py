@@ -75,6 +75,133 @@ def load_images():
 IMAGES = load_images()
 
 
+CREATOR_UNKNOWN = "作者不详（源站未著录）"
+
+CREATOR_MAP = {
+    "john oxley library": "State Library of Queensland",
+    "société industrielle de photographie": "Société Industrielle de Photographie",
+    "agence de presse meurisse": "Agence de presse Meurisse",
+    "white house": "White House Photographic Office",
+    "reagan": "White House Photographic Office",
+    "library of congress": "Library of Congress",
+    "national archives": "U.S. National Archives",
+    "nasa": "NASA",
+    "u.s. navy": "U.S. Navy",
+    "us navy": "U.S. Navy",
+    "u.s. air force": "U.S. Air Force",
+    "u.s. army": "U.S. Army",
+    "metropolitan transportation authority": "MTA New York",
+    "national weather service": "National Weather Service",
+    "bureau of reclamation": "Bureau of Reclamation",
+    "ministry of information": "Ministry of Information Photo Division",
+    "war office": "War Office, UK",
+    "department of state": "U.S. Department of State",
+    "united states. army. signal corps": "U.S. Army Signal Corps",
+    "combined joint task force": "Combined Joint Task Force",
+    "event horizon telescope": "Event Horizon Telescope",
+    "20th century fox": "20th Century Fox",
+    "columbia pictures": "Columbia Pictures",
+    "directed by stanley kubrick": "Stanley Kubrick / Columbia Pictures",
+    "artificial intelligence": "AI-generated image",
+    "official u.s. navy page": "U.S. Navy",
+    "korea.net": "Korea.net",
+    "ministère du commerce": "Government of France",
+    "ministere du commerce": "Government of France",
+    "gobierno de la ciudad": "Government of Buenos Aires",
+    "featherweight.wx": "NOAA / National Weather Service",
+    "nws forecast": "National Weather Service",
+    "danilo borges": "Danilo Borges",
+    "master sgt. mark c. olsen": "Mark C. Olsen / U.S. Air Force",
+    "u.s. coast guard": "U.S. Coast Guard",
+    "post of the soviet union": "Soviet Union Post",
+    "official press photographer": "Tunisian Ministry of Information",
+    "bethesda, md": "U.S. National Library of Medicine",
+    "website layout: valve": "Valve Corporation / Maddy Makes Games",
+    "image iss": "NASA",
+    "astronaut photograph": "NASA",
+    "marco polo": "Marco Polo / Christopher Columbus",
+    "hiram bingham": "Hiram Bingham III",
+    "photographer-otto": "Otto C. Perry",
+    "chief photographer's mate": "Robert F. Sargent / U.S. Coast Guard",
+}
+
+
+def clean_creator(value):
+    """Keep the public credit line short and human-readable.
+
+    Source pages often paste a whole caption, licence notice or uploader
+    history into the creator field. The page should show a name, not that
+    block; if no reliable name survives, say so explicitly.
+    """
+    s = str(value or "").replace("\r", "").strip()
+    if not s:
+        return ""
+    low = s.lower()
+    if any(x in low for x in (
+        "unknown", "unclear", "anonymous", "no machine-readable",
+        "item is held", "this file", "book edited", "miscellaneous items",
+        "series:", "from an album", "title insurance", "african american photographs",
+        "please complete author", "related names", "path data",
+    )):
+        return CREATOR_UNKNOWN
+    for key, name in CREATOR_MAP.items():
+        if key in low:
+            return name
+    s = re.sub(r"^(?:attribué à|attribue a|by|photo by)\s+", "", s, flags=re.I)
+    s = re.split(
+        r"\s*(?:[.;]\s*)?(?:photographe|photographer|fonction|auteur|"
+        r"photo dept|official photographer|staff photographer)\b",
+        s, flags=re.I,
+    )[0]
+    s = re.split(r"\s*[;|]\s*", s)[0]
+    s = re.sub(r"\s*\([^)]*\)\s*", " ", s)
+    s = s.strip(" .,-")
+    s = re.sub(r"\s+", " ", s)
+    if len(s) > 48:
+        return CREATOR_UNKNOWN
+    return s or CREATOR_UNKNOWN
+
+
+def clean_body_text(body):
+    """Remove pasted uploader/licence blocks from auto-generated record notes."""
+    text = str(body or "")
+    text = text.replace("***", "·").replace("。。", "。").replace("，，", "，").replace("；；", "；").replace("、、", "、")
+    if ".mw-parser-output" in text:
+        text = re.sub(r"\.mw-parser-output[^{}]*\{[^{}]*\}", " ", text)
+        text = re.sub(r"(?:body|html)\.[^{}]*\{[^{}]*\}", " ", text)
+        text = re.sub(r"\{[^{}]*\}", " ", text)
+        text = re.sub(r"@media[^{]*\{?", " ", text)
+        text = re.sub(r"body\.skin--responsive\s*", " ", text)
+        text = re.sub(r"\s+", " ", text).strip()
+    markers = ("Unknown author", "derivative work", "Photographe", "Fonction ind",
+               "Flickr:", "http://", "https://", ".jpg", "www.")
+    if not any(m in text for m in markers):
+        return text
+    if "；来源：" in text:
+        head, rest = text.split("；来源：", 1)
+        first = head.split("。", 1)[0].strip()
+        if first:
+            return first.rstrip("。；， ") + "。来源：" + rest
+    text = re.sub(r"[^.]*?(?:Flickr:|Photographe|photographe|derivative work|Unknown author|Fonction ind)[^.]*?\.\s*", "", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
+def clean_caption(caption):
+    """Drop a pasted credit block from a figure caption, keep the title/date."""
+    text = str(caption or "").strip().replace("***", "·")
+    markers = ("Unknown author", "derivative work", "Photographe", "Fonction ind",
+               "Flickr:", "http://", "https://", ".jpg", "www.")
+    if not any(m in text for m in markers):
+        return text
+    for mark in ("《", "“"):
+        if mark in text:
+            return text[text.index(mark):].lstrip("《“ ")
+    m = re.search(r"(?<!\d)(1[5-9]\d{2}|20\d{2})(?!\d)", text)
+    if m:
+        return text[m.start():].lstrip(" ,，")
+    return ""
+
+
 def load_records():
     records = []
     for repo, sub, coll in (
@@ -93,7 +220,9 @@ def load_records():
             meta, body = K.read_md(p)
             if not meta.get("id"):
                 continue
-            records.append({"meta": meta, "body": body.strip(), "collection": coll, "path": p})
+            meta["creator"] = clean_creator(meta.get("creator"))
+            meta["creator_en"] = clean_creator(meta.get("creator_en") or meta.get("creator"))
+            records.append({"meta": meta, "body": clean_body_text(body.strip()), "collection": coll, "path": p})
     return records
 
 
@@ -132,7 +261,12 @@ def record_path(rec):
 
 
 def image_url(rec, century=None):
-    rid = rec["meta"]["id"]
+    meta = rec["meta"]
+    if str(meta.get("image_suppressed") or "").lower() in ("1", "true", "yes"):
+        return "", ""
+    if str(meta.get("commercial_ok") or "").lower() not in ("1", "true", "yes"):
+        return "", ""
+    rid = meta["id"]
     hit = IMAGES.get(rid)
     if hit:
         cent = hit.get("century") or century
@@ -149,7 +283,10 @@ def image_url(rec, century=None):
 
 
 def clean_title(text, limit=120):
-    text = str(text or "").strip()
+    text = str(text or "").replace("\r", "").strip()
+    text = text.split("\n", 1)[0].strip()
+    text = re.split(r"\.mw-parser-output", text, flags=re.I)[0].strip()
+    text = re.sub(r"\s+", " ", text).replace("***", "·")
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
@@ -165,12 +302,21 @@ EN_CREATOR = {
     "望月小太郎": "Mochizuki Kotaro",
     "瑞丽江的河水": "Ruili River",
     "Mainly based on 徐光啟's 《崇禎曆書》 (late Ming Dynasty)": "Mainly based on Xu Guangqi's Chongzhen Lishu (late Ming)",
+    "Mainly based on 徐光啟's 《崇禎曆書》": "Mainly based on Xu Guangqi's Chongzhen Lishu",
     "富山県内務部第四課": "Toyama Prefecture, Interior Department, Fourth Section",
     "小川一真": "Ogawa Kazumasa",
     "投稿者がスキャン": "Uploader's scan",
     "毎日新聞社「日本の肖像」・「毎日グラフ」1950年6月10日号": "Mainichi Shimbun, Nihon no Shozo / Mainichi Graph, 10 June 1950",
     "文藝春秋": "Bungeishunju",
     "首相官邸ホームページ": "Prime Minister's Office website",
+    "Taak（原上传者）": "Taak (original uploader)",
+    "Flickr 用户": "Flickr user",
+    "Flickr 用户 libertinus": "Flickr user libertinus",
+    "Flickr 用户 wolfgangstaudt": "Flickr user wolfgangstaudt",
+    "冰岛大学地球科学研究所；衍生处理：Rémih": "Institute of Earth Sciences, University of Iceland; derivative processing: Rémih",
+    "양동욱（Yang Dong-wook，韩国国防宣传媒体处官方摄影师）": "Yang Dong-wook (official photographer, Defence Media Agency, Republic of Korea)",
+    "金琛玮": "Jin Chenwei",
+    "厄瓜多尔总统府": "Presidential Palace of Ecuador",
     "沈周": "Shen Zhou",
     "華喦": "Hua Yan",
     "丰斯·海恩斯布鲁克": "Fons Heijnsbroek",
@@ -291,12 +437,15 @@ EN_MEDIUM = {
     "蛋白印相": "albumen print",
     "明信片": "postcard",
     "彩色印刷": "colour print",
+    "彩色照片": "colour photograph",
     "银版": "daguerreotype",
     "盐纸": "salted paper print",
     "官方档案": "official archive",
     "纸品实物": "paper object",
     "印刷品": "printed matter",
     "立体照片": "stereograph",
+    "器物": "object",
+    "文书": "document",
     "版画": "print",
     "彩色石版画": "colour lithograph",
     "锡版": "tintype",
@@ -398,6 +547,16 @@ EN_LICENSE = {
     "Public Domain (美国政府作品)": "Public domain (U.S. Government work)",
 }
 
+# rights_status is a site-internal enum, not a licence name; translate the enum.
+EN_RIGHTS = {
+    "公有领域": "Public domain",
+    "PD": "Public domain",
+    "CC0": "CC0",
+    "CC 授权": "Creative Commons licence",
+    "CC-BY-SA": "CC BY-SA",
+    "NKCR": "No known copyright restrictions (source statement, not a licence)",
+}
+
 EN_MOVEMENT = {
     "文艺复兴版画": "Renaissance printmaking",
     "印象主义": "Impressionism",
@@ -430,6 +589,8 @@ EN_MOVEMENT = {
     "波普艺术": "Pop art",
     "极简主义": "Minimalism",
     "观念艺术": "Conceptual art",
+    "唯美主义": "Aestheticism",
+    "精确主义": "Precisionism",
 }
 
 EN_HOLDING = {
@@ -441,46 +602,91 @@ EN_HOLDING = {
 
 
 def meta_en(meta, key):
-    """Return one catalogue field in English, preferring an explicit *_en value."""
+    """Return one catalogue field in English, preferring an explicit *_en value.
+
+    Two data-layer quirks force the fallback:
+    - clean_creator() normalises unknown/long credits to CREATOR_UNKNOWN (Chinese)
+      and load_records() copies that into creator_en;
+    - many painting records carry a Chinese value in movement_en / dimensions_en.
+    So whenever the explicit *_en value is itself a known Chinese label (or still
+    contains CJK while a mapping exists), fall through to the mapping instead of
+    handing Chinese back to an English page.
+    """
     explicit = meta.get(key + "_en")
     if explicit not in (None, ""):
+        mapped = _EN_FALLBACK.get(key)
+        if mapped is not None and str(explicit) in mapped:
+            return mapped[str(explicit)]
+        if mapped is None and key == "dimensions" and re.search(r"[\u4e00-\u9fff]", str(explicit)):
+            return _en_dimensions(str(explicit))
         return explicit
     value = meta.get(key)
     if value in (None, ""):
         return ""
-    if key == "creator":
-        return EN_CREATOR.get(str(value), value)
-    if key == "medium":
-        return EN_MEDIUM.get(str(value), value)
-    if key == "region":
-        return EN_REGION.get(str(value), value)
-    if key == "source_short":
-        return EN_SOURCE.get(str(value), meta.get("source") or value)
-    if key == "license":
-        return EN_LICENSE.get(str(value), value)
-    if key == "holding":
-        return EN_HOLDING.get(str(value), EN_SOURCE.get(str(value), value))
-    if key == "movement":
-        return EN_MOVEMENT.get(str(value), value)
+    mapped = _EN_FALLBACK.get(key)
+    if mapped is not None:
+        return mapped.get(str(value), value)
     if key == "dimensions":
-        text = str(value).replace("厘米", "cm").replace("公分", "cm")
-        text = text.replace("尺寸依馆藏著录", "Dimensions not recorded")
-        text = text.replace("（图像）", " (image)").replace("（纸张）", " (sheet)")
-        return text
+        return _en_dimensions(str(value))
     return value
+
+
+# key -> mapping used by meta_en when the explicit *_en value is still Chinese.
+_EN_FALLBACK = {
+    "creator": EN_CREATOR,
+    "medium": EN_MEDIUM,
+    "region": EN_REGION,
+    "source_short": EN_SOURCE,
+    "license": EN_LICENSE,
+    "rights_status": EN_RIGHTS,
+    "holding": EN_HOLDING,
+    "movement": EN_MOVEMENT,
+}
+
+
+def _en_dimensions(text):
+    text = str(text).replace("厘米", "cm").replace("公分", "cm")
+    text = text.replace("尺寸依馆藏著录", "Dimensions not recorded")
+    text = text.replace("未著录", "Not recorded")
+    text = text.replace("（图像）", " (image)").replace("（纸张）", " (sheet)")
+    return text
 
 
 def record_title(meta, lang):
     if lang == "en":
         tr = EN_RECORDS.get(meta.get("id"), {})
-        return clean_title(tr.get("title") or meta.get("title_en") or meta.get("title") or meta.get("id", ""))
-    return clean_title(K.pick(meta, "title", "zh", meta.get("id", "")))
+        title = clean_title(tr.get("title") or meta.get("title_en") or meta.get("title") or meta.get("id", ""))
+        suffix = "related historical image"
+    else:
+        title = clean_title(K.pick(meta, "title", "zh", meta.get("id", "")))
+        suffix = "相关历史影像"
+    if str(meta.get("id", "")).startswith("today-"):
+        m = re.search(r"\s*[·•]\s*(?:影像|Image)\s*\d+\s*$", title, re.I)
+        if m:
+            topic = title[:m.start()].strip(" ·•")
+            return f"{topic}：{suffix}" if lang != "en" else f"{topic}: {suffix}"
+    return title
 
 
 def record_note(meta, lang):
     if lang == "en":
         tr = EN_RECORDS.get(meta.get("id"), {})
-        return tr.get("note") or meta.get("note_en") or meta.get("description_en") or ""
+        note = tr.get("note") or meta.get("note_en") or meta.get("description_en") or ""
+        noise = ("Unknown author", "derivative work", "Photographe", "Fonction ind",
+                 "Flickr:", "http://", "https://", ".jpg", "www.")
+        if any(m in note for m in noise):
+            bits = []
+            title = clean_title(meta.get("title_en") or meta.get("title") or "")
+            year = year_of(meta)
+            if title:
+                bits.append("%s%s." % (title, (", %s" % year) if year else ""))
+            for label, value in (("Medium", meta_en(meta, "medium")),
+                                 ("Source", meta_en(meta, "source_short")),
+                                 ("Licence", meta_en(meta, "license"))):
+                if value:
+                    bits.append("%s: %s." % (label, value))
+            return " ".join(bits)
+        return clean_body_text(note)
     return ""
 
 
@@ -769,6 +975,9 @@ def ai_meta_rows(meta, lang, series_names=None):
     add("许可", "Licence", "license")
     add("可复现性", "Reproducibility", "reproducibility")
     add("权利状态", "Rights", "rights_status")
+    # rights_status is an enum; translate it on English pages too.
+    rows = [(zh, en, EN_RIGHTS.get(str(v), v) if (lang == "en" and zh == "权利状态") else v)
+            for zh, en, v in rows]
     out = []
     for zh, en, v in rows:
         if zh == "系列" and series_names and v in series_names:
@@ -801,11 +1010,11 @@ def ai_image_jsonld(meta, lang, path):
         "mainEntityOfPage": K.page_url("aiera", path, lang),
         "datePublished": str(meta.get("created", "")),
         "encodingFormat": "image/jpeg",
-        "width": 1024,
-        "height": 1280,
+        "width": 1373,
+        "height": 1717,
         "creator": {"@type": "Organization", "name": "尘画 / Frame & Grain"},
         "creditText": "AI-generated image · Seedream · 尘画",
-        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "license": str(meta.get("license_url") or "https://creativecommons.org/licenses/by/4.0/"),
         "additionalProperty": [
             {"@type": "PropertyValue", "name": "model", "value": str(meta.get("model", ""))},
             {"@type": "PropertyValue", "name": "modelVersion", "value": str(meta.get("model_version", ""))},
@@ -1054,7 +1263,7 @@ def build_aiera_site():
             body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
                     '<p class="s-lede">%s</p>'
                     '<figure style="margin:0 0 24px"><img src="%s" alt="%s" loading="lazy" decoding="async" '
-                    'width="1024" height="1280" style="width:100%%;max-width:820px;border-radius:10px">'
+                    'width="1373" height="1717" style="width:auto;max-width:100%%;max-height:calc(100vh - 150px);display:block;margin:0 auto;border-radius:10px">'
                     '<figcaption class="s-note">%s</figcaption></figure>'
                     '<section class="s-note">%s</section>'
                     '<section class="s-note">%s</section>'
@@ -1097,7 +1306,7 @@ def record_meta_rows(rec, lang):
         add("年代", "Date", m.get("date_label_en") or (str(year_of(m)) if year_of(m) else ""))
         add("地域", "Region", meta_en(m, "region"))
         add("许可", "Licence", meta_en(m, "license"))
-        add("权利状态", "Rights", m.get("rights_status"))
+        add("权利状态", "Rights", meta_en(m, "rights_status"))
     else:
         add("作者", "Creator", K.pick(m, "creator", lang))
         add("流派", "Movement", K.pick(m, "movement", lang))
@@ -1163,7 +1372,7 @@ def record_page(rec, lang, all_records):
     else:
         desc = K.pick(meta, "date_label", lang) + " · " + K.pick(meta, "creator", lang)
     image, thumb = image_url(rec, century)
-    body_text = re.sub(r"!\[[^\]]*\]\([^)]+\)\s*", "", rec["body"]).strip()
+    body_text = re.sub(r"!\[.*?\]\([^)]*\)\s*", "", rec["body"], flags=re.S).strip()
     note = body_text if lang == "zh" else ""
     if lang == "en":
         title = record_title(meta, lang)
@@ -1183,6 +1392,10 @@ def record_page(rec, lang, all_records):
                   K.esc(" · ".join(str(x) for x in [meta_en(meta, "creator") if lang == "en" else K.pick(meta, "creator", lang),
                                                      meta_en(meta, "source_short") if lang == "en" else K.pick(meta, "source_short", lang),
                                                      meta_en(meta, "license") if lang == "en" else meta.get("license")] if x))))
+    elif IMAGES.get(meta["id"]) or meta.get("image") or meta.get("source_image"):
+        fig = '<p class="s-dek">%s</p>' % K.esc(
+            "Image withheld for licensing or compliance reasons; source and licence details are below."
+            if lang == "en" else "图片因授权或合规限制未展示；来源与许可信息见下方。")
     rows = "".join("<div><b>%s</b>%s</div>" % (K.esc(z if lang == "zh" else e), K.esc(v)) for z, e, v in record_meta_rows(rec, lang))
     actions = []
     if meta.get("page_url"):
@@ -1191,7 +1404,7 @@ def record_page(rec, lang, all_records):
     if meta.get("license_url"):
         actions.append('<a class="s-btn" href="%s" target="_blank" rel="noopener">%s</a>' % (
             K.esc(meta["license_url"]), "Licence deed ↗" if lang == "en" else "许可原文 ↗"))
-    if meta.get("source_url"):
+    if meta.get("source_url") and meta.get("source_url") != meta.get("page_url"):
         actions.append('<a class="s-btn" href="%s" target="_blank" rel="noopener">%s</a>' % (
             K.esc(meta["source_url"]), "Source ↗" if lang == "en" else "来源 ↗"))
     actions.append('<a class="s-btn gold" href="%s">%s</a>' % (
@@ -1423,12 +1636,12 @@ def figure_html(fig, lang):
     image, thumb = image_url(rec, century_of(rec["meta"]))
     if not image:
         return ""
-    caption = fig.get("caption_" + lang) or fig.get("caption_zh") or ""
+    caption = clean_caption(fig.get("caption_" + lang) or fig.get("caption_zh") or "")
     if lang == "en" and (not caption or re.search(r"[\u4e00-\u9fff]", caption)):
         cap_title = record_title(rec["meta"], "en")
         cap_creator = meta_en(rec["meta"], "creator")
         caption = ("%s, %s" % (cap_creator, cap_title)) if cap_creator else cap_title
-    credit = fig.get("credit_" + lang) or fig.get("credit") or ""
+    credit = clean_caption(fig.get("credit_" + lang) or fig.get("credit") or "")
     if lang == "en" and rec and (not credit or re.search(r"[\u4e00-\u9fff]", credit)):
         credit = rec["meta"].get("image_credit_en") or " · ".join(
             str(x) for x in [meta_en(rec["meta"], "source_short"), meta_en(rec["meta"], "license")] if x)
