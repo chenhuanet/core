@@ -671,7 +671,7 @@ def _strip_html(items):
 
 
 def _card_html(item, eyebrow):
-    pic = ('<div class="pic"><img src="%s" alt="%s" loading="eager" decoding="async"></div>'
+    pic = ('<div class="pic"><img src="%s" alt="%s" loading="lazy" decoding="async"></div>'
            % (esc(item.get("i") or ""), esc(item.get("t") or ""))) if item.get("i") else ""
     return ('<a class="hd-card" href="%s">%s<div class="body"><div class="eyebrow">%s</div>'
             '<h3>%s</h3><p>%s</p><div class="go">%s</div></div></a>'
