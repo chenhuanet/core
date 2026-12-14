@@ -366,11 +366,11 @@ def lang_section(body, lang):
 
 def read_md(path):
     import yaml
-    text = Path(path).read_text(encoding="utf-8")
-    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
-    if not m:
-        return {}, text
-    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+    text = Path(path).read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    if text.startswith("---\n") and "\n---" in text[4:]:
+        fm, body = text[4:].split("\n---", 1)
+        return yaml.safe_load(fm) or {}, body.lstrip("\n")
+    return {}, text
 
 
 def pick(meta, base, lang, default=""):

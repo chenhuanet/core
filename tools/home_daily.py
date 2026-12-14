@@ -19,6 +19,7 @@ PAINT = ROOT / "repos" / "painting-history-and-craft"
 PHOTO = ROOT / "repos" / "photography-history-and-craft"
 MAIN = ROOT / "repos" / "main"
 AI = ROOT / "repos" / "ai-image-generation-guide"
+STORY_COUNT = len(list((PHOTO / "stories").glob("*.md")))
 
 HOME_HEAD = '<link rel="stylesheet" href="/assets/home.css?v=%s">' % K.BUILD_ID
 
@@ -975,8 +976,8 @@ def home_photo(lang, records, images):
                       "每天都有一张照片。" if lang == "zh" else "A photograph every day.")
     bar = ('<div class="hd-bar"><span class="l"><span class="dot"></span>%s</span>'
            '<a href="https://chenhua.net%s/today/">%s →</a></div>'
-           % ("/en" if lang == "en" else "",
-              esc("380 篇影像档案 · 按日期排列" if lang == "zh" else "380 dossiers, ordered by date"),
+           % (esc("%d 篇影像档案 · 按日期排列" % STORY_COUNT if lang == "zh" else "%d dossiers, ordered by date" % STORY_COUNT),
+              "/en" if lang == "en" else "",
               esc("主站日历" if lang == "zh" else "Calendar on the main site")))
     data = {"days": days, "items": pool, "sets": {s["k"]: s["items"] for s in sets}}
     return _shell(lang, hero, "".join(secs), data, doors, bar), today.get("i") or ""
