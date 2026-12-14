@@ -911,9 +911,10 @@ AI_KB = {
     "agent": ("Agent 与工作流", "Agents"),
     "compliance": ("合规与法务", "Compliance"),
     "compare": ("对比", "Comparisons"),
+    "glossary": ("术语词典", "Glossary"),
 }
 AI_KB_ORDER = ["learn", "basics", "models", "tools", "deploy", "quantize",
-               "prompt", "align", "faults", "train", "agent", "compliance", "compare"]
+               "prompt", "align", "faults", "train", "agent", "compliance", "compare", "glossary"]
 AI_KB_KICKER = "知识库"
 
 
@@ -1057,6 +1058,30 @@ def ai_kb_card(section, meta, lang):
     zh, en = AI_KB[section]
     return ai_card(K.lang_path("/%s/%s.html" % (section, meta["id"]), lang),
                    ai_title(meta, lang), ai_dek(meta, lang), meta.get("image", ""))
+
+
+def ai_kb_hero(meta, lang):
+    """Render the hero figure for a knowledge-base article when meta has image fields.
+
+    meta.image: site-relative path (e.g. /assets/img/ai/diffusion-model.jpg)
+    meta.image_alt_zh/en, meta.image_credit_zh/en, meta.image_source (URL) optional.
+    Returns "" when no image is set.
+"""
+    image = meta.get("image")
+    if not image:
+        return ""
+    alt = K.pick(meta, "image_alt", lang, "") or ai_title(meta, lang)
+    credit = K.pick(meta, "image_credit", lang, "")
+    source = meta.get("image_source") or ""
+    cap_parts = [K.esc(alt)]
+    if credit:
+        cap_parts.append("· " + K.esc(credit))
+    if source:
+        cap_parts.append('· <a href="%s" rel="noopener" target="_blank">%s</a>'
+                         % (K.esc(source), "来源" if lang == "zh" else "Source"))
+    return ('<figure class="k-figure kb-hero"><img src="%s" alt="%s" loading="lazy" decoding="async">'
+            '<figcaption>%s</figcaption></figure>'
+            % (K.esc(image), K.esc(alt), " ".join(cap_parts)))
 
 
 def build_ai_site():
@@ -1213,13 +1238,14 @@ def build_ai_site():
                 html_body = K.md_to_html(body_text)
                 if lang == "en" and not html_body.strip():
                     html_body = "<p>This page is being translated. The Chinese original is available at the Chinese URL.</p>"
+                hero = ai_kb_hero(meta, lang)
                 body = ('<main class="s-main k-article">'
                         '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
-                        '<p class="k-dek">%s</p>'
+                        '<p class="k-dek">%s</p>%s'
                         '<div class="k-body">%s</div>'
                         '<p class="s-note"><a href="%s">%s</a></p></main>'
                         % (AI_KB_KICKER, K.esc(zh if lang == "zh" else en), K.esc(ai_title(meta, lang)),
-                           K.esc(ai_dek(meta, lang)), html_body,
+                           K.esc(ai_dek(meta, lang)), hero, html_body,
                            K.esc(K.lang_path("/%s/" % sec, lang)),
                            "返回%s" % (zh if lang == "zh" else en) if lang == "zh" else "Back to %s" % en))
                 files[K.lang_path(path, lang).lstrip("/")] = K.page(

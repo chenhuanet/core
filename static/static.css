@@ -175,3 +175,9 @@ html[data-theme="light"] .s-story-hero:after{
 .s-table tr:last-child td{border-bottom:none}
 .s-table tbody tr:hover{background:var(--surface2)}
 .s-table code{font-size:12px}
+
+/* v3.4 AI knowledge-base hero figure */
+.kb-hero{margin:6px 0 26px;border-top:1px solid var(--line);padding-top:18px}
+.kb-hero img{width:100%;height:auto;display:block;border-radius:10px;background:var(--surface2)}
+.kb-hero figcaption{font-size:12px;line-height:1.7;color:var(--dim);margin-top:8px}
+.kb-hero figcaption a{color:var(--accent)}
