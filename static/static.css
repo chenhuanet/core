@@ -166,3 +166,12 @@ html[data-theme="light"] .s-story-hero:after{
   .k-toc a{color:var(--muted)}
   .k-toc a:hover{color:var(--text)}
 }
+
+/* v3.4 knowledge tables (AI guide) */
+.s-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;line-height:1.7;color:var(--text)}
+.s-table th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.06em;color:var(--accent);
+  border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:bottom}
+.s-table td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.s-table tr:last-child td{border-bottom:none}
+.s-table tbody tr:hover{background:var(--surface2)}
+.s-table code{font-size:12px}

@@ -894,6 +894,28 @@ AI_ORDER = {
                "window-night", "coal-steel", "black-glass", "lamp-cloth", "wire-moon", "ash-salt"],
 }
 
+# v3.4 AI knowledge base sections. Each section has a fixed Chinese/English
+# label; items are loaded from the content repo and rendered as knowledge
+# articles (same k-article layout as the craft/history sites).
+AI_KB = {
+    "learn": ("入门路径", "Learning paths"),
+    "basics": ("基础概念", "Basics"),
+    "models": ("模型图谱", "Models"),
+    "tools": ("工具与引擎", "Tools"),
+    "deploy": ("本地部署", "Deployment"),
+    "quantize": ("量化与优化", "Quantization"),
+    "prompt": ("提示词", "Prompts"),
+    "align": ("跨平台对照", "Cross-platform"),
+    "faults": ("排错与失败模式", "Troubleshooting"),
+    "train": ("训练", "Training"),
+    "agent": ("Agent 与工作流", "Agents"),
+    "compliance": ("合规与法务", "Compliance"),
+    "compare": ("对比", "Comparisons"),
+}
+AI_KB_ORDER = ["learn", "basics", "models", "tools", "deploy", "quantize",
+               "prompt", "align", "faults", "train", "agent", "compliance", "compare"]
+AI_KB_KICKER = "知识库"
+
 
 def ai_sorted(items, section):
     order = AI_ORDER.get(section, [])
@@ -1031,6 +1053,12 @@ def ai_image_jsonld(meta, lang, path):
     return '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False)
 
 
+def ai_kb_card(section, meta, lang):
+    zh, en = AI_KB[section]
+    return ai_card(K.lang_path("/%s/%s.html" % (section, meta["id"]), lang),
+                   ai_title(meta, lang), ai_dek(meta, lang), meta.get("image", ""))
+
+
 def build_ai_site():
     methods = ai_sorted(ai_load("methods"), "methods")
     essays = ai_sorted(ai_load("essays"), "essays")
@@ -1040,6 +1068,8 @@ def build_ai_site():
     recipes = ai_sorted(ai_load("recipes"), "images")
     images = ai_sorted(ai_load("images"), "images")
     series = ai_load("series")
+    kb = {sec: ai_sorted(ai_load(sec), sec) for sec in AI_KB_ORDER}
+    kb_count = sum(len(v) for v in kb.values())
 
     files = {}
     paths = ["/", "/methods/", "/essays/", "/stories/", "/compare/", "/recipes/", "/provenance/"]
@@ -1049,9 +1079,9 @@ def build_ai_site():
         desc = ("AI 生成图像的方法、配方与声明；生成图与历史记录严格分开。"
                 if lang == "zh" else
                 "Methods, recipes and disclosure for AI-generated images; generated images are kept apart from historical records.")
-        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章 · %d 份来源记录" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs))
+        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章 · %d 份来源记录 · %d 篇知识库条目" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs), kb_count)
                  if lang == "zh" else
-                 "%d image records · %d recipes · %d essays · %d provenance records" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs)))
+                 "%d image records · %d recipes · %d essays · %d provenance records · %d knowledge-base entries" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs), kb_count))
         feature = next((x for x in images if x["meta"].get("id") == "light-dust"), images[0] if images else None)
         hero_media = ""
         hero_link = "https://aiera.chenhua.net/%s" % ("en/" if lang == "en" else "")
@@ -1077,6 +1107,7 @@ def build_ai_site():
                    K.esc("先看方法" if lang == "zh" else "Start with methods")))
         body = ('<main class="hd ai-home">%s<div class="s-main ai-main">'
                 '<p class="s-note">%s</p>'
+                '<h2 id="kb">%s</h2><div class="s-grid">%s</div>'
                 '<h2 id="methods">%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
@@ -1085,6 +1116,11 @@ def build_ai_site():
                 % (hero,
                    K.esc("本页只讲方法与声明；具体影像、提示词与配方在 AI 影像库。" if lang == "zh"
                          else "This site covers methods and disclosure only; images, prompts and recipes live in the AI archive."),
+                   "AI 生图知识库" if lang == "zh" else "AI image knowledge base",
+                   "".join('<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
+                           % (K.esc(K.lang_path("/%s/" % sec, lang)), K.esc(AI_KB[sec][0 if lang == "zh" else 1]),
+                              K.esc("%d 篇" % len(kb[sec]) if lang == "zh" else "%d items" % len(kb[sec])))
+                           for sec in AI_KB_ORDER if kb[sec]),
                    "方法" if lang == "zh" else "Methods", ai_article_cards("methods", methods, lang),
                    "配方" if lang == "zh" else "Recipes",
                    "".join(ai_card(K.lang_path("/recipes/%s.html" % it["meta"]["id"], lang),
@@ -1123,6 +1159,24 @@ def build_ai_site():
                 "ai", lang, "/%s/" % section, "%s · %s" % (title, zh if lang == "zh" else en),
                 "%s · %s" % (title, zh if lang == "zh" else en), body)
 
+        # Knowledge-base section index pages (v3.4).
+        for sec in AI_KB_ORDER:
+            items = kb[sec]
+            if not items:
+                continue
+            paths.append("/%s/" % sec)
+            zh, en = AI_KB[sec]
+            cards = "".join(ai_kb_card(sec, it["meta"], lang) for it in items)
+            desc_line = ("AI 生图知识库 · 从入门到本地部署与排错，逐条带来源与适用条件。"
+                         if lang == "zh" else
+                         "AI image knowledge base: from learning paths to local deployment and troubleshooting, each entry with sources and conditions.")
+            body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
+                    % (K.esc(zh if lang == "zh" else en), K.esc(zh if lang == "zh" else en),
+                       K.esc("%d 篇" % len(items) if lang == "zh" else "%d items" % len(items)), cards))
+            files[K.lang_path("/%s/" % sec, lang).lstrip("/") + "index.html"] = K.page(
+                "ai", lang, "/%s/" % sec, "%s · %s" % (title, zh if lang == "zh" else en), desc_line, body)
+
     for section, items in (("methods", methods), ("essays", essays), ("stories", stories),
                            ("compare", compares), ("provenance", provs)):
         for it in items:
@@ -1144,6 +1198,30 @@ def build_ai_site():
                            "返回%s" % ("方法" if section == "methods" else "随笔" if section == "essays" else
                                       "故事" if section == "stories" else "比较" if section == "compare" else "来源记录") if lang == "zh"
                            else "Back to %s" % section))
+                files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                    "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
+
+    # Knowledge-base article pages (v3.4): k-article layout with table support.
+    for sec in AI_KB_ORDER:
+        zh, en = AI_KB[sec]
+        for it in kb[sec]:
+            meta = it["meta"]
+            path = "/%s/%s.html" % (sec, meta["id"])
+            paths.append(path)
+            for lang in ("zh", "en"):
+                body_text = K.lang_section(it["body"], lang)
+                html_body = K.md_to_html(body_text)
+                if lang == "en" and not html_body.strip():
+                    html_body = "<p>This page is being translated. The Chinese original is available at the Chinese URL.</p>"
+                body = ('<main class="s-main k-article">'
+                        '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
+                        '<p class="k-dek">%s</p>'
+                        '<div class="k-body">%s</div>'
+                        '<p class="s-note"><a href="%s">%s</a></p></main>'
+                        % (AI_KB_KICKER, K.esc(zh if lang == "zh" else en), K.esc(ai_title(meta, lang)),
+                           K.esc(ai_dek(meta, lang)), html_body,
+                           K.esc(K.lang_path("/%s/" % sec, lang)),
+                           "返回%s" % (zh if lang == "zh" else en) if lang == "zh" else "Back to %s" % en))
                 files[K.lang_path(path, lang).lstrip("/")] = K.page(
                     "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
 

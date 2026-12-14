@@ -303,11 +303,26 @@ INLINE_BOLD = re.compile(r"\*\*(.+?)\*\*")
 
 def inline_md(text):
     text = esc(text)
-    return INLINE_BOLD.sub(r"<strong>\1</strong>", text)
+    text = INLINE_BOLD.sub(r"<strong>\1</strong>", text)
+    # [text](url) links
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)",
+                  r'<a href="\2" rel="noopener">\1</a>', text)
+    return text
+
+
+def _table_row(line):
+    s = line.strip()
+    if not s.startswith("|"):
+        return None
+    return [c.strip() for c in s.strip("|").split("|")]
+
+
+def _is_sep_row(line):
+    return bool(line.strip().startswith("|")) and bool(re.fullmatch(r"\|(\s*:?-{2,}:?\s*\|)+", line.strip()))
 
 
 def md_to_html(text):
-    """Small Markdown subset: headings, paragraphs, bullets, bold, rules."""
+    """Small Markdown subset: headings, paragraphs, bullets, tables, bold, links, rules."""
     lines = str(text or "").replace("\r\n", "\n").split("\n")
     out = []
     bullet = False
@@ -325,31 +340,70 @@ def md_to_html(text):
             out.append("</ul>")
             bullet = False
 
-    for line in lines:
-        s = line.rstrip()
-        if not s.strip():
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        s = line.strip()
+        if not s:
             flush_para()
             close_bullet()
+            i += 1
             continue
         if s.startswith("### "):
             flush_para(); close_bullet()
             out.append("<h3>%s</h3>" % inline_md(s[4:]))
-        elif s.startswith("## "):
+            i += 1
+            continue
+        if s.startswith("## "):
             flush_para(); close_bullet()
             out.append("<h2>%s</h2>" % inline_md(s[3:]))
-        elif s.startswith("# "):
+            i += 1
+            continue
+        if s.startswith("# "):
             flush_para(); close_bullet()
             out.append("<h1>%s</h1>" % inline_md(s[2:]))
-        elif s.startswith("- "):
+            i += 1
+            continue
+        if s.startswith("- "):
             flush_para()
             if not bullet:
                 out.append("<ul>")
                 bullet = True
             out.append("<li>%s</li>" % inline_md(s[2:]))
-        elif s.strip() == "---":
+            i += 1
+            continue
+        if s.startswith("|") and i + 1 < len(lines) and _is_sep_row(lines[i + 1]):
             flush_para(); close_bullet()
-        else:
-            para.append(s)
+            header = _table_row(line)
+            sep = _table_row(lines[i + 1])
+            aligns = []
+            for c in sep:
+                left, right = c.startswith(":"), c.endswith(":")
+                aligns.append("center" if left and right else "right" if right else "left" if left else "")
+            i += 2
+            body_rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                row = _table_row(lines[i])
+                if row:
+                    body_rows.append(row)
+                i += 1
+            thead = "".join("<th%s>%s</th>" % (
+                ' style="text-align:%s"' % aligns[j] if j < len(aligns) and aligns[j] else "",
+                inline_md(c)) for j, c in enumerate(header))
+            tbody = ""
+            for row in body_rows:
+                cells = "".join("<td%s>%s</td>" % (
+                    ' style="text-align:%s"' % aligns[j] if j < len(aligns) and aligns[j] else "",
+                    inline_md(c)) for j, c in enumerate(row))
+                tbody += "<tr>%s</tr>" % cells
+            out.append('<table class="s-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (thead, tbody))
+            continue
+        if s.strip() == "---":
+            flush_para(); close_bullet()
+            i += 1
+            continue
+        para.append(s)
+        i += 1
     flush_para()
     close_bullet()
     return "".join(out)
