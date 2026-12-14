@@ -539,3 +539,12 @@ margin:0 0 26px;max-width:32em}
 .tab{min-height:44px}
 .v21-route a{min-height:44px;display:inline-flex;align-items:center}
 .g-period h2 a{min-height:44px;display:inline-flex;align-items:center}
+
+@media(prefers-color-scheme:light){html:not([data-theme]){
+  --bg-rgb:246,242,234;
+  --bg:#f6f2ea; --surface:#fffdf8; --surface2:#efe9dd; --line:#ded5c5;
+  --text:#231f19; --muted:#6c6357; --dim:#94897a; --accent:#8b6520;
+  --appbar-bg:rgba(246,242,234,.88); --tabbar-bg:rgba(246,242,234,.95);
+  --scrim:rgba(246,242,234,.92); --hero-bg:#d9d1c2; --pic-bg:#e8e1d4;
+  --hero-text:#51483b; --hero-text-soft:#5c5346;
+}}
