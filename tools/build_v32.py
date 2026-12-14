@@ -1064,24 +1064,28 @@ def ai_kb_hero(meta, lang):
     """Render the hero figure for a knowledge-base article when meta has image fields.
 
     meta.image: site-relative path (e.g. /assets/img/ai/diffusion-model.jpg)
+    meta.image2: optional second image (models entries carry two).
     meta.image_alt_zh/en, meta.image_credit_zh/en, meta.image_source (URL) optional.
     Returns "" when no image is set.
 """
-    image = meta.get("image")
-    if not image:
-        return ""
-    alt = K.pick(meta, "image_alt", lang, "") or ai_title(meta, lang)
-    credit = K.pick(meta, "image_credit", lang, "")
-    source = meta.get("image_source") or ""
-    cap_parts = [K.esc(alt)]
-    if credit:
-        cap_parts.append("· " + K.esc(credit))
-    if source:
-        cap_parts.append('· <a href="%s" rel="noopener" target="_blank">%s</a>'
-                         % (K.esc(source), "来源" if lang == "zh" else "Source"))
-    return ('<figure class="k-figure kb-hero"><img src="%s" alt="%s" loading="lazy" decoding="async">'
-            '<figcaption>%s</figcaption></figure>'
-            % (K.esc(image), K.esc(alt), " ".join(cap_parts)))
+    def one(key):
+        image = meta.get(key)
+        if not image:
+            return ""
+        alt = K.pick(meta, "image_alt", lang, "") or ai_title(meta, lang)
+        credit = K.pick(meta, "image_credit", lang, "")
+        source = meta.get("image_source") or ""
+        cap_parts = [K.esc(alt)]
+        if credit:
+            cap_parts.append("· " + K.esc(credit))
+        if source:
+            cap_parts.append('· <a href="%s" rel="noopener" target="_blank">%s</a>'
+                             % (K.esc(source), "来源" if lang == "zh" else "Source"))
+        return ('<figure class="k-figure kb-hero"><img src="%s" alt="%s" loading="lazy" decoding="async">'
+                '<figcaption>%s</figcaption></figure>'
+                % (K.esc(image), K.esc(alt), " ".join(cap_parts)))
+
+    return one("image") + one("image2")
 
 
 def build_ai_site():
