@@ -370,6 +370,68 @@ def _chapter_cards(lang, images, limit=18):
     return items[:limit]
 
 
+
+def _start_year(p):
+    m = re.match(r"(\d+)", p.stem)
+    return int(m.group(1)) if m else 9999
+
+
+def _period_cards(lang, images, records_by_id=None):
+    """绘画史时期卡片（timeline 区块）：按年代排序，hero 图 + 摘要。"""
+    base = PAINT / "history" / "periods"
+    items = []
+    if not base.exists():
+        return items
+    for path in sorted(base.glob("*.md"), key=_start_year):
+        meta, body = K.read_md(path)
+        if not meta:
+            continue
+        hero = str(meta.get("hero") or "")
+        img, _ = _image(images, hero)
+        if not img:
+            works = meta.get("works") or []
+            if works:
+                img, _ = _image(images, str(works[0]))
+        # 摘要：正文 **摘要** 段
+        part = K.lang_section(body, lang)
+        m = re.search(r"\*\*(摘要|Summary)\*\*\n\n(.+?)\n\n", part, re.S)
+        dek = _clean(m.group(2) if m else "", 90)
+        items.append({
+            "t": _pick(meta, "title", lang, meta.get("id")),
+            "u": "https://paint.chenhua.net" + ("/en" if lang == "en" else "") + "/history/periods/%s.html" % meta.get("id"),
+            "i": img,
+            "m": [_pick(meta, "years", lang, "")],
+            "d": dek,
+        })
+    return items
+
+
+def _era_cards(lang, images, records_by_id=None):
+    """摄影史时代卡片（timeline 区块）：按年代排序，摘要。"""
+    base = PHOTO / "history" / "eras"
+    items = []
+    if not base.exists():
+        return items
+    for path in sorted(base.glob("*.md"), key=_start_year):
+        meta, body = K.read_md(path)
+        if not meta:
+            continue
+        # 摘要：正文 **摘要** 段
+        part = K.lang_section(body, lang)
+        m = re.search(r"\*\*(摘要|Summary)\*\*\n\n(.+?)\n\n", part, re.S)
+        dek = _clean(m.group(2) if m else "", 90)
+        # 图：从关联 movements 的 hero 取（简化：用 era id 匹配 movement hero）
+        img = ""
+        items.append({
+            "t": _pick(meta, "title", lang, meta.get("id")),
+            "u": "https://photo.chenhua.net" + ("/en" if lang == "en" else "") + "/history/eras/%s.html" % meta.get("id"),
+            "i": img,
+            "m": [_pick(meta, "years", lang, "")],
+            "d": dek,
+        })
+    return items
+
+
 def _craft_pages(base, section, lang, images, records_by_id=None):
     items = []
     if not base.exists():
@@ -406,6 +468,7 @@ def _craft_pages(base, section, lang, images, records_by_id=None):
             "g": ([{"i": img, "t": _pick(meta, "title", lang, ""), "u": page_path}] if img else []) + works,
             "medium": str(meta.get("medium") or ""),
             "selector": meta.get("selector") or {},
+            "difficulty": str(meta.get("difficulty") or ""),
         })
     return items
 
@@ -816,6 +879,15 @@ def home_paint(lang, records, images):
                     % (esc("今日三章" if lang == "zh" else "Three chapters for today"),
                        esc("全部章节" if lang == "zh" else "All chapters"),
                        "".join(_card_html(x, "CHAPTER" if lang == "en" else "章节") for x in picks)))
+    # 时间轴区块：绘画史时期纵向排列（11 时期）
+    periods = _period_cards(lang, images)
+    if periods:
+        secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
+                    '<a class="more" href="/history/">%s →</a></div><div class="hd-list">%s</div></section>'
+                    % (esc("绘画史时间轴 · %d 个时期" % len(periods) if lang == "zh"
+                           else "Painting history timeline · %d periods" % len(periods)),
+                       esc("全部时期" if lang == "zh" else "All periods"),
+                       "".join(_text_card(x, x.get("m", [""])[0] if x.get("m") else "", "") for x in periods)))
     doors = _doors(lang, [
         ("paint", "绘画史", "Painting History", "章节、流派、艺术家与作品目录", "Chapters, movements, artists"),
         ("painting", "学画画", "Learn to Paint", "材料、技法与观看方法", "Materials, technique, looking"),
@@ -871,6 +943,19 @@ def home_painting(lang, records, images, records_by_id):
         secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2></div>'
                     '<div class="hd-list">%s</div></section>'
                     % (esc("今日三步" if lang == "zh" else "Three steps today"), "".join(step_cards[:3])))
+    # 课程路径区块：按 difficulty 分阶（入门→进阶→精通），每阶取前 3 条
+    tiers = [("入门", "Beginner"), ("进阶", "Intermediate"), ("精通", "Advanced")]
+    for zh_lab, en_lab in tiers:
+        tier_items = [x for x in items if x.get("difficulty") == zh_lab]
+        if not tier_items:
+            continue
+        picks_t = tier_items[:3]
+        secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
+                    '<a class="more" href="/craft/">%s →</a></div><div class="hd-three">%s</div></section>'
+                    % (esc("%s · %d" % (zh_lab, len(tier_items)) if lang == "zh"
+                           else "%s · %d" % (en_lab, len(tier_items))),
+                       esc("查看全部" if lang == "zh" else "View all"),
+                       "".join(_card_html(x, zh_lab if lang == "zh" else en_lab) for x in picks_t)))
     picks = [items[(idx + i * 5) % len(items)] for i in range(3)]
     secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
                 '<a class="more" href="/craft/">%s →</a></div><div class="hd-three">%s</div></section>'
@@ -961,6 +1046,15 @@ def home_photo(lang, records, images):
                     % (esc("今日三影" if lang == "zh" else "Three photographs for today"),
                        esc("摄影史" if lang == "zh" else "Photography history"),
                        "".join(_card_html(x, "PHOTOGRAPH" if lang == "en" else "照片") for x in picks)))
+    # 时间轴区块：摄影史时代纵向排列（9 时代）
+    eras = _era_cards(lang, images)
+    if eras:
+        secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
+                    '<a class="more" href="/history/">%s →</a></div><div class="hd-list">%s</div></section>'
+                    % (esc("摄影史时间轴 · %d 个时代" % len(eras) if lang == "zh"
+                           else "Photography history timeline · %d eras" % len(eras)),
+                       esc("全部时代" if lang == "zh" else "All eras"),
+                       "".join(_text_card(x, x.get("m", [""])[0] if x.get("m") else "", "") for x in eras)))
     doors = _doors(lang, [
         ("photo", "摄影史", "Photography History", "时代、摄影家与展览", "Eras, photographers, exhibitions"),
         ("photography", "学拍照", "Learn Photography", "工艺、曝光与冲洗", "Process, exposure, printing"),
@@ -1023,6 +1117,19 @@ def home_photography(lang, records, images):
         secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2></div>'
                     '<div class="hd-list">%s</div></section>'
                     % (esc("今日步骤" if lang == "zh" else "Steps today"), "".join(step_cards)))
+    # 课程路径区块：按 difficulty 分阶（入门→进阶→精通），每阶取前 3 条
+    tiers = [("入门", "Beginner"), ("进阶", "Intermediate"), ("精通", "Advanced")]
+    for zh_lab, en_lab in tiers:
+        tier_items = [x for x in items if x.get("difficulty") == zh_lab]
+        if not tier_items:
+            continue
+        picks_t = tier_items[:3]
+        secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
+                    '<a class="more" href="/craft/">%s →</a></div><div class="hd-three">%s</div></section>'
+                    % (esc("%s · %d" % (zh_lab, len(tier_items)) if lang == "zh"
+                           else "%s · %d" % (en_lab, len(tier_items))),
+                       esc("查看全部" if lang == "zh" else "View all"),
+                       "".join(_card_html(x, zh_lab if lang == "zh" else en_lab) for x in picks_t)))
     picks = [items[(idx + i * 4) % len(items)] for i in range(3)]
     secs.append('<section class="hd-sec"><div class="hd-sec-head"><h2>%s</h2>'
                 '<a class="more" href="/craft/">%s →</a></div><div class="hd-three">%s</div></section>'
