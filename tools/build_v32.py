@@ -770,7 +770,8 @@ def build_assets(site_key):
     shutil.copy2(CORE / "assets" / "ui.css", base / "ui.css")
     shutil.copy2(CORE / "assets" / "site.js", base / "site.js")
     shutil.copy2(CORE / "static" / "static.css", base / "static.css")
-    shutil.copy2(CORE / "static" / "history.css", base / "history.css")
+    # history.css and hero-venus.jpg are dead weight (0 page references across
+    # all 11 sites, verified 2026-12-15): do not copy them into the release.
     shutil.copy2(CORE / "static" / "home.css", base / "home.css")
     leaf_src = CORE / "leaf"
     leaf_dst = base / "leaf"
@@ -792,8 +793,6 @@ def build_assets(site_key):
         diag_dst.mkdir(parents=True, exist_ok=True)
         for p in site_diag.glob("*.svg"):
             shutil.copy2(p, diag_dst / p.name)
-    if (CORE / "assets" / "hero-venus.jpg").exists():
-        shutil.copy2(CORE / "assets" / "hero-venus.jpg", base / "hero-venus.jpg")
     if site_key in ("ai", "aiera"):
         img_src = ROOT / "repos" / site_key / "assets" / "img"
         if img_src.exists():
