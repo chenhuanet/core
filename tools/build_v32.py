@@ -1087,7 +1087,10 @@ def ai_kb_hero(meta, lang):
         if not image:
             return ""
         alt = clean_alt(K.pick(meta, "image_alt", lang, "")) or ai_title(meta, lang)
-        credit = K.pick(meta, "image_credit", lang, "")
+        # Credit lines are author names + licence codes (language-neutral);
+        # guide md only carries image_credit_zh, so en falls back to it
+        # (audit P0-C: en figcaptions were missing the licence notice).
+        credit = K.pick(meta, "image_credit", lang, "") or K.pick(meta, "image_credit", "zh", "")
         source = meta.get("image_source") or ""
         cap_parts = [K.esc(alt)]
         if credit:
@@ -2133,6 +2136,28 @@ def story_image(item_id, records_by_id):
     return "", ""
 
 
+def record_credit(rec, lang):
+    """Build a short human credit line for a record: creator · source · license.
+
+    Used by story/today hero figcaptions so展示页 carries the same署名 as the
+    century record page (audit P0-B). Returns "" when nothing reliable exists.
+    """
+    if not rec:
+        return ""
+    meta = rec["meta"]
+    parts = []
+    creator = meta_en(meta, "creator") if lang == "en" else K.pick(meta, "creator", "zh")
+    if creator and creator != CREATOR_UNKNOWN:
+        parts.append(creator)
+    source = meta_en(meta, "source_short") if lang == "en" else K.pick(meta, "source_short", "zh")
+    if source:
+        parts.append(source)
+    lic = meta_en(meta, "license") if lang == "en" else meta.get("license")
+    if lic:
+        parts.append(lic)
+    return " · ".join(str(x) for x in parts if x)
+
+
 def story_page(story, lang, records_by_id):
     meta = story["meta"]
     sid = meta["id"]
@@ -2158,8 +2183,12 @@ def story_page(story, lang, records_by_id):
     fig = ""
     if image:
         # alt follows the page language: zh pages carry the Chinese title.
+        # figcaption carries date + credit (audit P0-B): 展示页与世纪记录页署名一致.
+        cover_rec = records_by_id.get(meta.get("cover"))
+        credit = record_credit(cover_rec, lang)
+        cap = date_label + (" · " + credit if credit else "")
         fig = ('<figure class="s-figure"><img src="%s" alt="%s" fetchpriority="high" decoding="async">'
-               '<figcaption>%s</figcaption></figure>' % (K.esc(thumb or image), K.esc(title), K.esc(date_label)))
+               '<figcaption>%s</figcaption></figure>' % (K.esc(thumb or image), K.esc(title), K.esc(cap)))
     parts = []
     for ch in chapters:
         items = []
@@ -2308,6 +2337,40 @@ def _thumbs(url):
     return "%s/thumbs/%s/%s" % (m.group(1), m.group(2), m.group(3))
 
 
+def _rec_by_image_url(url):
+    """Reverse-lookup a record from a century-site image URL (today pages).
+
+    today_days.json carries image URLs, not record ids; to credit the hero
+    image (audit P0-B) we match the basename against RECORD_INDEX by
+    re-running image_url() for each record. Cached per build.
+    """
+    url = str(url or "")
+    if not url:
+        return None
+    cache = getattr(_rec_by_image_url, "_cache", None)
+    if cache is None:
+        cache = {}
+        _rec_by_image_url._cache = cache
+    if url in cache:
+        return cache[url]
+    base = url.rsplit("/", 1)[-1]
+    stem = re.sub(r"-[0-9a-f]{8}\.(jpg|jpeg|png|webp)$", "", base)
+    hit = None
+    for rec in RECORD_INDEX.values():
+        try:
+            img, _th = image_url(rec)
+        except Exception:
+            continue
+        if img and img.rsplit("/", 1)[-1] == base:
+            hit = rec
+            break
+        if img and re.sub(r"-[0-9a-f]{8}\.(jpg|jpeg|png|webp)$", "", img.rsplit("/", 1)[-1]) == stem:
+            hit = rec
+            break
+    cache[url] = hit
+    return hit
+
+
 def build_today_pages():
     """New canonical /today/ pages.
 
@@ -2377,9 +2440,14 @@ def build_today_pages():
             mm, dd = item["d"].split("-")
             date_caption = (("%d 月 %d 日" % (int(mm), int(dd))) if lang == "zh"
                             else ("%s %d" % (month_names_en[int(mm) - 1], int(dd))))
+            # figcaption carries date + credit (audit P0-B): reverse-lookup the
+            # record from the image URL so today pages credit the hero image.
+            _credit_rec = _rec_by_image_url(item.get("i"))
+            _credit = record_credit(_credit_rec, lang)
+            _cap = date_caption + (" · " + _credit if _credit else "")
             figure = ('<figure class="s-figure"><img src="%s" alt="%s" loading="eager" decoding="async">'
                       '<figcaption>%s</figcaption></figure>'
-                      % (K.esc(_thumbs(item.get("i") or "")), K.esc(title), K.esc(date_caption))) if item.get("i") else ""
+                      % (K.esc(_thumbs(item.get("i") or "")), K.esc(title), K.esc(_cap))) if item.get("i") else ""
             article_html = ""
             full = (article.get("full") or "").strip()
             rest = full[len(desc):].strip() if full.startswith(desc) else ""
