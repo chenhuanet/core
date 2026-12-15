@@ -824,7 +824,7 @@ _JS = r"""
 
 
 def _shell(lang, hero, sections, data, doors="", bar=""):
-    return ('<main class="hd">%s%s%s%s%s%s</main>'
+    return ('<main class="hd" id="main">%s%s%s%s%s%s</main>'
             % (hero, bar, sections, doors, _data_script(data), ""))
 
 
