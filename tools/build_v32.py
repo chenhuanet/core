@@ -821,19 +821,17 @@ def build_legal(site_key, files):
 
 
 def build_404(site_key, files):
-    html = """<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · 尘画</title>
-<meta name="description" content="页面不存在——尘画影像索引。请从图片库或主站进入。">
-<link rel="stylesheet" href="/assets/app.css?v=%s"><link rel="stylesheet" href="/assets/static.css?v=%s"><link rel="stylesheet" href="/assets/ui.css?v=%s">
-</head><body class="static-body"><main class="s-main" style="padding:12vh 24px;text-align:center">
+    # Both language 404s use the shared page shell (appbar/tabbar/footer/
+    # theme script) — the old hand-written zh page lacked navigation and a
+    # path-sniffing script (audit P2-1).
+    zh_body = """<main class="s-main" id="main" style="padding:12vh 24px;text-align:center">
 <p style="letter-spacing:.2em;color:var(--dim)">404</p>
-<h1 class="s-title" id="t">页面不存在</h1><p id="p">站点已重建，请从图片库或搜索进入。</p>
+<h1 class="s-title">页面不存在</h1><p>站点已重建，请从图片库或搜索进入。</p>
 <p><a class="s-btn" href="https://chenhua.net/images/">图片库</a> <a class="s-btn" href="https://chenhua.net/">主站</a></p>
-<nav class="sf-nav" aria-label="站内导航"><a href="https://chenhua.net/">主站</a><a href="https://ai.chenhua.net/">AI 画图</a><a href="https://painting.chenhua.net/">学画画</a><a href="https://paint.chenhua.net/">绘画史</a><a href="https://photography.chenhua.net/">学拍照</a><a href="https://photo.chenhua.net/">摄影史</a><a href="https://chenhua.net/images/">图片库</a><a href="https://netcn.org/">导航</a></nav>
-<script>if(location.pathname.indexOf("/en/")===0){document.documentElement.lang="en";document.getElementById("t").textContent="Page not found";document.getElementById("p").textContent="This site has been rebuilt. Please enter through the image library or search."}</script>
-</main></body></html>""" % (K.BUILD_ID, K.BUILD_ID, K.BUILD_ID)
-    files["404.html"] = html
-    en_body = """<main class="s-main" style="padding:12vh 24px;text-align:center">
+</main>"""
+    files["404.html"] = K.page(site_key, "zh", "/404.html", "404",
+        "页面不存在——尘画影像索引。请从图片库或主站进入。", zh_body)
+    en_body = """<main class="s-main" id="main" style="padding:12vh 24px;text-align:center">
 <p style="letter-spacing:.2em;color:var(--dim)">404</p>
 <h1 class="s-title">Page not found</h1><p>This site has been rebuilt. Please enter through the image library or search.</p>
 <p><a class="s-btn" href="https://chenhua.net/images/">Image Library</a> <a class="s-btn" href="https://chenhua.net/">Home</a></p>
