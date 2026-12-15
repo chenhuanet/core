@@ -15,6 +15,10 @@ try:
     _T2S = OpenCC("t2s")
 except Exception:  # keep builds usable on a machine without the optional package
     _T2S = None
+    import sys as _sys
+    print("WARNING: opencc is not installed; traditional-to-simplified conversion "
+          "is disabled (only name fixes apply). Install opencc for full zh normalisation.",
+          file=_sys.stderr)
 
 # Mainland-style names for a handful of Hong Kong/Taiwan transliterations that
 # character-only conversion leaves untouched.
@@ -434,3 +438,48 @@ def pick(meta, base, lang, default=""):
     if value in (None, ""):
         value = default
     return value
+
+
+# ---------------------------------------------------------------------------
+# Shared record helpers (single implementation, used by both the homepage
+# card links in home_daily and the record pages in build_v32). Duplicating
+# these would let the two call sites drift apart and link a record to the
+# wrong century site.
+# ---------------------------------------------------------------------------
+
+def year_of(meta):
+    y = meta.get("year")
+    if isinstance(y, int):
+        return y
+    if isinstance(y, str) and y.strip().isdigit():
+        return int(y.strip())
+    m = re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b", str(meta.get("date_label") or ""))
+    return int(m.group(1)) if m else None
+
+
+def century_of(meta):
+    y = year_of(meta)
+    if y is None:
+        return "20century"
+    if y < 1800:
+        return "pre19century"
+    if y < 1900:
+        return "19century"
+    if y < 2000:
+        return "20century"
+    return "21century"
+
+
+def load_en_records(paint, photo):
+    """Load i18n record translations from both content repos (PAINT->PHOTO).
+
+    Homepage cards and record pages must share one snapshot, otherwise a
+    loader change on either side diverges zh/en metadata.
+    """
+    out = {}
+    for p in (paint / "i18n" / "records.en.json", photo / "i18n" / "records.en.json"):
+        try:
+            out.update(json.loads(p.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            pass
+    return out

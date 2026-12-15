@@ -229,26 +229,12 @@ def load_records():
 
 
 def year_of(meta):
-    y = meta.get("year")
-    if isinstance(y, int):
-        return y
-    if isinstance(y, str) and y.strip().isdigit():
-        return int(y.strip())
-    m = re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b", str(meta.get("date_label") or ""))
-    return int(m.group(1)) if m else None
+    """Single implementation shared with the homepage links (sitekit)."""
+    return K.year_of(meta)
 
 
 def century_of(meta):
-    y = year_of(meta)
-    if y is None:
-        return "20century"
-    if y < 1800:
-        return "pre19century"
-    if y < 1900:
-        return "19century"
-    if y < 2000:
-        return "20century"
-    return "21century"
+    return K.century_of(meta)
 
 
 def record_kind(collection):
@@ -280,7 +266,6 @@ def image_url(rec, century=None):
     src = str(rec["meta"].get("image") or "").strip()
     if src.startswith("/") or (src.startswith("https://") and "chenhua.net/" in src):
         return src, ""
-    return "", ""
     return "", ""
 
 
@@ -747,14 +732,27 @@ def write_site(site_key, files):
                     break
             except PermissionError:
                 time.sleep(1 + attempt)
-        if base.exists():
-            raise SystemExit("cannot clean release dir: %s" % base)
+        try:
+            if base.exists():
+                # Restore the parked git metadata before bailing out: a failed
+                # cleanup must never leave release/<site>/.git parked in
+                # <site>.git-hold, otherwise the repo loses its version history.
+                if hold and hold.exists():
+                    os.replace(hold, base / ".git")
+                raise SystemExit("cannot clean release dir: %s" % base)
+        finally:
+            # Safety net: if the cleanup still succeeded after a failed restore,
+            # or SystemExit fired above, never leave the metadata in the hold dir.
+            if hold and hold.exists():
+                os.replace(hold, base / ".git")
     base.mkdir(parents=True, exist_ok=True)
     if hold and hold.exists():
         try:
             os.replace(hold, base / ".git")
-        except OSError:
-            pass
+        except OSError as exc:
+            # A silent failure here would leave release/<site> without .git
+            # forever (later sync/commit would write without version history).
+            raise SystemExit("cannot restore git metadata for %s: %s" % (base, exc))
     for rel, text in files.items():
         rel = str(rel).lstrip("/")
         if rel.endswith("/"):
@@ -1575,10 +1573,7 @@ def record_page(rec, lang, all_records):
 
 def build_records(records):
     global EN_RECORDS
-    EN_RECORDS = {}
-    for p in (PAINT / "i18n" / "records.en.json", PHOTO / "i18n" / "records.en.json"):
-        if p.exists():
-            EN_RECORDS.update(json.loads(p.read_text(encoding="utf-8")))
+    EN_RECORDS = K.load_en_records(PAINT, PHOTO)
     counts = {}
     by_site = {s: [] for s in RECORD_SITES}
     for rec in records:
@@ -1660,7 +1655,11 @@ def build_records(records):
 
 
 def collection_pages(repo, site_key, section, types, lang_title):
-    """Build index + article pages for history/ or craft/ collections."""
+    """Build index + article pages for history/ or craft/ collections.
+
+    Hero/works image references resolve through the globally loaded
+    RECORD_INDEX (populated by main() before any content site is built).
+    """
     out = []
     for type_key in types:
         d = repo / section / type_key
@@ -1858,12 +1857,26 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
     section_label = ("历史" if lang == "zh" else "History") if section == "history" else ("技艺" if lang == "zh" else "Craft")
     dek = meta.get("dek_" + lang) or meta.get("dek_zh") or ""
     hero = ""
+    # Hero image: a record id resolved through the loaded records (the hero
+    # field points at a catalogue work, e.g. caravaggio's painting). When the
+    # record is not loaded (content-only build), fall back to the preview
+    # image table so the figure still renders.
     hero_id = meta.get("hero")
-    if hero_id and hero_id in RECORD_INDEX:
+    hero_rec = RECORD_INDEX.get(str(hero_id or ""))
+    if hero_rec:
         hero = figure_html({"id": "hero", "record": hero_id,
                             "caption_zh": meta.get("hero_caption_zh", ""),
                             "caption_en": meta.get("hero_caption_en", ""),
                             "credit": meta.get("hero_credit_" + lang) or meta.get("hero_credit", "")}, lang)
+    elif hero_id and hero_id in IMAGES:
+        image, thumb = image_url({"meta": {"id": hero_id}})
+        if image:
+            caption = K.pick(meta, "hero_caption", lang, "") or K.pick(meta, "title", lang, "")
+            credit = meta.get("hero_credit_" + lang) or meta.get("hero_credit") or ""
+            hero = ('<figure class="k-figure" id="fig-hero"><img src="%s" alt="%s" loading="lazy" decoding="async">'
+                    '<figcaption>%s%s</figcaption></figure>'
+                    % (K.esc(thumb or image), K.esc(caption), K.esc(caption),
+                       (" · " + K.esc(credit)) if credit else ""))
     body = ('<main class="s-main k-article">'
             '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
             '<p class="k-dek">%s</p>%s'
@@ -2018,8 +2031,11 @@ def story_page(story, lang, records_by_id):
     meta = story["meta"]
     sid = meta["id"]
     tr = STORY_EN.get(sid, {})
-    title = clean_title(tr.get("title") or meta.get("title") or sid)
-    subtitle = tr.get("subtitle") or meta.get("subtitle") or ""
+    # zh pages render the md title (Chinese source); en pages use the
+    # stories.en.json translation. Falling back to en.json on a zh page
+    # showed English titles on Chinese story pages.
+    title = clean_title((tr.get("title") if lang == "en" else None) or meta.get("title") or sid)
+    subtitle = (tr.get("subtitle") if lang == "en" else None) or meta.get("subtitle") or ""
     date_label = meta.get("date_label") or meta.get("date") or ""
     place = meta.get("place") or ""
     chapters = meta.get("chapters") or []
@@ -2035,6 +2051,7 @@ def story_page(story, lang, records_by_id):
     image, thumb = story_image(meta.get("cover"), records_by_id)
     fig = ""
     if image:
+        # alt follows the page language: zh pages carry the Chinese title.
         fig = ('<figure class="s-figure"><img src="%s" alt="%s" fetchpriority="high" decoding="async">'
                '<figcaption>%s</figcaption></figure>' % (K.esc(thumb or image), K.esc(title), K.esc(date_label)))
     parts = []

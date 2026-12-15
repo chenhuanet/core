@@ -37,12 +37,7 @@ THEME_EN = {
     "历史": "History",
 }
 
-EN_RECORDS = {}
-for _p in (PAINT / "i18n" / "records.en.json", PHOTO / "i18n" / "records.en.json"):
-    try:
-        EN_RECORDS.update(json.loads(_p.read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        pass
+EN_RECORDS = K.load_en_records(PAINT, PHOTO)
 
 
 def _has_cjk(value):
@@ -89,26 +84,12 @@ def _lang_url(url, lang):
 
 
 def _year_of(meta):
-    y = meta.get("year")
-    if isinstance(y, int):
-        return y
-    if isinstance(y, str) and y.strip().isdigit():
-        return int(y.strip())
-    m = re.search(r"\b(1[0-9]{3}|20[0-2][0-9])\b", str(meta.get("date_label") or ""))
-    return int(m.group(1)) if m else None
+    """Identical to the build-side rule: one implementation lives in sitekit."""
+    return K.year_of(meta)
 
 
 def _century_of(meta):
-    y = _year_of(meta)
-    if y is None:
-        return "20century"
-    if y < 1800:
-        return "pre19century"
-    if y < 1900:
-        return "19century"
-    if y < 2000:
-        return "20century"
-    return "21century"
+    return K.century_of(meta)
 
 
 def _image(images, rid, meta=None):
