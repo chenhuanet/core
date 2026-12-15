@@ -1,7 +1,7 @@
 :root{
   --bg-rgb:13,12,11;
   --bg:#0d0c0b; --surface:#151311; --surface2:#1c1916; --line:#302b25;
-  --text:#ebe5da; --muted:#9b9184; --dim:#6e665c; --accent:#c8a24a;
+  --text:#ebe5da; --muted:#9b9184; --dim:#8a8172; --accent:#c8a24a;
   --appbar-bg:rgba(13,12,11,.86); --tabbar-bg:rgba(13,12,11,.95);
   --scrim:rgba(13,12,11,.9); --hero-bg:#111; --pic-bg:#000;
   --hero-text:#d5cec2; --hero-text-soft:#cfc7ba;
@@ -13,7 +13,7 @@
 html[data-theme="light"]{
   --bg-rgb:246,242,234;
   --bg:#f6f2ea; --surface:#fffdf8; --surface2:#efe9dd; --line:#ded5c5;
-  --text:#231f19; --muted:#6c6357; --dim:#94897a; --accent:#8b6520;
+  --text:#231f19; --muted:#6c6357; --dim:#706758; --accent:#8b6520;
   --appbar-bg:rgba(246,242,234,.88); --tabbar-bg:rgba(246,242,234,.95);
   --scrim:rgba(246,242,234,.92); --hero-bg:#d9d1c2; --pic-bg:#e8e1d4;
   --hero-text:#51483b; --hero-text-soft:#5c5346;
@@ -543,7 +543,7 @@ margin:0 0 26px;max-width:32em}
 @media(prefers-color-scheme:light){html:not([data-theme]){
   --bg-rgb:246,242,234;
   --bg:#f6f2ea; --surface:#fffdf8; --surface2:#efe9dd; --line:#ded5c5;
-  --text:#231f19; --muted:#6c6357; --dim:#94897a; --accent:#8b6520;
+  --text:#231f19; --muted:#6c6357; --dim:#706758; --accent:#8b6520;
   --appbar-bg:rgba(246,242,234,.88); --tabbar-bg:rgba(246,242,234,.95);
   --scrim:rgba(246,242,234,.92); --hero-bg:#d9d1c2; --pic-bg:#e8e1d4;
   --hero-text:#51483b; --hero-text-soft:#5c5346;

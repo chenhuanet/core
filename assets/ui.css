@@ -332,3 +332,29 @@ body[data-site="aiera"] .s-main{padding-top:22px}
   body[data-site="21century"] .s-main,
   body[data-site="aiera"] .s-main{padding-top:28px}
 }
+
+/* ---------- a11y: skip link ---------- */
+/* Keyboard users tab past the appbar nav first; this link is the shortcut.
+   Hidden until focused so it never affects the visual layout. */
+a.skip{
+  position:absolute;left:-9999px;top:0;z-index:999;
+  padding:12px 18px;border-radius:0 0 var(--ui-radius-sm) 0;
+  background:var(--text);color:var(--bg);
+  font-size:13px;letter-spacing:.04em;text-decoration:none;
+}
+a.skip:focus,a.skip:focus-visible{
+  left:0;outline:2px solid var(--accent);outline-offset:2px;
+}
+
+/* ---------- print ---------- */
+@media print{
+  .appbar,.s-appbar,.tabbar,.site-tabbar,.app-foot,.site-foot,.searchbtn,
+  .iconbtn,.langbtn,.themebtn,.desknav,.search-field,.hd-btn,.hd-strip{display:none!important}
+  body.static-body{padding-bottom:0!important;background:#fff;color:#000}
+  .s-main,.s-shell{max-width:none;width:auto;padding:0!important}
+  img{width:100%!important;max-width:100%!important;page-break-inside:avoid}
+  figure,.card,.mcard,.story-item,.lib-card{page-break-inside:avoid;box-shadow:none!important}
+  *{background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+  a{color:#000!important;text-decoration:underline}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:10px}
+}
