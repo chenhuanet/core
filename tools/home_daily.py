@@ -109,6 +109,19 @@ def _image(images, rid, meta=None):
     return "", ""
 
 
+def _thumbs(url):
+    """Full-size century-site image URL -> /thumbs/ channel (audit P2-3).
+
+    Homepages and home strips render images below the fold or at card size;
+    the thumbnails are visually identical at that size and much lighter.
+    Non-matching URLs (local paths, other hosts) are returned unchanged.
+    """
+    m = re.match(r"(https://[a-z0-9]+\.chenhua\.net)/(photos|paintings)/(.+)$", str(url or ""))
+    if not m:
+        return url
+    return "%s/thumbs/%s/%s" % (m.group(1), m.group(2), m.group(3))
+
+
 def _rec_href(meta, collection, lang):
     kind = "painting" if collection == "paintings" else "photo"
     cent = _century_of(meta)
@@ -573,7 +586,7 @@ def _learning_section(lang, records, images):
     feature = ('<a class="hd-feature" href="%s"><div class="pic"><img src="%s" alt="%s" loading="eager" decoding="async"></div>'
                '<div class="body"><div class="eyebrow">%s</div><h3>%s</h3>'
                '<p>%s</p><div class="go">%s</div></div></a>'
-               % (esc(item.get("u") or "#"), esc(item.get("i") or ""), esc(item.get("t") or ""),
+               % (esc(item.get("u") or "#"), esc(_thumbs(item.get("i") or "")), esc(item.get("t") or ""),
                   esc(eyebrow), esc(item.get("t") or ""), esc(_clean(item.get("d") or "", 180)),
                   esc(item.get("go") or "")))
     return ('<section class="hd-sec hd-learning"><div class="hd-sec-head"><h2>%s</h2>'
@@ -703,10 +716,10 @@ def _hero_html(item, lang, kicker, primary_label, secondary, date_text, note="")
 
 def _tile_html(item):
     sub = item.get("s") or item.get("m", [""])[0] if item.get("m") else item.get("s", "")
-    # Strip tiles sit below the fold; lazy-load them (audit P2-3).
+    # Strip tiles sit below the fold; lazy-load them at thumbnail size (P2-3).
     return ('<a class="hd-tile" href="%s"><img src="%s" alt="%s" loading="lazy" decoding="async">'
             '<span class="cap"><b>%s</b><span>%s</span></span></a>'
-            % (esc(item.get("u") or "#"), esc(item.get("i") or ""), esc(item.get("t") or ""),
+            % (esc(item.get("u") or "#"), esc(_thumbs(item.get("i") or "")), esc(item.get("t") or ""),
                esc(item.get("t") or ""), esc(sub)))
 
 
@@ -717,7 +730,7 @@ def _strip_html(items):
 
 def _card_html(item, eyebrow):
     pic = ('<div class="pic"><img src="%s" alt="%s" loading="lazy" decoding="async"></div>'
-           % (esc(item.get("i") or ""), esc(item.get("t") or ""))) if item.get("i") else ""
+           % (esc(_thumbs(item.get("i") or "")), esc(item.get("t") or ""))) if item.get("i") else ""
     return ('<a class="hd-card" href="%s">%s<div class="body"><div class="eyebrow">%s</div>'
             '<h3>%s</h3><p>%s</p><div class="go">%s</div></div></a>'
             % (esc(item.get("u") or "#"), pic, esc(eyebrow), esc(item.get("t") or ""),

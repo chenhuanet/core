@@ -2298,6 +2298,19 @@ def _sentence_chunks(text, max_chars=900, chunk_chars=280):
     return out
 
 
+def _thumbs(url):
+    """Swap a full-size century-site image URL for its /thumbs/ channel.
+
+    today pages and homepages are image-led; the audit (P2-3) asked for
+    thumbnails on the list/strip surfaces. Falls back to the original URL
+    when the path does not follow the century-site layout.
+    """
+    m = re.match(r"(https://[a-z0-9]+\.chenhua\.net)/(photos|paintings)/(.+)$", str(url or ""))
+    if not m:
+        return url
+    return "%s/thumbs/%s/%s" % (m.group(1), m.group(2), m.group(3))
+
+
 def build_today_pages():
     """New canonical /today/ pages.
 
@@ -2328,7 +2341,7 @@ def build_today_pages():
                 continue
             pick = next((x for x in items if x.get("i")), items[0])
             img = ('<img src="%s" alt="%s" loading="lazy" decoding="async">'
-                   % (K.esc(pick.get("i") or ""), K.esc(pick.get("t") or ""))) if pick.get("i") else ""
+                   % (K.esc(_thumbs(pick.get("i") or "")), K.esc(pick.get("t") or ""))) if pick.get("i") else ""
             name = (month_names_zh if lang == "zh" else month_names_en)[mm - 1]
             href = K.lang_path("/today/%s.html" % pick["d"], lang)
             count_text = ("%d 天" if lang == "zh" else "%d days") % len(items)
@@ -2345,7 +2358,7 @@ def build_today_pages():
                          if lang == "zh" else
                          "Enter each day by month; every day keeps one lead image and a short note."),
                    "".join(month_cards)))
-        first_img = next((x.get("i") for x in days if x.get("i")), "")
+        first_img = _thumbs(next((x.get("i") for x in days if x.get("i")), ""))
         files[K.lang_path("/today/", lang).lstrip("/") + "index.html"] = K.page(
             "main", lang, "/today/", "历史上的今天" if lang == "zh" else "On this day",
             "366 天，每天一张影像与一段说明。" if lang == "zh"
@@ -2369,7 +2382,7 @@ def build_today_pages():
                             else ("%s %d" % (month_names_en[int(mm) - 1], int(dd))))
             figure = ('<figure class="s-figure"><img src="%s" alt="%s" loading="eager" decoding="async">'
                       '<figcaption>%s</figcaption></figure>'
-                      % (K.esc(item.get("i") or ""), K.esc(title), K.esc(date_caption))) if item.get("i") else ""
+                      % (K.esc(_thumbs(item.get("i") or "")), K.esc(title), K.esc(date_caption))) if item.get("i") else ""
             article_html = ""
             full = (article.get("full") or "").strip()
             rest = full[len(desc):].strip() if full.startswith(desc) else ""
@@ -2394,7 +2407,7 @@ def build_today_pages():
                        K.esc(K.lang_path("/images/", lang)),
                        K.esc("进入图片库" if lang == "zh" else "Enter the image library")))
             files[K.lang_path(path, lang).lstrip("/")] = K.page(
-                "main", lang, path, title, desc, body, image=item.get("i") or "")
+                "main", lang, path, title, desc, body, image=_thumbs(item.get("i") or ""))
     return files, paths
 
 
