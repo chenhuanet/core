@@ -24,28 +24,33 @@ def main():
     for name, obj in (("v32-audit.json", audit), ("v32-links.json", links), ("build-manifest.json", manifest)):
         if obj is None:
             FAIL.append("missing " + name)
+    # A present-but-empty report is not a pass: audit_v32/audit_links_v32 must
+    # have explicitly written ok=true. Missing or false ok is a hard fail.
+    if not (audit is not None and audit.get("ok") is True):
+        FAIL.append("audit.ok is not true")
+    if not (links is not None and links.get("ok") is True):
+        FAIL.append("links.ok is not true")
     if audit:
         for key in ("bad_counts", "nav_mismatch", "bad_h1", "bad_canonical", "bad_hreflang",
                     "missing_pair", "bad_version", "lang_query", "record_in_content_site", "link_in_record_site"):
             if audit.get(key):
                 FAIL.append("audit.%s=%d" % (key, len(audit[key])))
-        if not audit.get("ok"):
-            FAIL.append("audit.ok=false")
     if links:
         for key in ("broken_links", "broken_images", "asset_hash_mismatch"):
             if links.get(key):
                 FAIL.append("links.%s=%d" % (key, len(links[key])))
-        if not links.get("ok"):
-            FAIL.append("links.ok=false")
     if manifest:
         if manifest.get("build_id") != K.BUILD_ID:
             FAIL.append("build_id mismatch")
         if manifest.get("ui_manifest_hash") != __import__("hashlib").sha256((K.CORE / "ui-manifest.json").read_bytes()).hexdigest():
             FAIL.append("ui_manifest_hash mismatch")
-        if manifest.get("active_repos") != 15:
-            FAIL.append("active_repos != 15")
-        if manifest.get("git_repos") != 15:
-            FAIL.append("git_repos != 15 (%d)" % manifest.get("git_repos", 0))
+        # Expected repo count derived from sites.json instead of a magic 15:
+        # 5 record sites + 6 content sites + 3 content repos + core = 15.
+        expected_repos = len(K.SITES.get("record_sites", {})) + len(K.SITES.get("content_sites", {})) + 4
+        if manifest.get("active_repos") != expected_repos:
+            FAIL.append("active_repos != %d (%r)" % (expected_repos, manifest.get("active_repos")))
+        if manifest.get("git_repos") != expected_repos:
+            FAIL.append("git_repos != %d (%r)" % (expected_repos, manifest.get("git_repos")))
         for site, info in manifest.get("sites", {}).items():
             if not info.get("exists"):
                 FAIL.append("site missing: " + site)

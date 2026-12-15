@@ -1779,9 +1779,29 @@ def slugify(text):
     return text.strip("-")[:60] or "section"
 
 
+def readings_title(meta, lang):
+    """Readings pages have no title field; use the linked work's catalogue title.
+
+    The md frontmatter carries only ``work: <record-id>``; the work record
+    holds the human-readable title (title_zh / title_en / title). Fall back
+    to the machine id when the work record cannot be resolved.
+    """
+    if meta.get("title") or meta.get("title_" + lang):
+        return item_title(meta, lang)
+    work = str(meta.get("work") or "").strip()
+    if not work:
+        return item_title(meta, lang)
+    rec = RECORD_INDEX.get(work)
+    if rec:
+        title = clean_title(record_title(rec["meta"], lang))
+        if title:
+            return title
+    return item_title(meta, lang)
+
+
 def article_page_v33(site_key, lang, section, type_key, item, all_items):
     meta = item["meta"]
-    title = item_title(meta, lang)
+    title = readings_title(meta, lang)
     body_text = K.lang_section(item["body"], lang)
     figures = {str(f.get("id")): f for f in (meta.get("figures") or [])}
 
@@ -1887,11 +1907,38 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
     return K.page(site_key, lang, path, title, desc, body)
 
 
+def hero_figure(meta, lang):
+    """Resolve the md ``hero`` field (a record id) into a lead figure.
+
+    The photography pipeline renders this in article_page_v33; the paint
+    pipeline (no tier/figures) must also emit it, otherwise ~113 pages
+    (artists/periods/regions/trails/movements/techniques) lose their lead
+    image even though the md defines a hero record.
+    """
+    hero_id = meta.get("hero")
+    hero_rec = RECORD_INDEX.get(str(hero_id or ""))
+    if hero_rec:
+        return figure_html({"id": "hero", "record": hero_id,
+                            "caption_zh": meta.get("hero_caption_zh", ""),
+                            "caption_en": meta.get("hero_caption_en", ""),
+                            "credit": meta.get("hero_credit_" + lang) or meta.get("hero_credit", "")}, lang)
+    if hero_id and hero_id in IMAGES:
+        image, thumb = image_url({"meta": {"id": hero_id}})
+        if image:
+            caption = K.pick(meta, "hero_caption", lang, "") or K.pick(meta, "title", lang, "")
+            credit = meta.get("hero_credit_" + lang) or meta.get("hero_credit") or ""
+            return ('<figure class="k-figure" id="fig-hero"><img src="%s" alt="%s" loading="lazy" decoding="async">'
+                    '<figcaption>%s%s</figcaption></figure>'
+                    % (K.esc(thumb or image), K.esc(caption), K.esc(caption),
+                       (" · " + K.esc(credit)) if credit else ""))
+    return ""
+
+
 def article_page(site_key, lang, section, type_key, item, all_items):
     meta = item["meta"]
     if meta.get("tier") and meta.get("figures"):
         return article_page_v33(site_key, lang, section, type_key, item, all_items)
-    title = item_title(meta, lang)
+    title = readings_title(meta, lang)
     body_text = K.lang_section(item["body"], lang)
     if lang == "en":
         for zh, en in EN_LABELS.items():
@@ -1903,9 +1950,10 @@ def article_page(site_key, lang, section, type_key, item, all_items):
     years = item_years(meta, lang)
     type_label = TYPE_LABELS.get(type_key, (type_key, type_key))[0 if lang == "zh" else 1]
     section_label = ("历史" if lang == "zh" else "History") if section == "history" else ("技艺" if lang == "zh" else "Craft")
+    hero = hero_figure(meta, lang)
     body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
-            '<div class="s-sub">%s</div><div class="s-note">%s</div></main>'
-            % (section_label, K.esc(type_label), K.esc(title), K.esc(years), html_body))
+            '<div class="s-sub">%s</div>%s<div class="s-note">%s</div></main>'
+            % (section_label, K.esc(type_label), K.esc(title), K.esc(years), hero, html_body))
     return K.page(site_key, lang, path, title, first_para(item["body"], lang) or title, body)
 
 
@@ -1943,11 +1991,16 @@ def build_home_body(site_key, lang, records):
     return None
 
 
-def build_content_site(site_key, repo, section, types, label_zh, label_en, records=None):
+def build_content_site(site_key, repo, section, types, label_zh, label_en, records=None,
+                       defer_finish=False):
+    """Build one content site.
+
+    ``defer_finish=True`` returns (files, paths) without writing, so that the
+    photo site can merge links/stories before a single finish_site call.
+    """
     items = collection_pages(repo, site_key, section, types, None)
     files = {}
     paths = ["/", "/%s/" % section]
-    label = label_zh if True else label_en
     by_type = {}
     for it in items:
         by_type.setdefault(it["type"], []).append(it)
@@ -1986,6 +2039,8 @@ def build_content_site(site_key, repo, section, types, label_zh, label_en, recor
         paths.append(path)
         for lang in ("zh", "en"):
             files[K.lang_path(path, lang).lstrip("/")] = article_page(site_key, lang, section, it["type"], it, items)
+    if defer_finish:
+        return files, paths
     return finish_site(site_key, files, paths)
 
 
@@ -2302,22 +2357,23 @@ def main():
     painting_files = build_content_site("painting", PAINT, "craft",
                                         ("techniques", "readings", "dialogues", "exercises", "glossary", "materials", "conservation", "looking"),
                                         "学画画", "Learn painting", records=records)
-    photo_files = build_content_site("photo", PHOTO, "history",
-                                     ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"),
-                                     "摄影史", "Photography history", records=records)
+    photo_files, photo_paths = build_content_site(
+        "photo", PHOTO, "history",
+        ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"),
+        "摄影史", "Photography history", records=records, defer_finish=True)
     photography_files = build_content_site("photography", PHOTO, "craft",
                                            ("processes", "readings", "exercises", "glossary", "gear", "exposure", "printing", "color", "digital", "workflow"),
                                            "学拍照", "Learn photography", records=records)
-    print("content sites", paint_files, painting_files, photo_files, photography_files)
+    print("content sites", paint_files, painting_files, len(photo_files), photography_files)
 
-    # photo links and stories are merged into the photo site output
+    # photo links and stories are merged into the photo site output; finish_site
+    # generates the sitemap/robots/legal/404 once for the whole site, so no
+    # hand-rolled sitemap rebuild is needed (a missing column would otherwise
+    # silently drop pages from sitemap.xml).
     link_files, link_paths = build_photo_links(records)
     story_files, story_paths = build_stories(records)
-    base = RELEASE / "photo"
-    for rel, text in list(link_files.items()) + list(story_files.items()):
-        p = base / rel
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(text, encoding="utf-8")
+    photo_files = finish_site("photo", {**photo_files, **link_files, **story_files},
+                              photo_paths + link_paths + story_paths)
 
     # Legacy movement redirect pages are intentionally retired. Old URLs
     # return 404; no thin redirect or old-page shell is generated.
@@ -2417,15 +2473,6 @@ def main():
             "Enter five image libraries by century or source; each door opens with a representative work selected for the day. Look first, then read the record.",
             body, extra_head='<link rel="stylesheet" href="/assets/home.css?v=%s">' % K.BUILD_ID)
     finish_site("main", files, ["/", "/images/"] + today_paths)
-
-    # merge photo links paths into photo sitemap by regenerating
-    photo_paths = ["/"] + ["/history/"]
-    for it in collection_pages(PHOTO, "photo", "history", ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"), None):
-        photo_paths.append("/history/%s/%s.html" % (it["type"], it["meta"].get("id")))
-    photo_paths += ["/links/"] + [record_path(r) for r in records if r["collection"] == "links"]
-    photo_paths += story_paths
-    photo_paths.append("/legal/")
-    (RELEASE / "photo" / "sitemap.xml").write_text(sitemap("photo", photo_paths), encoding="utf-8")
 
     report = {"record_sites": counts, "records": len(records)}
     (DATA / "v32-build.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

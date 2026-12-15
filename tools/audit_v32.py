@@ -100,11 +100,9 @@ def check_site(site, report):
         if "?lang=" in html:
             report["lang_query"].append(page)
 
-        for kind in ("nav", "footer", "tabbar"):
-            for href, _ in actual(html, kind):
-                if href.startswith("https://") and "chenhua.net" in href and 'target="_blank"' in html[:0]:
-                    pass
-
+        # Nav/footer/tabbar links are audited for exact label+href match above
+        # (nav_mismatch). Off-site links intentionally use target=_blank and are
+        # not part of the contract check.
         if site not in RECORD_SITES:
             if re.search(r"/(photo|painting|object)/[^/]+\.html$", path):
                 report["record_in_content_site"].append(page)
