@@ -43,12 +43,6 @@
    "zh": "图片库",
    "en": "Image Library",
    "url": "https://chenhua.net/images/"
-  },
-  {
-   "key": "directory",
-   "zh": "导航",
-   "en": "Directory",
-   "url": "https://netcn.org/"
   }
  ],
  "footer": [
@@ -150,13 +144,6 @@
    "en": "Images",
    "url": "https://chenhua.net/images/",
    "icon": "images"
-  },
-  {
-   "key": "directory",
-   "zh": "导航",
-   "en": "Sites",
-   "url": "https://netcn.org/",
-   "icon": "compass"
   }
  ],
  "sites": {
