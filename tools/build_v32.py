@@ -914,6 +914,7 @@ AI_KB = {
 AI_KB_ORDER = ["learn", "basics", "models", "tools", "deploy", "quantize",
                "prompt", "align", "faults", "train", "agent", "compliance", "compare", "glossary"]
 AI_KB_KICKER = "知识库"
+AI_KB_KICKER_EN = "Knowledge Base"
 
 
 def ai_sorted(items, section):
@@ -939,6 +940,20 @@ def ai_title(meta, lang, fallback=""):
     return K.pick(meta, "title", lang, fallback or meta.get("id", ""))
 
 
+def clean_alt(value):
+    """Turn a Wikimedia file name (「File:Foo.png」) into a readable alt.
+
+    Screen readers read the raw file name as noise (audit P1-1/P2-2, 124
+    pages). Strip the File: prefix and the extension; keep the rest.
+    """
+    text = str(value or "").strip()
+    if text.startswith("File:"):
+        text = text[len("File:"):]
+    text = re.sub(r"\.(png|jpe?g|gif|svg|webp|tiff?|pdf)$", "", text, flags=re.I)
+    text = re.sub(r"\s+", " ", text).strip(" ·-")
+    return text
+
+
 def ai_dek(meta, lang):
     return K.pick(meta, "dek", lang, "")
 
@@ -947,11 +962,14 @@ def ai_lede(item, lang):
     return ai_dek(item["meta"], lang) or first_para(item["body"], lang) or ai_title(item["meta"], lang)
 
 
-def ai_card(href, title, desc="", image="", lang="zh"):
+def ai_card(href, title, desc="", image="", lang="zh", alt=""):
     img = ""
     if image:
-        img = ('<img src="%s" alt="" loading="lazy" decoding="async" '
-               'style="width:100%%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block">' % K.esc(image))
+        # Content images must carry a readable alt (audit P1-1); empty alt is
+        # only acceptable for decorative marks (handled by the caller).
+        img = ('<img src="%s" alt="%s" loading="lazy" decoding="async" '
+               'style="width:100%%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block">'
+               % (K.esc(image), K.esc(alt or title)))
     sub = "<span>%s</span>" % K.esc(desc) if desc else ""
     return ('<a class="s-card" href="%s">%s<div class="c"><b>%s</b>%s</div></a>'
             % (K.esc(href), img, K.esc(title), sub))
@@ -1055,7 +1073,8 @@ def ai_image_jsonld(meta, lang, path):
 def ai_kb_card(section, meta, lang):
     zh, en = AI_KB[section]
     return ai_card(K.lang_path("/%s/%s.html" % (section, meta["id"]), lang),
-                   ai_title(meta, lang), ai_dek(meta, lang), meta.get("image", ""))
+                   ai_title(meta, lang), ai_dek(meta, lang), meta.get("image", ""),
+                   alt=clean_alt(K.pick(meta, "image_alt", lang, "")) or ai_title(meta, lang))
 
 
 def ai_kb_hero(meta, lang):
@@ -1070,7 +1089,7 @@ def ai_kb_hero(meta, lang):
         image = meta.get(key)
         if not image:
             return ""
-        alt = K.pick(meta, "image_alt", lang, "") or ai_title(meta, lang)
+        alt = clean_alt(K.pick(meta, "image_alt", lang, "")) or ai_title(meta, lang)
         credit = K.pick(meta, "image_credit", lang, "")
         source = meta.get("image_source") or ""
         cap_parts = [K.esc(alt)]
@@ -1152,7 +1171,8 @@ def build_ai_site():
                    "配方" if lang == "zh" else "Recipes",
                    "".join(ai_card(K.lang_path("/recipes/%s.html" % it["meta"]["id"], lang),
                                    ai_title(it["meta"], lang).replace(" · 配方", "").replace(" · Recipe", ""),
-                                   ai_dek(it["meta"], lang), ai_recipe_image(it["meta"]))
+                                   ai_dek(it["meta"], lang), ai_recipe_image(it["meta"]),
+                                   alt=clean_alt(K.pick(it["meta"], "image_alt", lang, "")) or ai_title(it["meta"], lang))
                            for it in recipes),
                    "随笔、故事与比较" if lang == "zh" else "Essays, stories and comparisons",
                    ai_article_cards("essays", essays, lang) + ai_article_cards("stories", stories, lang) + ai_article_cards("compare", compares, lang),
@@ -1176,7 +1196,8 @@ def build_ai_site():
                 meta = it["meta"]
                 path = "/%s/%s.html" % (section, meta["id"])
                 cards.append(ai_card(K.lang_path(path, lang), ai_title(meta, lang),
-                                     ai_dek(meta, lang), ai_recipe_image(meta) if section == "recipes" else meta.get("image", "")))
+                                     ai_dek(meta, lang), ai_recipe_image(meta) if section == "recipes" else meta.get("image", ""),
+                                     alt=clean_alt(K.pick(meta, "image_alt", lang, "")) or ai_title(meta, lang)))
             body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                     '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
                     % (K.esc(zh if lang == "zh" else en), K.esc(zh if lang == "zh" else en),
@@ -1211,6 +1232,9 @@ def build_ai_site():
             path = "/%s/%s.html" % (section, meta["id"])
             paths.append(path)
             for lang in ("zh", "en"):
+                # ### section headings must not jump the h1 (audit P1-5).
+                body_html = K.md_to_html(K.lang_section(it["body"], lang))
+                body_html = body_html.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
                 body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
                         '<p class="s-lede">%s</p><section class="s-note">%s</section>'
                         '<p class="s-note"><a href="%s">%s</a></p></main>'
@@ -1220,7 +1244,7 @@ def build_ai_site():
                                  else {"methods": "Method", "essays": "Essay", "stories": "Story",
                                        "compare": "Comparison", "provenance": "Provenance"}[section]),
                            K.esc(ai_title(meta, lang)), K.esc(ai_dek(meta, lang)),
-                           K.md_to_html(K.lang_section(it["body"], lang)),
+                           body_html,
                            K.esc(K.lang_path("/%s/" % section, lang)),
                            "返回%s" % ("方法" if section == "methods" else "随笔" if section == "essays" else
                                       "故事" if section == "stories" else "比较" if section == "compare" else "来源记录") if lang == "zh"
@@ -1240,13 +1264,18 @@ def build_ai_site():
                 html_body = K.md_to_html(body_text)
                 if lang == "en" and not html_body.strip():
                     html_body = "<p>This page is being translated. The Chinese original is available at the Chinese URL.</p>"
+                # Knowledge pages are written with ### section headings; the
+                # page title is an h1, so ### must become h2 to avoid a
+                # h1->h3 jump (audit P1-5, 310 pages on ai).
+                html_body = html_body.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
                 hero = ai_kb_hero(meta, lang)
                 body = ('<main class="s-main k-article">'
                         '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
                         '<p class="k-dek">%s</p>%s'
                         '<div class="k-body">%s</div>'
                         '<p class="s-note"><a href="%s">%s</a></p></main>'
-                        % (AI_KB_KICKER, K.esc(zh if lang == "zh" else en), K.esc(ai_title(meta, lang)),
+                        % (AI_KB_KICKER if lang == "zh" else AI_KB_KICKER_EN,
+                           K.esc(zh if lang == "zh" else en), K.esc(ai_title(meta, lang)),
                            K.esc(ai_dek(meta, lang)), hero, html_body,
                            K.esc(K.lang_path("/%s/" % sec, lang)),
                            "返回%s" % (zh if lang == "zh" else en) if lang == "zh" else "Back to %s" % en))
@@ -1294,7 +1323,8 @@ def build_aiera_site():
         return "".join(
             ai_card(ai_image_href(it["meta"], lang), ai_title(it["meta"], lang),
                     "%s · %s" % (it["meta"].get("year", ""), it["meta"].get("model", "")),
-                    it["meta"].get("image", ""))
+                    it["meta"].get("image", ""),
+                    alt=K.pick(it["meta"], "alt", lang, "") or ai_title(it["meta"], lang))
             for it in images)
 
     for lang in ("zh", "en"):
@@ -1305,7 +1335,8 @@ def build_aiera_site():
         count = "%d 条记录 · %d 个系列" % (len(images), len(series)) if lang == "zh" else "%d records · %d series" % (len(images), len(series))
         series_cards = "".join(ai_card(ai_series_href(it["meta"], lang), ai_title(it["meta"], lang),
                                        ai_dek(it["meta"], lang),
-                                       "/assets/img/%s.jpg" % it["meta"]["cover"] if it["meta"].get("cover") else "")
+                                       "/assets/img/%s.jpg" % it["meta"]["cover"] if it["meta"].get("cover") else "",
+                                       alt=ai_title(it["meta"], lang))
                                for it in series)
         body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                 '<p class="s-lede">%s</p><p class="s-note">%s</p>'
@@ -1353,7 +1384,9 @@ def build_aiera_site():
                             K.esc(K.pick(members[0]["meta"], "alt", lang, ""))))
             cards = "".join(ai_card(ai_image_href(x["meta"], lang), ai_title(x["meta"], lang),
                                     "%s · %s" % (x["meta"].get("year", ""), x["meta"].get("model", "")),
-                                    x["meta"].get("image", "")) for x in members)
+                                    x["meta"].get("image", ""),
+                                    alt=K.pick(x["meta"], "alt", lang, "") or ai_title(x["meta"], lang))
+                            for x in members)
             body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                     '<p class="s-lede">%s</p>%s<section class="s-note">%s</section>'
                     '<h2>%s</h2><div class="s-grid">%s</div>'
@@ -1721,7 +1754,11 @@ def source_label(source, lang):
 
 
 def item_years(meta, lang):
-    return meta.get("years_" + lang) or meta.get("years") or meta.get("date_label") or meta.get("date") or ""
+    value = meta.get("years_" + lang) or meta.get("years") or meta.get("date_label") or meta.get("date") or ""
+    # English pages render 「约」 as 「c.」 (audit P2-4, 8 artist pages).
+    if lang == "en":
+        value = re.sub(r"约\s*", "c. ", str(value))
+    return value
 
 
 EN_LABELS = {
