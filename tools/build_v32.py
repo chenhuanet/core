@@ -1280,7 +1280,8 @@ def build_ai_site():
                            K.esc(K.lang_path("/%s/" % sec, lang)),
                            "返回%s" % (zh if lang == "zh" else en) if lang == "zh" else "Back to %s" % en))
                 files[K.lang_path(path, lang).lstrip("/")] = K.page(
-                    "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
+                    "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body,
+                    image=meta.get("image", ""))
 
     for it in recipes:
         meta = it["meta"]
@@ -1308,7 +1309,7 @@ def build_ai_site():
                        "查看影像记录" if lang == "zh" else "View image record",
                        K.esc(K.lang_path("/recipes/", lang)), "全部配方" if lang == "zh" else "All recipes"))
             files[K.lang_path(path, lang).lstrip("/")] = K.page(
-                "ai", lang, path, ai_title(meta, lang), ai_lede(it, lang), body)
+                "ai", lang, path, ai_title(meta, lang), ai_lede(it, lang), body, image=image)
 
     return finish_site("ai", files, paths)
 
@@ -1429,7 +1430,7 @@ def build_aiera_site():
                        K.esc(K.lang_path("/records/", lang)), "全部记录" if lang == "zh" else "All records"))
             files[K.lang_path(path, lang).lstrip("/")] = K.page(
                 "aiera", lang, path, ai_title(meta, lang), ai_lede(it, lang), body,
-                extra_head=ai_image_jsonld(meta, lang, path))
+                extra_head=ai_image_jsonld(meta, lang, path), image=meta.get("image", ""))
 
     return finish_site("aiera", files, paths)
 
@@ -1941,7 +1942,7 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
             % (section_label, K.esc(type_label), K.esc(title), K.esc(dek), hero,
                toc_html, facts_html, html_body, sources_html, related_html))
     desc = meta.get("dek_" + lang) or meta.get("dek_zh") or first_para(item["body"], lang) or title
-    return K.page(site_key, lang, path, title, desc, body)
+    return K.page(site_key, lang, path, title, desc, body, image=hero_image(meta, lang))
 
 
 def hero_figure(meta, lang):
@@ -1971,6 +1972,19 @@ def hero_figure(meta, lang):
     return ""
 
 
+def hero_image(meta, lang):
+    """Absolute URL of the md ``hero`` record image, for og:image/twitter:card."""
+    hero_id = meta.get("hero")
+    rec = RECORD_INDEX.get(str(hero_id or ""))
+    if rec:
+        image, _thumb = image_url(rec)
+        return image or ""
+    if hero_id and hero_id in IMAGES:
+        image, _thumb = image_url({"meta": {"id": hero_id}})
+        return image or ""
+    return ""
+
+
 def article_page(site_key, lang, section, type_key, item, all_items):
     meta = item["meta"]
     if meta.get("tier") and meta.get("figures"):
@@ -1988,10 +2002,13 @@ def article_page(site_key, lang, section, type_key, item, all_items):
     type_label = TYPE_LABELS.get(type_key, (type_key, type_key))[0 if lang == "zh" else 1]
     section_label = ("历史" if lang == "zh" else "History") if section == "history" else ("技艺" if lang == "zh" else "Craft")
     hero = hero_figure(meta, lang)
+    # Content pages share the site representative image in og:image so social
+    # cards get a preview (audit P2-2).
+    og_image = hero_image(meta, lang)
     body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
             '<div class="s-sub">%s</div>%s<div class="s-note">%s</div></main>'
             % (section_label, K.esc(type_label), K.esc(title), K.esc(years), hero, html_body))
-    return K.page(site_key, lang, path, title, first_para(item["body"], lang) or title, body)
+    return K.page(site_key, lang, path, title, first_para(item["body"], lang) or title, body, image=og_image)
 
 
 def century_cards(lang):

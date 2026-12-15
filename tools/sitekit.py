@@ -209,6 +209,11 @@ def head_html(site_key, lang, path, title, description, extra_head="", og_type="
     if image:
         og_image = ('<meta property="og:image" content="%s">\n'
                     '<meta name="twitter:image" content="%s">\n') % (esc(image), esc(image))
+    # preconnect to the four most frequent image domains (audit P2-6):
+    # the century sites whose record photos appear on every homepage.
+    preconnect = "".join('<link rel="preconnect" href="https://%s.chenhua.net">\n' % d
+                         for d in ("19century", "20century", "21century", "pre19century"))
+    twitter_card = '<meta name="twitter:card" content="summary_large_image">\n' if image else ""
     return """<!doctype html>
 <html lang="%s" data-theme="dark" data-lang="%s">
 <head>
@@ -228,19 +233,21 @@ def head_html(site_key, lang, path, title, description, extra_head="", og_type="
 <meta property="og:url" content="%s">
 <meta property="og:locale" content="%s">
 <meta property="og:locale:alternate" content="%s">
-%s<script>(function(){try{var t=localStorage.getItem("chenhua-theme")||"";if(t!=="light"&&t!=="dark"){var m=document.cookie.match(/(?:^|; )chenhua-theme=([^;]*)/);t=m?decodeURIComponent(m[1]):""}if(t!=="light"&&t!=="dark")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+%s%s%s<script>(function(){try{var t=localStorage.getItem("chenhua-theme")||"";if(t!=="light"&&t!=="dark"){var m=document.cookie.match(/(?:^|; )chenhua-theme=([^;]*)/);t=m?decodeURIComponent(m[1]):""}if(t!=="light"&&t!=="dark")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 %s<link rel="stylesheet" href="/assets/app.css?v=%s">
 <link rel="stylesheet" href="/assets/static.css?v=%s">
 <link rel="stylesheet" href="/assets/ui.css?v=%s">
 </head>
 <body class="static-body" data-site="%s" data-lang="%s">
+<a class="skip" href="#main">%s</a>
 """ % (
         html_lang, "en" if lang == "en" else "zh",
         esc(full_title), esc(description), esc(canonical), esc(zh_url), esc(en_url), esc(zh_url),
         og_type, esc(full_title), esc(description), esc(canonical),
         "en_US" if lang == "en" else "zh_CN", "zh_CN" if lang == "en" else "en_US",
-        og_image, extra_head,
+        og_image, preconnect, twitter_card, extra_head,
         BUILD_ID, BUILD_ID, BUILD_ID, esc(site_key), "en" if lang == "en" else "zh",
+        "Skip to content" if lang == "en" else "跳到主内容",
     )
 
 
