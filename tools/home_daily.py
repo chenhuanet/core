@@ -703,7 +703,8 @@ def _hero_html(item, lang, kicker, primary_label, secondary, date_text, note="")
 
 def _tile_html(item):
     sub = item.get("s") or item.get("m", [""])[0] if item.get("m") else item.get("s", "")
-    return ('<a class="hd-tile" href="%s"><img src="%s" alt="%s" loading="eager" decoding="async">'
+    # Strip tiles sit below the fold; lazy-load them (audit P2-3).
+    return ('<a class="hd-tile" href="%s"><img src="%s" alt="%s" loading="lazy" decoding="async">'
             '<span class="cap"><b>%s</b><span>%s</span></span></a>'
             % (esc(item.get("u") or "#"), esc(item.get("i") or ""), esc(item.get("t") or ""),
                esc(item.get("t") or ""), esc(sub)))
@@ -741,6 +742,17 @@ def _doors(lang, keys):
 
 
 def _data_script(data):
+    # Trim unused fields before serialising: the homepage JS only reads
+    # d/t/u/i/k/m/s/g/x, never desc (audit P1-3: 51.3KB of dead JSON on
+    # main). Empty k/m/s/g/x are dropped too.
+    def _trim(obj):
+        if isinstance(obj, dict):
+            return {k: _trim(v) for k, v in obj.items()
+                    if k != "desc" and not (k in ("k", "m", "s", "g", "x") and not v)}
+        if isinstance(obj, list):
+            return [_trim(v) for v in obj]
+        return obj
+    data = _trim(data)
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return ('<script type="application/json" id="hd-data">%s</script>\n'
             '<script>%s</script>' % (raw, _JS))
@@ -776,7 +788,7 @@ _JS = r"""
     if(!list||!list.length)return;
     strip.innerHTML=list.map(function(x){
       var sub=x.s||(x.m&&x.m[0])||'';
-      return '<a class="hd-tile" href="'+esc(x.u||'#')+'"><img src="'+esc(x.i)+'" alt="'+esc(x.t)+'" loading="eager" decoding="async"><span class="cap"><b>'+esc(x.t)+'</b><span>'+esc(sub)+'</span></span></a>';
+      return '<a class="hd-tile" href="'+esc(x.u||'#')+'"><img src="'+esc(x.i)+'" alt="'+esc(x.t)+'" loading="lazy" decoding="async"><span class="cap"><b>'+esc(x.t)+'</b><span>'+esc(sub)+'</span></span></a>';
     }).join('');
   }
   function pick(off){
@@ -1219,7 +1231,7 @@ def home_main(lang, records, images):
     ])
     hero = _hero_html(day, lang, "历史上的今天 · ON THIS DAY" if lang == "zh" else "ON THIS DAY",
                       "读今天的全部影像" if lang == "zh" else "Read today's images",
-                      "" , date_line(lang),
+                      "换一天" if lang == "zh" else "Another day", date_line(lang),
                       "每天一页，跨天自动更新。" if lang == "zh" else "A new page every day, updated with the date.")
     bar = ('<div class="hd-bar"><span class="l"><span class="dot"></span>%s</span>'
            '<a href="https://chenhua.net%s/today/">%s →</a></div>'
