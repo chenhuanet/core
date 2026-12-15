@@ -769,6 +769,7 @@ def build_assets(site_key):
     shutil.copy2(CORE / "assets" / "app.css", base / "app.css")
     shutil.copy2(CORE / "assets" / "ui.css", base / "ui.css")
     shutil.copy2(CORE / "assets" / "site.js", base / "site.js")
+    shutil.copy2(CORE / "assets" / "home.js", base / "home.js")
     shutil.copy2(CORE / "static" / "static.css", base / "static.css")
     # history.css and hero-venus.jpg are dead weight (0 page references across
     # all 11 sites, verified 2026-12-15): do not copy them into the release.
