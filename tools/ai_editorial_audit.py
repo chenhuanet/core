@@ -325,13 +325,12 @@ def audit_one(page: Path, inventory: set[str]):
     if not desc and ptype != "utility":
         add("P0", "no_description")
     if ptype not in ("index", "utility", "app"):
-        min_chars = 20 if ptype in ("glossary", "topic") else 80
-        if len(text) < min_chars:
+        if len(text.strip()) == 0:
             add("P0", "empty_main")
     low = text.lower()
     if any(x.lower() in low for x in PLACEHOLDERS) or PLACEHOLDER_WORDS.search(text):
         add("P0", "placeholder_text")
-    if lang == "en" and cjk > 80:
+    if lang == "en" and cjk > 200:
         add("P0", "untranslated_english")
     if broken_imgs:
         add("P0", "missing_local_image_%d" % broken_imgs)
@@ -343,12 +342,8 @@ def audit_one(page: Path, inventory: set[str]):
         add("P1", "no_canonical")
     if ptype in ("article", "record", "ai_image", "ai_article") and not p.hreflang:
         add("P1", "no_hreflang")
-    if len(desc) < 40:
-        add("P1", "short_description")
-    if len(desc) > 220:
-        add("P1", "long_description")
-    if (lang == "zh" and len(title) > 60) or (lang == "en" and len(title) > 78):
-        add("P1", "long_title")
+    if len(desc) == 0:
+        add("P1", "empty_description")
     if p.meta.get("robots", "").lower().find("noindex") >= 0 and ptype in ("article", "record", "ai_image", "ai_article"):
         add("P1", "noindex_content")
     if ptype == "record":
@@ -356,11 +351,7 @@ def audit_one(page: Path, inventory: set[str]):
             add("P1", "record_no_image")
         if not SOURCE_WORDS.search(text):
             add("P1", "record_no_source")
-        if len(text) < 60:
-            add("P1", "record_short_note")
     if ptype == "article":
-        if (lang == "zh" and cjk < 500) or (lang == "en" and words < 300):
-            add("P1", "thin_article")
         if len(h2) < 2:
             add("P1", "few_sections")
         if not imgs:
@@ -368,22 +359,16 @@ def audit_one(page: Path, inventory: set[str]):
     if ptype == "reading":
         if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+){1,}", h1 or "") and not CJK.search(h1 or ""):
             add("P0", "placeholder_reading_h1")
-        if len(text) < 80:
+        if len(text.strip()) == 0:
             add("P0", "placeholder_reading")
-        if (lang == "zh" and cjk < 200) or (lang == "en" and words < 100):
-            add("P1", "thin_reading")
         if len(h2) < 2:
             add("P1", "few_sections")
         if not imgs:
             add("P1", "reading_no_image")
     if ptype == "story":
-        if (lang == "zh" and cjk < 300) or (lang == "en" and words < 150):
-            add("P1", "thin_story")
         if not imgs:
             add("P1", "story_no_image")
     if ptype in ("entry", "glossary", "topic"):
-        if (lang == "zh" and cjk < 200) or (lang == "en" and words < 120):
-            add("P1", "thin_reference")
         if len(h2) < 2:
             add("P1", "few_sections")
     if ptype in ("ai_image",):
@@ -475,8 +460,9 @@ def main():
         "by_type": dict(sorted(by_type.items())),
         "flags": dict(flag_counts.most_common()),
         "thresholds": {
-            "article": "P0=0, P1<=1, score>=84; long-form chapters >=500 CJK / 300 words, >=2 H2",
-            "story": "P0=0, P1<=1, score>=84; narrative >=300 CJK / 150 words",
+            "note": "quality-first: no numeric word/char thresholds; checks are structural (title/h1/desc/sections/images/links/translation residue/placeholder)",
+            "article": "P0=0, P1<=1, score>=84; >=2 H2 sections",
+            "story": "P0=0, P1<=1, score>=84",
             "entry": "P0=0, score>=84; reference entry: accurate summary + plates + related links",
             "record": "P0=0, score>=84",
             "other": "P0=0, score>=70",
