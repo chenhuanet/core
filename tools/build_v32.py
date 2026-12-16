@@ -894,6 +894,7 @@ AI_ORDER = {
 # label; items are loaded from the content repo and rendered as knowledge
 # articles (same k-article layout as the craft/history sites).
 AI_KB = {
+    "course": ("课程", "Course"),
     "learn": ("入门路径", "Learning paths"),
     "basics": ("基础概念", "Basics"),
     "models": ("模型图谱", "Models"),
@@ -909,10 +910,14 @@ AI_KB = {
     "compare": ("对比", "Comparisons"),
     "glossary": ("术语词典", "Glossary"),
 }
-AI_KB_ORDER = ["learn", "basics", "models", "tools", "deploy", "quantize",
+AI_KB_ORDER = ["course", "learn", "basics", "models", "tools", "deploy", "quantize",
                "prompt", "align", "faults", "train", "agent", "compliance", "compare", "glossary"]
 AI_KB_KICKER = "知识库"
 AI_KB_KICKER_EN = "Knowledge Base"
+AI_COURSE_KICKER = "课程"
+AI_COURSE_KICKER_EN = "Course"
+AI_LEARN_KICKER = "入门路径"
+AI_LEARN_KICKER_EN = "Learning paths"
 
 
 def ai_sorted(items, section):
@@ -954,6 +959,144 @@ def clean_alt(value):
 
 def ai_dek(meta, lang):
     return K.pick(meta, "dek", lang, "")
+
+
+# ---------------------------------------------------------------------------
+# Course (/course/) — the staged, progressive lesson spine.
+# ---------------------------------------------------------------------------
+
+COURSE = AI / "course"
+AI_ENTRY_SECTIONS = ("basics", "models", "tools", "deploy", "quantize", "prompt",
+                     "align", "faults", "train", "agent", "compliance", "compare", "glossary")
+AI_LINKABLE = set(AI_ENTRY_SECTIONS + ("learn", "methods", "essays", "stories", "provenance"))
+AI_LINKABLE_LABEL = {
+    "learn": "路线", "methods": "方法", "essays": "随笔", "stories": "故事", "provenance": "来源记录",
+}
+
+
+def course_stages():
+    """The stage spine (title/goal per stage), the single source of truth."""
+    return json.loads((COURSE / "stages.json").read_text(encoding="utf-8"))
+
+
+def course_lessons():
+    """Lessons in course order, each with the stage object attached."""
+    stages = course_stages()["stages"]
+    items = ai_load("course")
+    for it in items:
+        m = it["meta"]
+        m["stage_obj"] = next((s for s in stages if s["n"] == m.get("stage")), None)
+    items.sort(key=lambda it: (it["meta"].get("stage") or 0, it["meta"].get("order") or 0))
+    return items
+
+
+def course_lesson_href(meta, lang):
+    return K.lang_path("/course/%s.html" % meta["id"], lang)
+
+
+def course_lesson_link(it, lang):
+    meta = it["meta"]
+    return ('<a class="course-lesson" href="%s"><span class="cl-no">%s-%d</span>'
+            '<span class="cl-title">%s</span></a>'
+            % (K.esc(course_lesson_href(meta, lang)), meta.get("stage"), meta.get("order"),
+               K.esc(ai_title(meta, lang))))
+
+
+def course_stage_cards(items, lang):
+    """Stage cards for /course/index.html (stage card + ordered lesson list)."""
+    stages = course_stages()["stages"]
+    out = []
+    for s in stages:
+        lessons = [it for it in items if it["meta"].get("stage") == s["n"]]
+        body = "".join(
+            course_lesson_link(it, lang) for it in lessons)
+        out.append(
+            '<section class="course-stage" id="stage-%d"><header class="cs-head"><span class="cs-no">%s</span>'
+            '<h2 class="cs-title">%s</h2><p class="cs-goal">%s</p></header>'
+            '<div class="cs-lessons">%s</div></section>'
+            % (s["n"], K.esc(str(s["n"])), K.esc(K.pick(s, "title", lang, "")),
+               K.esc(K.pick(s, "goal", lang, "")), body))
+    return "".join(out)
+
+
+def course_nav_links(items, meta):
+    """Previous / next lesson links, ordered within each stage."""
+    stage = meta.get("stage")
+    order = meta.get("order")
+    prev_lesson = next_lesson = None
+    for it in items:
+        key = (it["meta"].get("stage") or 0, it["meta"].get("order") or 0)
+        if key == (stage, order):
+            continue
+        if key < (stage, order):
+            if prev_lesson is None or key > (prev_lesson["meta"].get("stage") or 0,
+                                             prev_lesson["meta"].get("order") or 0):
+                prev_lesson = it
+        elif key > (stage, order):
+            if next_lesson is None or key < (next_lesson["meta"].get("stage") or 0,
+                                             next_lesson["meta"].get("order") or 0):
+                next_lesson = it
+    return prev_lesson, next_lesson
+
+
+def course_list_block(label_zh, label_en, ids, lang):
+    """A labelled list of links to entries/prereqs; unknown ids are dropped."""
+    links = []
+    for ref in ids:
+        if ref not in AI_LINKABLE:
+            continue
+        sec = AI_ENTRY_SECTIONS.index(ref) if ref in AI_ENTRY_SECTIONS else -1
+        label = AI_KB[ref][0 if lang == "zh" else 1] if sec >= 0 else AI_LINKABLE_LABEL.get(ref, ref)
+        links.append('<a href="%s">%s</a>' % (K.esc(K.lang_path("/%s/" % ref, lang)), K.esc(label)))
+    if not links:
+        return ""
+    return '<p class="course-refs"><span class="cr-label">%s</span> %s</p>' % (
+        K.esc(label_zh if lang == "zh" else label_en), " · ".join(links))
+
+
+def course_objective_block(meta, lang):
+    objs = K.pick(meta, "objectives", lang, []) or []
+    items = "".join("<li>%s</li>" % K.esc(o) for o in objs)
+    return ('<div class="course-goals"><h2>%s</h2><ul>%s</ul></div>'
+            % (K.esc("本课目标" if lang == "zh" else "What you will learn"), items))
+
+
+def course_practice_block(meta, lang):
+    pr = K.pick(meta, "practice", lang, []) or []
+    items = "".join("<li>%s</li>" % K.esc(p) for p in pr)
+    return ('<div class="course-practice"><h2>%s</h2><ul>%s</ul></div>'
+            % (K.esc("练习任务" if lang == "zh" else "Practice"), items))
+
+
+def course_checklist_block(meta, lang):
+    ck = K.pick(meta, "checklist", lang, []) or []
+    items = "".join("<li>%s</li>" % c for c in ck)
+    return ('<div class="course-check"><h2>%s</h2><ul>%s</ul></div>'
+            % (K.esc("自检清单" if lang == "zh" else "Self-check"), items))
+
+
+def entry_backlinks(lessons):
+    """entry id -> ordered list of (stage, order, lesson id)."""
+    back = {}
+    for it in lessons:
+        meta = it["meta"]
+        for ref in meta.get("entries") or []:
+            if ref in AI_LINKABLE:
+                back.setdefault(ref, []).append(meta)
+    return back
+
+
+def entry_backlink_block(ref, metas, lang):
+    if not metas:
+        return ""
+    links = []
+    for meta in sorted(metas, key=lambda m: (m.get("stage") or 0, m.get("order") or 0)):
+        links.append('<a href="%s">%s-%d %s</a>'
+                     % (K.esc(course_lesson_href(meta, lang)), meta.get("stage"), meta.get("order"),
+                        K.esc(ai_title(meta, lang))))
+    label = "本词条出现在课程" if lang == "zh" else "Used in the course"
+    return ('<div class="course-back"><h2>%s</h2><p class="cb-list">%s</p></div>'
+            % (K.esc(label), " · ".join(links)))
 
 
 def ai_lede(item, lang):
@@ -1115,8 +1258,11 @@ def build_ai_site():
     recipes = ai_sorted(ai_load("recipes"), "images")
     images = ai_sorted(ai_load("images"), "images")
     series = ai_load("series")
-    kb = {sec: ai_sorted(ai_load(sec), sec) for sec in AI_KB_ORDER}
+    kb = {sec: ai_sorted(ai_load(sec), sec) for sec in AI_KB_ORDER if sec != "course"}
     kb_count = sum(len(v) for v in kb.values())
+    lessons = course_lessons()
+    lesson_count = len(lessons)
+    backlinks = entry_backlinks(lessons)
 
     files = {}
     paths = ["/", "/methods/", "/essays/", "/stories/", "/compare/", "/recipes/", "/provenance/"]
@@ -1126,9 +1272,9 @@ def build_ai_site():
         desc = ("AI 生成图像的方法、配方与声明；生成图与历史记录严格分开。"
                 if lang == "zh" else
                 "Methods, recipes and disclosure for AI-generated images; generated images are kept apart from historical records.")
-        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章 · %d 份来源记录 · %d 篇知识库条目" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs), kb_count)
+        stats = ("%d 条影像记录 · %d 份配方 · %d 篇文章 · %d 份来源记录 · %d 节课程 · %d 篇知识库条目" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs), lesson_count, kb_count)
                  if lang == "zh" else
-                 "%d image records · %d recipes · %d essays · %d provenance records · %d knowledge-base entries" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs), kb_count))
+                 "%d image records · %d recipes · %d essays · %d provenance records · %d course lessons · %d knowledge-base entries" % (len(images), len(recipes), len(methods) + len(essays) + len(stories) + len(compares), len(provs), lesson_count, kb_count))
         feature = next((x for x in images if x["meta"].get("id") == "light-dust"), images[0] if images else None)
         hero_media = ""
         hero_link = "https://aiera.chenhua.net/%s" % ("en/" if lang == "en" else "")
@@ -1152,22 +1298,36 @@ def build_ai_site():
                    K.esc(hero_link),
                    K.esc("进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"),
                    K.esc("先看方法" if lang == "zh" else "Start with methods")))
+        course_intro = course_stages()
         body = ('<main class="hd ai-home">%s<div class="s-main ai-main">'
+                '<h2 id="course">%s</h2><p class="s-lede">%s</p>'
+                '<div class="course-mini">%s</div>'
+                '<p class="hd-actions"><a class="hd-btn gold" href="%s">%s</a></p>'
                 '<p class="s-note">%s</p>'
                 '<h2 id="kb">%s</h2><div class="s-grid">%s</div>'
                 '<h2 id="methods">%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<h2>%s</h2><div class="s-grid">%s</div>'
-                '<h2>%s</h2><div class="s-grid">%s</div>'
                 '<p class="s-note"><a href="https://aiera.chenhua.net/%s">%s</a></p></div></main>'
                 % (hero,
-                   K.esc("本页只讲方法与声明；具体影像、提示词与配方在 AI 影像库。" if lang == "zh"
-                         else "This site covers methods and disclosure only; images, prompts and recipes live in the AI archive."),
-                   "AI 生图知识库" if lang == "zh" else "AI image knowledge base",
+                   K.esc("AI 画图课程" if lang == "zh" else "The AI image course"),
+                   K.esc(K.pick(course_intro, "intro", lang, "")),
+                   "".join('<a class="course-mini-card" href="%s#stage-%d"><span class="cm-no">%d</span>'
+                           '<span class="cm-title">%s</span><span class="cm-count">%s</span></a>'
+                           % (K.esc(K.lang_path("/course/", lang)), s["n"], s["n"],
+                              K.esc(K.pick(s, "title", lang, "")),
+                              K.esc("%d 课" % s["lessons"] if lang == "zh" else "%d lessons" % s["lessons"]))
+                           for s in course_intro["stages"]),
+                   K.esc(K.lang_path("/course/", lang)),
+                   K.esc("查看学习地图" if lang == "zh" else "View the course map"),
+                   K.esc("从方法到作品：把提示词、失败与可复现边界一起放在台面上；本页只讲方法与声明，具体影像、提示词与配方在 AI 影像库。"
+                         if lang == "zh" else
+                         "From method to image: prompts, failures, and the limits of reproducibility, laid out in the open; images, prompts and recipes live in the AI archive."),
+                   "词条库 · 速查" if lang == "zh" else "Reference · quick lookup",
                    "".join('<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
                            % (K.esc(K.lang_path("/%s/" % sec, lang)), K.esc(AI_KB[sec][0 if lang == "zh" else 1]),
                               K.esc("%d 篇" % len(kb[sec]) if lang == "zh" else "%d items" % len(kb[sec])))
-                           for sec in AI_KB_ORDER if kb[sec]),
+                           for sec in AI_KB_ORDER if sec != "course" and kb[sec]),
                    "方法" if lang == "zh" else "Methods", ai_article_cards("methods", methods, lang),
                    "配方" if lang == "zh" else "Recipes",
                    "".join(ai_card(K.lang_path("/recipes/%s.html" % it["meta"]["id"], lang),
@@ -1178,9 +1338,7 @@ def build_ai_site():
                    "随笔、故事与比较" if lang == "zh" else "Essays, stories and comparisons",
                    ai_article_cards("essays", essays, lang) + ai_article_cards("stories", stories, lang) + ai_article_cards("compare", compares, lang),
                    "来源与复现记录" if lang == "zh" else "Provenance records",
-                   ai_article_cards("provenance", provs, lang),
-                   "en/" if lang == "en" else "",
-                   "进入 AI 影像库" if lang == "zh" else "Enter the AI image archive"))
+                   ai_article_cards("provenance", provs, lang)))
         files[K.lang_path("/", lang).lstrip("/") + "index.html"] = K.page(
             "ai", lang, "/", title, desc, body,
             extra_head='<link rel="stylesheet" href="/assets/home.css?v=%s">' % K.BUILD_ID)
@@ -1208,23 +1366,58 @@ def build_ai_site():
                 "ai", lang, "/%s/" % section, "%s · %s" % (title, zh if lang == "zh" else en),
                 "%s · %s" % (title, zh if lang == "zh" else en), body)
 
+        # Course index page (/course/): stage cards + routes entry.
+        if lang == "zh":
+            course_desc = "AI 画图课程 · 九阶段循序渐进，每课带目标、练习与自检。"
+        else:
+            course_desc = "The AI image course · nine stages, each lesson with goals, practice and a self-check."
+        routes = kb.get("learn") or []
+        route_cards = "".join(
+            ai_card(K.lang_path("/learn/%s.html" % it["meta"]["id"], lang),
+                    ai_title(it["meta"], lang), ai_dek(it["meta"], lang),
+                    alt=clean_alt(K.pick(it["meta"], "image_alt", lang, "")) or ai_title(it["meta"], lang))
+            for it in routes)
+        course_body = (
+            '<main class="s-main course-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+            '<p class="s-lede">%s</p>%s'
+            '<section class="course-routes"><h2>%s</h2><div class="s-grid">%s</div></section>'
+            '<p class="s-note"><a href="%s">%s</a></p></main>'
+            % (K.esc(AI_COURSE_KICKER if lang == "zh" else AI_COURSE_KICKER_EN),
+               K.esc(K.pick(course_intro, "title", lang, "")),
+               K.esc(K.pick(course_intro, "intro", lang, "")),
+               course_stage_cards(lessons, lang),
+               K.esc("按目标选路线" if lang == "zh" else "Pick a route by goal"), route_cards,
+               K.esc(K.lang_path("/learn/", lang)),
+               K.esc("全部入门路径" if lang == "zh" else "All learning paths")))
+        files[K.lang_path("/course/", lang).lstrip("/") + "index.html"] = K.page(
+            "ai", lang, "/course/", "%s · %s" % (title, K.pick(course_intro, "title", lang, "")),
+            course_desc, course_body)
+        paths.append("/course/")
+
         # Knowledge-base section index pages (v3.4).
         for sec in AI_KB_ORDER:
+            if sec == "course":
+                continue
             items = kb[sec]
             if not items:
                 continue
             paths.append("/%s/" % sec)
             zh, en = AI_KB[sec]
             cards = "".join(ai_kb_card(sec, it["meta"], lang) for it in items)
-            desc_line = ("AI 生图知识库 · 从入门到本地部署与排错，逐条带来源与适用条件。"
-                         if lang == "zh" else
-                         "AI image knowledge base: from learning paths to local deployment and troubleshooting, each entry with sources and conditions.")
+            if sec == "learn":
+                lede = ("六条入门路线，按目标选一条，每课带练习与自检。"
+                        if lang == "zh" else
+                        "Six learning paths: pick one by goal; every lesson carries practice and a self-check.")
+            else:
+                lede = ("AI 生图知识库 · 从入门到本地部署与排错，逐条带来源与适用条件。"
+                        if lang == "zh" else
+                        "AI image knowledge base: from learning paths to local deployment and troubleshooting, each entry with sources and conditions.")
             body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                     '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
                     % (K.esc(zh if lang == "zh" else en), K.esc(zh if lang == "zh" else en),
                        K.esc("%d 篇" % len(items) if lang == "zh" else "%d items" % len(items)), cards))
             files[K.lang_path("/%s/" % sec, lang).lstrip("/") + "index.html"] = K.page(
-                "ai", lang, "/%s/" % sec, "%s · %s" % (title, zh if lang == "zh" else en), desc_line, body)
+                "ai", lang, "/%s/" % sec, "%s · %s" % (title, zh if lang == "zh" else en), lede, body)
 
     for section, items in (("methods", methods), ("essays", essays), ("stories", stories),
                            ("compare", compares), ("provenance", provs)):
@@ -1253,8 +1446,53 @@ def build_ai_site():
                 files[K.lang_path(path, lang).lstrip("/")] = K.page(
                     "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body)
 
-    # Knowledge-base article pages (v3.4): k-article layout with table support.
-    for sec in AI_KB_ORDER:
+    # Course lesson pages (/course/<id>.html): goals / body / practice /
+    # self-check / prev-next / related entries, plus the entry backlink block.
+    for it in lessons:
+        meta = it["meta"]
+        stage_obj = meta.get("stage_obj")
+        stage_n = meta.get("stage")
+        lesson_id = meta["id"]
+        path = "/course/%s.html" % lesson_id
+        paths.append(path)
+        for lang in ("zh", "en"):
+            body_text = K.lang_section(it["body"], lang)
+            html_body = K.md_to_html(body_text)
+            html_body = html_body.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+            hero = ai_kb_hero(meta, lang)
+            kicker = "%s · %s" % (AI_COURSE_KICKER if lang == "zh" else AI_COURSE_KICKER_EN,
+                                  K.esc(K.pick(stage_obj or {}, "title", lang, "第 %s 阶段" % stage_n if lang == "zh" else "Stage %s" % stage_n)))
+            goals = course_objective_block(meta, lang)
+            practice = course_practice_block(meta, lang)
+            check = course_checklist_block(meta, lang)
+            prev_l, next_l = course_nav_links(lessons, meta)
+            nav_links = []
+            if prev_l:
+                nav_links.append('<a class="course-nav" href="%s">← %s</a>'
+                                 % (K.esc(course_lesson_href(prev_l["meta"], lang)), K.esc(ai_title(prev_l["meta"], lang))))
+            if next_l:
+                nav_links.append('<a class="course-nav" href="%s">%s →</a>'
+                                 % (K.esc(course_lesson_href(next_l["meta"], lang)), K.esc(ai_title(next_l["meta"], lang))))
+            nav = '<div class="course-nav">%s</div>' % "".join(nav_links) if nav_links else ""
+            refs = course_list_block("关联词条", "Related entries", meta.get("entries") or [], lang)
+            prereq = course_list_block("先修", "Prerequisites", meta.get("prereq") or [], lang)
+            body = ('<main class="s-main k-article lesson-page">'
+                    '<div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="k-dek">%s</p>%s%s'
+                    '<div class="k-body">%s</div>'
+                    '%s%s'
+                    '<p class="s-note"><a href="%s">%s</a></p></main>'
+                    % (kicker, K.esc(ai_title(meta, lang)), K.esc(ai_dek(meta, lang)), hero, goals,
+                       html_body, practice, check,
+                       K.esc(K.lang_path("/course/", lang)),
+                       "返回课程" if lang == "zh" else "Back to course"))
+            body = body.replace("</main>", nav + refs + prereq + "</main>")
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body,
+                image=meta.get("image", ""))
+
+    # Knowledge-base / method-section article pages: entry backlink block.
+    for sec in AI_ENTRY_SECTIONS:
         zh, en = AI_KB[sec]
         for it in kb[sec]:
             meta = it["meta"]
@@ -1270,19 +1508,54 @@ def build_ai_site():
                 # h1->h3 jump (audit P1-5, 310 pages on ai).
                 html_body = html_body.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
                 hero = ai_kb_hero(meta, lang)
+                back = entry_backlink_block(meta["id"], backlinks.get(meta["id"]), lang)
                 body = ('<main class="s-main k-article">'
                         '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
                         '<p class="k-dek">%s</p>%s'
-                        '<div class="k-body">%s</div>'
+                        '<div class="k-body">%s</div>%s'
                         '<p class="s-note"><a href="%s">%s</a></p></main>'
                         % (AI_KB_KICKER if lang == "zh" else AI_KB_KICKER_EN,
                            K.esc(zh if lang == "zh" else en), K.esc(ai_title(meta, lang)),
-                           K.esc(ai_dek(meta, lang)), hero, html_body,
+                           K.esc(ai_dek(meta, lang)), hero, html_body, back,
                            K.esc(K.lang_path("/%s/" % sec, lang)),
                            "返回%s" % (zh if lang == "zh" else en) if lang == "zh" else "Back to %s" % en))
                 files[K.lang_path(path, lang).lstrip("/")] = K.page(
                     "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body,
                     image=meta.get("image", ""))
+
+    # Learning-path pages (/learn/<id>.html): ordered lesson list from the
+    # route's `lessons` frontmatter field.
+    for it in kb.get("learn") or []:
+        meta = it["meta"]
+        path = "/learn/%s.html" % meta["id"]
+        paths.append(path)
+        for lang in ("zh", "en"):
+            html_body = K.md_to_html(K.lang_section(it["body"], lang))
+            html_body = html_body.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+            hero = ai_kb_hero(meta, lang)
+            order = []
+            for ref in meta.get("lessons") or []:
+                target = next((x for x in lessons if x["meta"]["id"] == ref), None)
+                if target is None:
+                    continue
+                order.append('<li class="route-lesson">%s</li>' % course_lesson_link(target, lang))
+            order_block = ""
+            if order:
+                order_block = '<div class="route-order"><h2>%s</h2><ol>%s</ol></div>' % (
+                    K.esc("这条路线学这些课" if lang == "zh" else "Lessons on this route"), "".join(order))
+            body = ('<main class="s-main k-article">'
+                    '<div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
+                    '<p class="k-dek">%s</p>%s'
+                    '<div class="k-body">%s</div>%s'
+                    '<p class="s-note"><a href="%s">%s</a></p></main>'
+                    % (AI_LEARN_KICKER if lang == "zh" else AI_LEARN_KICKER_EN,
+                       K.esc(AI_KB["learn"][0 if lang == "zh" else 1]), K.esc(ai_title(meta, lang)),
+                       K.esc(ai_dek(meta, lang)), hero, html_body, order_block,
+                       K.esc(K.lang_path("/learn/", lang)),
+                       "返回入门路径" if lang == "zh" else "Back to learning paths"))
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                "ai", lang, path, ai_title(meta, lang), ai_dek(meta, lang), body,
+                image=meta.get("image", ""))
 
     for it in recipes:
         meta = it["meta"]
