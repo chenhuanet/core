@@ -1211,9 +1211,9 @@ def build_course_pages(site_key, spec, routes=None, ref_index=None,
                                 K.esc(spec["title_fn"](m, lang)), K.esc(K.pick(m, "dek", lang, ""))))
             route_cards = ('<section class="course-routes"><h2>%s</h2><div class="s-grid">%s</div></section>'
                            % (K.esc(route_label[0 if lang == "zh" else 1]), "".join(cards)))
-        body = ('<main class="s-main course-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+        body = ('<main class="s-main course-main" data-course-site="%s"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                 '<p class="s-lede">%s</p>%s%s</main>'
-                % (K.esc(kicker[0 if lang == "zh" else 1]), K.esc(t),
+                % (K.esc(site_key), K.esc(kicker[0 if lang == "zh" else 1]), K.esc(t),
                    K.esc(K.pick(stages, "intro", lang, "")),
                    course_stage_cards(lessons, lang, spec), route_cards))
         desc = index_desc_zh if lang == "zh" else index_desc_en
@@ -1247,13 +1247,13 @@ def build_course_pages(site_key, spec, routes=None, ref_index=None,
             nav = '<div class="course-nav">%s</div>' % "".join(nav_links) if nav_links else ""
             refs = course_list_block("关联词条", "Related entries", meta.get("entries") or [], lang, ref_index, spec)
             prereq = course_list_block("先修", "Prerequisites", meta.get("prereq") or [], lang, ref_index, spec)
-            body = ('<main class="s-main k-article lesson-page">'
+            body = ('<main class="s-main k-article lesson-page" data-course-site="%s">'
                     '<div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                     '<p class="k-dek">%s</p>%s%s'
                     '<div class="k-body">%s</div>'
                     '%s%s'
                     '<p class="s-note"><a href="%s">%s</a></p></main>'
-                    % (K.esc(kick), K.esc(spec["title_fn"](meta, lang)),
+                    % (K.esc(site_key), K.esc(kick), K.esc(spec["title_fn"](meta, lang)),
                        K.esc(K.pick(meta, "dek", lang, "")), lesson_image_block(meta, lang),
                        course_objective_block(meta, lang), html_body,
                        course_practice_block(meta, lang), course_checklist_block(meta, lang),
