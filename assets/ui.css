@@ -140,7 +140,7 @@ html[data-theme="light"] .iconbtn.themebtn svg.icon-moon{display:none}
 
   .site-tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:40;
-    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+    display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
     gap:0;padding:6px 4px calc(6px + var(--safe-bottom));
     border-top:1px solid var(--line);
     border-radius:14px 14px 0 0;
