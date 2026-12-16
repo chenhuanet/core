@@ -1008,6 +1008,22 @@ AI_COURSE_SPEC = register_course_site(
     linkable=AI_LINKABLE, linkable_label=AI_LINKABLE_LABEL,
     title_fn=ai_title,
 )
+PHOTO_HISTORY_SPEC = register_course_site(
+    "photo", PHOTO, PHOTO / "history_course", "/course/",
+    kicker=("摄影通史", "Photography history"),
+    back_label=("返回通史", "Back to the course"),
+)
+PHOTO_CRAFT_SPEC = register_course_site(
+    "photography", PHOTO, PHOTO / "craft_course", "/course/",
+    kicker=("摄影全科课程", "Photography course"),
+    routes_label=("按目标选路线", "Pick a route by goal"),
+    back_label=("返回课程", "Back to course"),
+)
+PAINT_LEARN_SPEC = register_course_site(
+    "painting", PAINT, PAINT / "craft_course", "/course/",
+    kicker=("学画画课程", "Painting course"),
+    back_label=("返回课程", "Back to course"),
+)
 
 
 def load_course_dir(course_dir):
@@ -1192,6 +1208,23 @@ def build_course_pages(site_key, spec, routes=None, ref_index=None,
     lessons = course_lessons(spec)
     if not lessons:
         return files, paths
+    if ref_index is None:
+        # 自动收集站点词条（repo 下非课程目录的 md），供 entries/prereq 解析。
+        ref_index = {}
+        for p in Path(spec["repo"]).rglob("*.md"):
+            if any("course" in part for part in p.parts):
+                continue
+            meta, _ = K.read_md(p)
+            if not meta or not meta.get("id"):
+                continue
+            try:
+                rel = p.relative_to(Path(spec["repo"])).with_suffix("")
+            except Exception:
+                continue
+            ref_index.setdefault(meta["id"], ("/%s.html" % rel.as_posix(), meta))
+        for it in lessons:
+            m = it["meta"]
+            ref_index[m["id"]] = ("%s%s.html" % (spec["href_base"], m["id"]), m)
     stages = course_stages(spec)
     title = K.pick(stages, "title", "zh", spec.get("title_zh", "课程"))
     title_en = K.pick(stages, "title", "en", spec.get("title_en", "Course"))
@@ -2506,7 +2539,7 @@ def build_home_body(site_key, lang, records):
 
 
 def build_content_site(site_key, repo, section, types, label_zh, label_en, records=None,
-                       defer_finish=False):
+                       defer_finish=False, course_spec=None):
     """Build one content site.
 
     ``defer_finish=True`` returns (files, paths) without writing, so that the
@@ -2553,6 +2586,10 @@ def build_content_site(site_key, repo, section, types, label_zh, label_en, recor
         paths.append(path)
         for lang in ("zh", "en"):
             files[K.lang_path(path, lang).lstrip("/")] = article_page(site_key, lang, section, it["type"], it, items)
+    if course_spec:
+        cfiles, cpaths = build_course_pages(site_key, course_spec)
+        files.update(cfiles)
+        paths.extend(cpaths)
     if defer_finish:
         return files, paths
     return finish_site(site_key, files, paths)
@@ -2944,18 +2981,26 @@ def main():
     print("record sites", counts)
 
     paint_files = build_content_site("paint", PAINT, "history",
-                                     ("chapters", "movements", "artists", "periods", "regions", "trails"),
+                                     ("chapters", "movements", "artists", "periods", "regions", "trails",
+                                      "pigments", "tools", "media", "supports", "methods", "trade",
+                                      "institutions", "exhibitions", "criticism", "theory", "controversies",
+                                      "color-theory", "conservation", "routes", "timeline"),
                                      "绘画史", "Painting history", records=records)
     painting_files = build_content_site("painting", PAINT, "craft",
-                                        ("techniques", "readings", "dialogues", "exercises", "glossary", "materials", "conservation", "looking"),
-                                        "学画画", "Learn painting", records=records)
+                                        ("techniques", "readings", "dialogues", "exercises", "glossary", "materials", "conservation", "looking", "curriculum"),
+                                        "学画画", "Learn painting", records=records,
+                                        course_spec=PAINT_LEARN_SPEC if (PAINT / "craft_course" / "stages.json").exists() else None)
     photo_files, photo_paths = build_content_site(
         "photo", PHOTO, "history",
-        ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes"),
-        "摄影史", "Photography history", records=records, defer_finish=True)
+        ("eras", "chapters", "movements", "photographers", "exhibitions", "regions", "trails", "themes",
+         "technology", "works", "books", "institutions"),
+        "摄影史", "Photography history", records=records, defer_finish=True,
+        course_spec=PHOTO_HISTORY_SPEC if (PHOTO / "history_course" / "stages.json").exists() else None)
     photography_files = build_content_site("photography", PHOTO, "craft",
-                                           ("processes", "readings", "exercises", "glossary", "gear", "exposure", "printing", "color", "digital", "workflow"),
-                                           "学拍照", "Learn photography", records=records)
+                                           ("processes", "readings", "exercises", "glossary", "gear", "exposure", "printing", "color", "digital", "workflow",
+                                            "composition", "light", "genres", "film"),
+                                           "学拍照", "Learn photography", records=records,
+                                           course_spec=PHOTO_CRAFT_SPEC if (PHOTO / "craft_course" / "stages.json").exists() else None)
     print("content sites", paint_files, painting_files, len(photo_files), photography_files)
 
     # photo links and stories are merged into the photo site output; finish_site
