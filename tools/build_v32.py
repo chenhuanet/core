@@ -1039,15 +1039,22 @@ def course_nav_links(items, meta):
     return prev_lesson, next_lesson
 
 
-def course_list_block(label_zh, label_en, ids, lang):
-    """A labelled list of links to entries/prereqs; unknown ids are dropped."""
+def course_list_block(label_zh, label_en, ids, lang, ref_index=None):
+    """A labelled list of links to entries/lessons/prereqs.
+
+    ``ref_index`` maps a ref id to ``(base_path, meta)``; refs not in it fall
+    back to section index links (legacy) and unknown ids are dropped.
+    """
     links = []
     for ref in ids:
-        if ref not in AI_LINKABLE:
-            continue
-        sec = AI_ENTRY_SECTIONS.index(ref) if ref in AI_ENTRY_SECTIONS else -1
-        label = AI_KB[ref][0 if lang == "zh" else 1] if sec >= 0 else AI_LINKABLE_LABEL.get(ref, ref)
-        links.append('<a href="%s">%s</a>' % (K.esc(K.lang_path("/%s/" % ref, lang)), K.esc(label)))
+        if ref_index and ref in ref_index:
+            base, meta = ref_index[ref]
+            links.append('<a href="%s">%s</a>' % (
+                K.esc(K.lang_path(base, lang)), K.esc(ai_title(meta, lang))))
+        elif ref in AI_LINKABLE:
+            sec = AI_ENTRY_SECTIONS.index(ref) if ref in AI_ENTRY_SECTIONS else -1
+            label = AI_KB[ref][0 if lang == "zh" else 1] if sec >= 0 else AI_LINKABLE_LABEL.get(ref, ref)
+            links.append('<a href="%s">%s</a>' % (K.esc(K.lang_path("/%s/" % ref, lang)), K.esc(label)))
     if not links:
         return ""
     return '<p class="course-refs"><span class="cr-label">%s</span> %s</p>' % (
@@ -1075,13 +1082,13 @@ def course_checklist_block(meta, lang):
             % (K.esc("自检清单" if lang == "zh" else "Self-check"), items))
 
 
-def entry_backlinks(lessons):
+def entry_backlinks(lessons, valid_ids=None):
     """entry id -> ordered list of (stage, order, lesson id)."""
     back = {}
     for it in lessons:
         meta = it["meta"]
         for ref in meta.get("entries") or []:
-            if ref in AI_LINKABLE:
+            if valid_ids is None or ref in valid_ids:
                 back.setdefault(ref, []).append(meta)
     return back
 
@@ -1262,7 +1269,25 @@ def build_ai_site():
     kb_count = sum(len(v) for v in kb.values())
     lessons = course_lessons()
     lesson_count = len(lessons)
-    backlinks = entry_backlinks(lessons)
+    # Resolve course refs: knowledge entries (all sections + methods/essays/
+    # stories/compare/provenance) and lesson ids (for prerequisites).
+    ref_index = {}
+    for sec in AI_KB_ORDER:
+        if sec == "course":
+            continue
+        for it in kb[sec]:
+            m = it["meta"]
+            ref_index[m["id"]] = ("/%s/%s.html" % (sec, m["id"]), m)
+    for sec, arr in (("methods", methods), ("essays", essays), ("stories", stories),
+                     ("compare", compares), ("provenance", provs)):
+        for it in arr:
+            m = it["meta"]
+            ref_index.setdefault(m["id"], ("/%s/%s.html" % (sec, m["id"]), m))
+    entry_ids = set(ref_index)
+    for it in lessons:
+        m = it["meta"]
+        ref_index[m["id"]] = ("/course/%s.html" % m["id"], m)
+    backlinks = entry_backlinks(lessons, entry_ids)
 
     files = {}
     paths = ["/", "/methods/", "/essays/", "/stories/", "/compare/", "/recipes/", "/provenance/"]
@@ -1429,8 +1454,9 @@ def build_ai_site():
                 # ### section headings must not jump the h1 (audit P1-5).
                 body_html = K.md_to_html(K.lang_section(it["body"], lang))
                 body_html = body_html.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+                back = entry_backlink_block(meta["id"], backlinks.get(meta["id"]), lang)
                 body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
-                        '<p class="s-lede">%s</p><section class="s-note">%s</section>'
+                        '<p class="s-lede">%s</p><section class="s-note">%s</section>%s'
                         '<p class="s-note"><a href="%s">%s</a></p></main>'
                         % (AI_KICKER[0 if lang == "zh" else 1],
                            K.esc({"methods": "方法", "essays": "随笔", "stories": "故事",
@@ -1438,7 +1464,7 @@ def build_ai_site():
                                  else {"methods": "Method", "essays": "Essay", "stories": "Story",
                                        "compare": "Comparison", "provenance": "Provenance"}[section]),
                            K.esc(ai_title(meta, lang)), K.esc(ai_dek(meta, lang)),
-                           body_html,
+                           body_html, back,
                            K.esc(K.lang_path("/%s/" % section, lang)),
                            "返回%s" % ("方法" if section == "methods" else "随笔" if section == "essays" else
                                       "故事" if section == "stories" else "比较" if section == "compare" else "来源记录") if lang == "zh"
@@ -1474,8 +1500,8 @@ def build_ai_site():
                 nav_links.append('<a class="course-nav" href="%s">%s →</a>'
                                  % (K.esc(course_lesson_href(next_l["meta"], lang)), K.esc(ai_title(next_l["meta"], lang))))
             nav = '<div class="course-nav">%s</div>' % "".join(nav_links) if nav_links else ""
-            refs = course_list_block("关联词条", "Related entries", meta.get("entries") or [], lang)
-            prereq = course_list_block("先修", "Prerequisites", meta.get("prereq") or [], lang)
+            refs = course_list_block("关联词条", "Related entries", meta.get("entries") or [], lang, ref_index)
+            prereq = course_list_block("先修", "Prerequisites", meta.get("prereq") or [], lang, ref_index)
             body = ('<main class="s-main k-article lesson-page">'
                     '<div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
                     '<p class="k-dek">%s</p>%s%s'
