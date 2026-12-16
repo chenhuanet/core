@@ -21,7 +21,8 @@ def main():
     audit = load("v32-audit.json")
     links = load("v32-links.json")
     manifest = load("build-manifest.json")
-    for name, obj in (("v32-audit.json", audit), ("v32-links.json", links), ("build-manifest.json", manifest)):
+    course = load("v32-course-audit.json")
+    for name, obj in (("v32-audit.json", audit), ("v32-links.json", links), ("build-manifest.json", manifest), ("v32-course-audit.json", course)):
         if obj is None:
             FAIL.append("missing " + name)
     # A present-but-empty report is not a pass: audit_v32/audit_links_v32 must
@@ -30,6 +31,11 @@ def main():
         FAIL.append("audit.ok is not true")
     if not (links is not None and links.get("ok") is True):
         FAIL.append("links.ok is not true")
+    if not (course is not None and course.get("ok") is True):
+        FAIL.append("course.ok is not true")
+    if course and course.get("errors"):
+        for err in course["errors"][:20]:
+            FAIL.append("course: " + str(err))
     if audit:
         for key in ("bad_counts", "nav_mismatch", "bad_h1", "bad_canonical", "bad_hreflang",
                     "missing_pair", "bad_version", "lang_query", "record_in_content_site", "link_in_record_site"):

@@ -973,16 +973,69 @@ AI_LINKABLE_LABEL = {
     "learn": "路线", "methods": "方法", "essays": "随笔", "stories": "故事", "provenance": "来源记录",
 }
 
+# G0：多站通用课程层配置。站点接入时只登记一组 spec（仓、课程目录、URL 前缀、
+# 词条白名单），渲染函数全部通过 spec 取数据，不再把 AI 写死。
+COURSE_SPECS = {}
 
-def course_stages():
+
+def register_course_site(site, repo, course_dir, href_base="/course/", **options):
+    """Register a course site for the shared renderer (G0 multi-site)."""
+    spec = {
+        "site": site,
+        "repo": Path(repo),
+        "course": Path(course_dir),
+        "href_base": href_base if href_base.endswith("/") else href_base + "/",
+        "entry_sections": tuple(options.get("entry_sections", ())),
+        "kb_labels": dict(options.get("kb_labels", {})),
+        "linkable": set(options.get("linkable", ())),
+        "linkable_label": dict(options.get("linkable_label", {})),
+        "title_fn": options.get("title_fn", lambda meta, lang: K.pick(meta, "title", lang, meta.get("id", ""))),
+        "entry_index_base": options.get("entry_index_base", "/%s/"),
+    }
+    COURSE_SPECS[site] = spec
+    return spec
+
+
+def get_course_spec(site="ai"):
+    if site not in COURSE_SPECS:
+        raise KeyError("course site not registered: %s" % site)
+    return COURSE_SPECS[site]
+
+
+AI_COURSE_SPEC = register_course_site(
+    "ai", AI, AI / "course", "/course/",
+    entry_sections=AI_ENTRY_SECTIONS, kb_labels=AI_KB,
+    linkable=AI_LINKABLE, linkable_label=AI_LINKABLE_LABEL,
+    title_fn=ai_title,
+)
+
+
+def load_course_dir(course_dir):
+    """Load every md under a course directory (generic, repo-agnostic)."""
+    out = []
+    course_dir = Path(course_dir)
+    if not course_dir.exists():
+        return out
+    for p in sorted(course_dir.rglob("*.md")):
+        meta, body = K.read_md(p)
+        if not meta or meta.get("kind") not in (None, "lesson"):
+            continue
+        meta.setdefault("id", p.stem)
+        out.append({"meta": meta, "body": body, "path": p})
+    return out
+
+
+def course_stages(spec=None):
     """The stage spine (title/goal per stage), the single source of truth."""
-    return json.loads((COURSE / "stages.json").read_text(encoding="utf-8"))
+    spec = spec or AI_COURSE_SPEC
+    return json.loads((Path(spec["course"]) / "stages.json").read_text(encoding="utf-8"))
 
 
-def course_lessons():
+def course_lessons(spec=None):
     """Lessons in course order, each with the stage object attached."""
-    stages = course_stages()["stages"]
-    items = ai_load("course")
+    spec = spec or AI_COURSE_SPEC
+    stages = course_stages(spec)["stages"]
+    items = load_course_dir(spec["course"])
     for it in items:
         m = it["meta"]
         m["stage_obj"] = next((s for s in stages if s["n"] == m.get("stage")), None)
@@ -990,26 +1043,30 @@ def course_lessons():
     return items
 
 
-def course_lesson_href(meta, lang):
-    return K.lang_path("/course/%s.html" % meta["id"], lang)
+def course_lesson_href(meta, lang, spec=None):
+    spec = spec or AI_COURSE_SPEC
+    return K.lang_path("%s%s.html" % (spec["href_base"], meta["id"]), lang)
 
 
-def course_lesson_link(it, lang):
+def course_lesson_link(it, lang, spec=None):
+    spec = spec or AI_COURSE_SPEC
     meta = it["meta"]
+    title = spec["title_fn"](meta, lang)
     return ('<a class="course-lesson" href="%s"><span class="cl-no">%s-%d</span>'
             '<span class="cl-title">%s</span></a>'
-            % (K.esc(course_lesson_href(meta, lang)), meta.get("stage"), meta.get("order"),
-               K.esc(ai_title(meta, lang))))
+            % (K.esc(course_lesson_href(meta, lang, spec)), meta.get("stage"), meta.get("order"),
+               K.esc(title)))
 
 
-def course_stage_cards(items, lang):
+def course_stage_cards(items, lang, spec=None):
     """Stage cards for /course/index.html (stage card + ordered lesson list)."""
-    stages = course_stages()["stages"]
+    spec = spec or AI_COURSE_SPEC
+    stages = course_stages(spec)["stages"]
     out = []
     for s in stages:
         lessons = [it for it in items if it["meta"].get("stage") == s["n"]]
         body = "".join(
-            course_lesson_link(it, lang) for it in lessons)
+            course_lesson_link(it, lang, spec) for it in lessons)
         out.append(
             '<section class="course-stage" id="stage-%d"><header class="cs-head"><span class="cs-no">%s</span>'
             '<h2 class="cs-title">%s</h2><p class="cs-goal">%s</p></header>'
@@ -1039,22 +1096,27 @@ def course_nav_links(items, meta):
     return prev_lesson, next_lesson
 
 
-def course_list_block(label_zh, label_en, ids, lang, ref_index=None):
+def course_list_block(label_zh, label_en, ids, lang, ref_index=None, spec=None):
     """A labelled list of links to entries/lessons/prereqs.
 
     ``ref_index`` maps a ref id to ``(base_path, meta)``; refs not in it fall
     back to section index links (legacy) and unknown ids are dropped.
     """
+    spec = spec or AI_COURSE_SPEC
     links = []
     for ref in ids:
         if ref_index and ref in ref_index:
             base, meta = ref_index[ref]
             links.append('<a href="%s">%s</a>' % (
-                K.esc(K.lang_path(base, lang)), K.esc(ai_title(meta, lang))))
-        elif ref in AI_LINKABLE:
-            sec = AI_ENTRY_SECTIONS.index(ref) if ref in AI_ENTRY_SECTIONS else -1
-            label = AI_KB[ref][0 if lang == "zh" else 1] if sec >= 0 else AI_LINKABLE_LABEL.get(ref, ref)
-            links.append('<a href="%s">%s</a>' % (K.esc(K.lang_path("/%s/" % ref, lang)), K.esc(label)))
+                K.esc(K.lang_path(base, lang)), K.esc(spec["title_fn"](meta, lang))))
+        elif ref in spec["linkable"]:
+            entry_sections = spec["entry_sections"]
+            kb_labels = spec["kb_labels"]
+            label = (kb_labels[ref][0 if lang == "zh" else 1]
+                     if ref in entry_sections and ref in kb_labels
+                     else spec["linkable_label"].get(ref, ref))
+            links.append('<a href="%s">%s</a>' % (
+                K.esc(K.lang_path(spec["entry_index_base"] % ref, lang)), K.esc(label)))
     if not links:
         return ""
     return '<p class="course-refs"><span class="cr-label">%s</span> %s</p>' % (
@@ -1093,17 +1155,115 @@ def entry_backlinks(lessons, valid_ids=None):
     return back
 
 
-def entry_backlink_block(ref, metas, lang):
+def entry_backlink_block(ref, metas, lang, spec=None):
+    spec = spec or AI_COURSE_SPEC
     if not metas:
         return ""
     links = []
     for meta in sorted(metas, key=lambda m: (m.get("stage") or 0, m.get("order") or 0)):
         links.append('<a href="%s">%s-%d %s</a>'
-                     % (K.esc(course_lesson_href(meta, lang)), meta.get("stage"), meta.get("order"),
-                        K.esc(ai_title(meta, lang))))
+                     % (K.esc(course_lesson_href(meta, lang, spec)), meta.get("stage"), meta.get("order"),
+                        K.esc(spec["title_fn"](meta, lang))))
     label = "本词条出现在课程" if lang == "zh" else "Used in the course"
     return ('<div class="course-back"><h2>%s</h2><p class="cb-list">%s</p></div>'
             % (K.esc(label), " · ".join(links)))
+
+
+def lesson_image_block(meta, lang):
+    image = meta.get("image") or ""
+    if not image:
+        return ""
+    alt = K.pick(meta, "image_alt", lang, "") or meta.get("id", "")
+    credit = K.pick(meta, "image_credit", lang, "")
+    cap = '<figcaption>%s%s</figcaption>' % (K.esc(alt), (" · " + K.esc(credit)) if credit else "")
+    return ('<figure class="lesson-hero"><img src="%s" alt="%s" loading="lazy" decoding="async">%s</figure>'
+            % (K.esc(image), K.esc(alt), cap))
+
+
+def build_course_pages(site_key, spec, routes=None, ref_index=None,
+                       index_desc_zh="", index_desc_en="", courses=None):
+    """G0 通用课程层：为一站渲染 /course/index.html 与每课双语页。
+
+    ``spec`` 来自 register_course_site；``routes`` 为路线页条目（可选），
+    ``ref_index`` 为词条/课程引用表（可选，供 entries/prereq 渲染）。
+    返回 (files, paths)，可并入 build_content_site 的 finish_site。
+    """
+    files, paths = {}, []
+    lessons = course_lessons(spec)
+    if not lessons:
+        return files, paths
+    stages = course_stages(spec)
+    title = K.pick(stages, "title", "zh", spec.get("title_zh", "课程"))
+    title_en = K.pick(stages, "title", "en", spec.get("title_en", "Course"))
+    route_label = spec.get("routes_label", ("按目标选路线", "Pick a route by goal"))
+    kicker = spec.get("kicker", ("课程", "Course"))
+    back_label = spec.get("back_label", ("返回课程", "Back to course"))
+
+    for lang in ("zh", "en"):
+        t = title if lang == "zh" else title_en
+        route_cards = ""
+        if routes:
+            cards = []
+            for it in routes:
+                m = it["meta"]
+                cards.append('<a class="s-card" href="%s"><div class="c"><b>%s</b><span>%s</span></div></a>'
+                             % (K.esc(K.lang_path("/%s/%s.html" % (spec.get("routes_section", "learn"), m.get("id")), lang)),
+                                K.esc(spec["title_fn"](m, lang)), K.esc(K.pick(m, "dek", lang, ""))))
+            route_cards = ('<section class="course-routes"><h2>%s</h2><div class="s-grid">%s</div></section>'
+                           % (K.esc(route_label[0 if lang == "zh" else 1]), "".join(cards)))
+        body = ('<main class="s-main course-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                '<p class="s-lede">%s</p>%s%s</main>'
+                % (K.esc(kicker[0 if lang == "zh" else 1]), K.esc(t),
+                   K.esc(K.pick(stages, "intro", lang, "")),
+                   course_stage_cards(lessons, lang, spec), route_cards))
+        desc = index_desc_zh if lang == "zh" else index_desc_en
+        files[K.lang_path("/course/", lang).lstrip("/") + "index.html"] = K.page(
+            site_key, lang, "/course/", "%s · %s" % (t, spec.get("index_title_suffix", ("学习地图", "Course map"))[0 if lang == "zh" else 1]),
+            desc or K.pick(stages, "intro", lang, ""), body)
+    paths.append("/course/")
+
+    for it in lessons:
+        meta = it["meta"]
+        lid = meta["id"]
+        path = "%s%s.html" % (spec["href_base"], lid)
+        paths.append(path)
+        for lang in ("zh", "en"):
+            body_text = K.lang_section(it["body"], lang)
+            html_body = K.md_to_html(body_text)
+            html_body = html_body.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+            stage_obj = meta.get("stage_obj") or {}
+            kick = "%s · %s" % (kicker[0 if lang == "zh" else 1],
+                                K.pick(stage_obj, "title", lang, ""))
+            prev_l, next_l = course_nav_links(lessons, meta)
+            nav_links = []
+            if prev_l:
+                nav_links.append('<a class="course-nav" href="%s">← %s</a>'
+                                 % (K.esc(course_lesson_href(prev_l["meta"], lang, spec)),
+                                    K.esc(spec["title_fn"](prev_l["meta"], lang))))
+            if next_l:
+                nav_links.append('<a class="course-nav" href="%s">%s →</a>'
+                                 % (K.esc(course_lesson_href(next_l["meta"], lang, spec)),
+                                    K.esc(spec["title_fn"](next_l["meta"], lang))))
+            nav = '<div class="course-nav">%s</div>' % "".join(nav_links) if nav_links else ""
+            refs = course_list_block("关联词条", "Related entries", meta.get("entries") or [], lang, ref_index, spec)
+            prereq = course_list_block("先修", "Prerequisites", meta.get("prereq") or [], lang, ref_index, spec)
+            body = ('<main class="s-main k-article lesson-page">'
+                    '<div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                    '<p class="k-dek">%s</p>%s%s'
+                    '<div class="k-body">%s</div>'
+                    '%s%s'
+                    '<p class="s-note"><a href="%s">%s</a></p></main>'
+                    % (K.esc(kick), K.esc(spec["title_fn"](meta, lang)),
+                       K.esc(K.pick(meta, "dek", lang, "")), lesson_image_block(meta, lang),
+                       course_objective_block(meta, lang), html_body,
+                       course_practice_block(meta, lang), course_checklist_block(meta, lang),
+                       K.esc(K.lang_path("/course/", lang)),
+                       K.esc(back_label[0 if lang == "zh" else 1])))
+            body = body.replace("</main>", nav + refs + prereq + "</main>")
+            files[K.lang_path(path, lang).lstrip("/")] = K.page(
+                site_key, lang, path, spec["title_fn"](meta, lang),
+                K.pick(meta, "dek", lang, ""), body, image=meta.get("image", ""))
+    return files, paths
 
 
 def ai_lede(item, lang):

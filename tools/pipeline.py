@@ -22,6 +22,7 @@ STEPS = [
     ("build",   [sys.executable, str(TOOLS / "build_v32.py")],            ROOT),
     ("links",   [sys.executable, str(TOOLS / "audit_links_v32.py")],      ROOT),
     ("audit",   [sys.executable, str(TOOLS / "audit_v32.py")],            ROOT),
+    ("course",  [sys.executable, str(TOOLS / "audit_course_v32.py")],     ROOT),
     ("gate",    [sys.executable, str(TOOLS / "audit_gate_v32.py")],       ROOT),
 ]
 SYNC = [sys.executable, str(WAVES / "sync_release_clean.py")]
