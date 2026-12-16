@@ -2383,7 +2383,10 @@ def article_page_v33(site_key, lang, section, type_key, item, all_items):
         for s in sources:
             label = source_label(s, lang)
             url = s.get("url") or ""
-            rows.append('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (K.esc(url), K.esc(label)))
+            if url:
+                rows.append('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (K.esc(url), K.esc(label)))
+            else:
+                rows.append('<li><span>%s</span></li>' % K.esc(label))
         sources_html = '<section class="k-sources"><h2>%s</h2><ol>%s</ol></section>' % (
             "来源" if lang == "zh" else "Sources", "".join(rows))
 
@@ -2504,9 +2507,56 @@ def article_page(site_key, lang, section, type_key, item, all_items):
     # Content pages share the site representative image in og:image so social
     # cards get a preview (audit P2-2).
     og_image = hero_image(meta, lang)
+    facts_html = ""
+    facts = meta.get("key_facts") or []
+    if facts:
+        rows = "".join("<li>%s</li>" % K.esc(f.get(lang)) for f in facts
+                       if isinstance(f, dict) and f.get(lang))
+        if rows:
+            facts_html = '<section class="k-facts"><h2>%s</h2><ul>%s</ul></section>' % (
+                "关键事实" if lang == "zh" else "Key facts", rows)
+    sources_html = ""
+    sources = meta.get("sources") or []
+    if sources:
+        rows = []
+        for s in sources:
+            if not isinstance(s, dict):
+                continue
+            label = (s.get("title_" + lang) or s.get("title") or s.get("title_zh") or s.get("url") or "")
+            if not label:
+                continue
+            url = s.get("url") or ""
+            if url:
+                rows.append('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (K.esc(url), K.esc(label)))
+            else:
+                rows.append('<li><span>%s</span></li>' % K.esc(label))
+        if rows:
+            sources_html = '<section class="k-sources"><h2>%s</h2><ol>%s</ol></section>' % (
+                "来源" if lang == "zh" else "Sources", "".join(rows))
+    related_html = ""
+    related = meta.get("related") or []
+    if related:
+        title_map = {(it["type"], str(it["meta"].get("id"))): item_title(it["meta"], lang) for it in all_items}
+        links = []
+        for r in related:
+            if not isinstance(r, dict):
+                continue
+            rid = str(r.get("id") or "")
+            rtype = r.get("type")
+            if not rid or not rtype:
+                continue
+            if (rtype, rid) not in title_map:
+                continue
+            href = K.lang_path("/%s/%s/%s.html" % (section, rtype, rid), lang)
+            label = title_map[(rtype, rid)]
+            links.append('<a class="s-card" href="%s"><div class="c"><b>%s</b></div></a>' % (K.esc(href), K.esc(label)))
+        if links:
+            related_html = '<section class="k-related"><h2>%s</h2><div class="s-grid">%s</div></section>' % (
+                "相关阅读" if lang == "zh" else "Related", "".join(links))
     body = ('<main class="s-main"><div class="s-kicker">%s · %s</div><h1 class="s-title">%s</h1>'
-            '<div class="s-sub">%s</div>%s<div class="s-note">%s</div></main>'
-            % (section_label, K.esc(type_label), K.esc(title), K.esc(years), hero, html_body))
+            '<div class="s-sub">%s</div>%s<div class="s-note">%s</div>%s%s%s</main>'
+            % (section_label, K.esc(type_label), K.esc(title), K.esc(years), hero, html_body,
+               facts_html, sources_html, related_html))
     return K.page(site_key, lang, path, title, first_para(item["body"], lang) or title, body, image=og_image)
 
 
