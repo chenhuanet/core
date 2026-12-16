@@ -991,6 +991,7 @@ def register_course_site(site, repo, course_dir, href_base="/course/", **options
         "linkable_label": dict(options.get("linkable_label", {})),
         "title_fn": options.get("title_fn", lambda meta, lang: K.pick(meta, "title", lang, meta.get("id", ""))),
         "entry_index_base": options.get("entry_index_base", "/%s/"),
+        "entry_section": options.get("entry_section"),
     }
     COURSE_SPECS[site] = spec
     return spec
@@ -1012,17 +1013,20 @@ PHOTO_HISTORY_SPEC = register_course_site(
     "photo", PHOTO, PHOTO / "history_course", "/course/",
     kicker=("摄影通史", "Photography history"),
     back_label=("返回通史", "Back to the course"),
+    entry_section="history",
 )
 PHOTO_CRAFT_SPEC = register_course_site(
     "photography", PHOTO, PHOTO / "craft_course", "/course/",
     kicker=("摄影全科课程", "Photography course"),
     routes_label=("按目标选路线", "Pick a route by goal"),
     back_label=("返回课程", "Back to course"),
+    entry_section="craft",
 )
 PAINT_LEARN_SPEC = register_course_site(
     "painting", PAINT, PAINT / "craft_course", "/course/",
     kicker=("学画画课程", "Painting course"),
     back_label=("返回课程", "Back to course"),
+    entry_section="craft",
 )
 
 
@@ -1214,14 +1218,16 @@ def build_course_pages(site_key, spec, routes=None, ref_index=None,
         for p in Path(spec["repo"]).rglob("*.md"):
             if any("course" in part for part in p.parts):
                 continue
+            try:
+                rel = p.relative_to(Path(spec["repo"]))
+            except Exception:
+                continue
+            if spec.get("entry_section") and rel.parts[0] != spec["entry_section"]:
+                continue
             meta, _ = K.read_md(p)
             if not meta or not meta.get("id"):
                 continue
-            try:
-                rel = p.relative_to(Path(spec["repo"])).with_suffix("")
-            except Exception:
-                continue
-            ref_index.setdefault(meta["id"], ("/%s.html" % rel.as_posix(), meta))
+            ref_index.setdefault(meta["id"], ("/%s.html" % rel.with_suffix("").as_posix(), meta))
         for it in lessons:
             m = it["meta"]
             ref_index[m["id"]] = ("%s%s.html" % (spec["href_base"], m["id"]), m)
