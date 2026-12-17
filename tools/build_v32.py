@@ -3029,6 +3029,36 @@ def build_today_pages():
     return files, paths
 
 
+def build_photo_timeline():
+    p = PHOTO / "data" / "timeline-events.json"
+    if not p.exists():
+        return {}, []
+    payload = json.loads(p.read_text(encoding="utf-8"))
+    events = payload.get("events") or []
+    files = {}
+    for lang in ("zh", "en"):
+        title = "摄影史时间轴" if lang == "zh" else "Photography Timeline"
+        desc = ("从 1826 年至今的 200 个作品纪年节点。" if lang == "zh"
+                else "Two hundred dated works from 1826 to the present.")
+        rows = []
+        for ev in events:
+            href = K.esc(K.lang_path(ev.get("link") or "/history/works/", lang))
+            if lang == "zh":
+                label = K.esc(ev.get("event_zh") or ev.get("title_zh") or "")
+            else:
+                label = K.esc(ev.get("event_en") or ev.get("title_en") or "")
+            rows.append('<li><span class="t-year">%s</span> <a href="%s">%s</a></li>'
+                        % (K.esc(ev.get("year_label") or ev.get("year") or ""), href, label))
+        body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                '<p class="s-lede">%s</p><ol class="timeline-list">%s</ol></main>'
+                % ("摄影史 · 时间轴" if lang == "zh" else "Photography history · Timeline",
+                   title, desc, "".join(rows)))
+        path = "/timeline/"
+        files[K.lang_path(path, lang).lstrip("/") + "index.html"] = K.page(
+            "photo", lang, path, title, desc, body)
+    return files, ["/timeline/"]
+
+
 def main():
     records = load_records()
     RECORD_INDEX.clear()
@@ -3065,8 +3095,9 @@ def main():
     # silently drop pages from sitemap.xml).
     link_files, link_paths = build_photo_links(records)
     story_files, story_paths = build_stories(records)
-    photo_files = finish_site("photo", {**photo_files, **link_files, **story_files},
-                              photo_paths + link_paths + story_paths)
+    timeline_files, timeline_paths = build_photo_timeline()
+    photo_files = finish_site("photo", {**photo_files, **link_files, **story_files, **timeline_files},
+                              photo_paths + link_paths + story_paths + timeline_paths)
 
     # Legacy movement redirect pages are intentionally retired. Old URLs
     # return 404; no thin redirect or old-page shell is generated.
