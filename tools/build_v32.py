@@ -1227,7 +1227,9 @@ def build_course_pages(site_key, spec, routes=None, ref_index=None,
             meta, _ = K.read_md(p)
             if not meta or not meta.get("id"):
                 continue
-            ref_index.setdefault(meta["id"], ("/%s.html" % rel.with_suffix("").as_posix(), meta))
+            base_dir = rel.parent.as_posix()
+            base_path = ("/%s/%s.html" % (base_dir, meta["id"])) if base_dir != "." else ("/%s.html" % meta["id"])
+            ref_index.setdefault(meta["id"], (base_path, meta))
         for it in lessons:
             m = it["meta"]
             ref_index[m["id"]] = ("%s%s.html" % (spec["href_base"], m["id"]), m)
@@ -2646,6 +2648,31 @@ def build_content_site(site_key, repo, section, types, label_zh, label_en, recor
         cfiles, cpaths = build_course_pages(site_key, course_spec)
         files.update(cfiles)
         paths.extend(cpaths)
+    # Photography history library indexes (/history/<type>/index.html).
+    if site_key == "photo" and section == "history":
+        for type_key, group in by_type.items():
+            idx_path = "/%s/%s/" % (section, type_key)
+            paths.append(idx_path)
+            for lang in ("zh", "en"):
+                label = TYPE_LABELS.get(type_key, (type_key, type_key))[0 if lang == "zh" else 1]
+                cards = []
+                for it in group:
+                    years = K.esc(item_years(it["meta"], lang))
+                    year_html = "<span>%s</span>" % years if years else ""
+                    cards.append(
+                        '<a class="s-card" href="%s"><div class="c"><b>%s</b>%s</div></a>'
+                        % (K.esc(K.lang_path("/%s/%s/%s.html" % (section, type_key, it["meta"].get("id")), lang)),
+                           K.esc(item_title(it["meta"], lang)), year_html))
+                body = ('<main class="s-main"><div class="s-kicker">%s</div><h1 class="s-title">%s</h1>'
+                        '<p class="s-lede">%s</p><div class="s-grid">%s</div></main>'
+                        % (K.esc(label if lang == "zh" else "Photography history"),
+                           K.esc(label),
+                           K.esc("%d 篇" % len(group) if lang == "zh" else "%d entries" % len(group)),
+                           "".join(cards)))
+                files[K.lang_path(idx_path, lang).lstrip("/") + "index.html"] = K.page(
+                    site_key, lang, idx_path, label + " · " + SITE_TITLES[site_key][0 if lang == "zh" else 1],
+                    "%s — %d 篇" % (label, len(group)) if lang == "zh" else "%s — %d entries" % (label, len(group)),
+                    body)
     if defer_finish:
         return files, paths
     return finish_site(site_key, files, paths)
